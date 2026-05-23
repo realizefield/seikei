@@ -367,12 +367,12 @@ body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);col
         <div class="unit-quiz-q">
           <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>定員4議席を、A党2400票・B党1200票・C党600票で争った場合、ドント式による各党の議席数は?</div>
           <div class="unit-quiz-choices">
-            <button class="uqc" onclick="ansUQ('u2q2',0,1)">① A党4, B党0, C党0</button>
-            <button class="uqc" onclick="ansUQ('u2q2',1,1)">② A党2, B党1, C党1</button>
-            <button class="uqc" onclick="ansUQ('u2q2',2,1)">③ A党3, B党1, C党0</button>
-            <button class="uqc" onclick="ansUQ('u2q2',3,1)">④ A党1, B党1, C党2</button>
+            <button class="uqc" onclick="ansUQ('u2q2',0,2)">① A党4, B党0, C党0</button>
+            <button class="uqc" onclick="ansUQ('u2q2',1,2)">② A党2, B党1, C党1</button>
+            <button class="uqc" onclick="ansUQ('u2q2',2,2)">③ A党3, B党1, C党0</button>
+            <button class="uqc" onclick="ansUQ('u2q2',3,2)">④ A党1, B党1, C党2</button>
           </div>
-          <div class="uqc-explain" id="uqex-u2q2"><strong>正解:②</strong><br>各党の得票数を1,2,3…で割ります: A党 2400,1200,800,600 / B党 1200,600,400 / C党 600,300,200。商が大きい順4つ:2400(A),1200(A),1200(B),600(A/B/C同点だが正確には) → A2議席,B1議席,C1議席となる。</div>
+          <div class="uqc-explain" id="uqex-u2q2"><strong>正解:③</strong><br>各党の得票数を1,2,3…で割ります: A党 2400,1200,800,600 / B党 1200,600,400 / C党 600,300,200。商が大きい順4つ:2400(A),1200(A),1200(B),800(A) → A3議席,B1議席,C0議席となる。</div>
         </div>
         <div class="unit-btns">
           <button class="unit-btn check" onclick="judgeUnitQuiz('u2',3)">✔ 採点する</button>
