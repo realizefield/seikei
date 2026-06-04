@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉑ 資本主義経済の歴史</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-radius:9px 9px 0 0}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.gtbl td:first-child{font-weight:700;background:#f0f4ff;color:var(--blue)}
+.note-box{font-size:.78em;color:var(--muted);margin-top:9px;padding:7px 12px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.6}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+/* 過去問セクション */
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em;border-radius:9px 9px 0 0}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-src{font-size:.72em;color:var(--muted);margin-left:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+/* tip */
+[data-tip]{cursor:help;border-bottom:1.5px dotted var(--gold);color:inherit;position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.75em;white-space:pre-wrap;max-width:260px;min-width:120px;padding:6px 10px;border-radius:6px;z-index:500;line-height:1.55;pointer-events:none;font-weight:400;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉑ 資本主義経済の歴史</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- 単元1: 資本主義と社会主義の特色 -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">資本主義経済と社会主義経済の特色</div></div>
+  <div class="s-body">
+
+    <table class="gtbl">
+      <thead>
+        <tr><th style="width:50%">資本主義経済</th><th style="width:50%">社会主義経済</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>会社設立・生産・価格を各企業が自由に決める<span class="blank show" data-ans="自由主義経済">自由主義経済</span>。商品は市場の自由競争で売買される<span class="blank show" data-ans="市場経済">市場経済</span>。</td>
+          <td>何をどれだけ作るかの計画は国が立てるため、企業が自由に決められ<span class="blank show" data-ans="ない">ない</span><span class="blank show" data-ans="計画経済">計画経済</span>。</td>
+        </tr>
+        <tr>
+          <td>土地・機械・工場など生産手段を個人所有できる<span class="blank show" data-ans="私有財産">私有財産</span>制度。私企業が経済活動の中心。</td>
+          <td>生産手段は<span class="blank show" data-ans="国有">国有</span>か共同所有。ほとんどの会社が<span class="blank show" data-ans="国営企業">国営企業</span>。労働者は<span class="blank show" data-ans="国営企業">国営企業</span>で働く<span class="blank show" data-ans="公務員">公務員</span>。</td>
+        </tr>
+        <tr>
+          <td><span class="blank show" data-ans="資本家">資本家</span>と<span class="blank show" data-ans="労働者">労働者</span>の２階級が存在。資本家が労働者を雇って生産・販売活動を行う。</td>
+          <td>資本家や地主は存在しない。企業間の自由競争はない。</td>
+        </tr>
+        <tr>
+          <td>企業は利潤を追求するため活動する。企業間の自由競争が行われる。</td>
+          <td>企業間の自由競争はない。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>資本主義経済の特色として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 生産手段は国有または共同所有が原則である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② 国が生産計画を立て、企業は自由に決めることができない。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ 資本家と労働者の２階級が存在し、企業は利潤を追求する。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ 企業間の自由競争は原則として行われない。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>①②④は社会主義経済の特色。資本主義は私有財産制・自由競争・利潤追求が基本。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>社会主義経済における労働者の地位として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,1)">① 民間企業に雇用され、賃金交渉を自由に行える。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,1)">② 国営企業で働く公務員として位置づけられる。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,1)">③ 資本家として生産手段を所有し利潤を追求する。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,1)">④ 市場で自由に競争し、商品を売買する。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>社会主義では生産手段は国有・共同所有。労働者は国営企業で働く公務員として位置づけられる。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元2: 資本主義の成立期 -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">資本主義の成立期（産業革命と自由放任主義）</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">産業革命</div>
+      <div class="pcont">
+        <p>資本主義経済は、18世紀にイギリスで起こった<span class="blank show" data-ans="産業革命">産業革命</span>から発展しました。</p>
+        <p>14世紀イギリスでは毛織物工業がさかんになり、地主は農民を追い出して農地を柵で囲い、羊を飼いました。これを<span class="blank show" data-ans="エンクロージャー">エンクロージャー</span>（囲い込み）といいます。土地を追われた農民は都市での労働者となりました。</p>
+        <p>産業革命以前の生産形態：問屋（商業資本家）が原料を貸与し農家が機織りなどをした<span class="blank show" data-ans="問屋制家内">問屋制家内</span>工業、資本家が工場を作り労働者を雇い分業で生産させた<span class="blank show" data-ans="工場制家内">工場制家内</span>工業（別名<span class="blank show" data-ans="マニュファクチャー">マニュファクチャー</span>）。</p>
+        <p>蒸気機関を動力として機械で大量生産する<span class="blank show" data-ans="工場制機械">工場制機械</span>工業へと変革しました。このような産業の大変革を<span class="blank show" data-ans="産業革命">産業革命</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">アダム＝スミス</div>
+      <div class="pcont">
+        <p>資本主義を理論的に支えたのはイギリスの経済学者<strong data-tip="1723〜1790年。スコットランド生まれ。経済学の父と呼ばれる。">アダム＝スミス</strong>です。著書『<span class="blank show" data-ans="国富論(諸国民の富)">国富論(諸国民の富)</span>』で「国家は経済活動に干渉せず（<span class="blank show" data-ans="自由放任">自由放任</span>主義）、市場での自由競争に任せれば、神の『<span class="blank show" data-ans="見えざる手">見えざる手</span>』に導かれるように社会全体に利益がもたらされる」と述べています。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">ラッサール</div>
+      <div class="pcont">
+        <p>ドイツの国家社会主義者<strong data-tip="1825〜1864年。ドイツの社会主義者・労働運動指導者。">ラッサール</strong>は、自由放任主義のもとで政府が外敵の防御・国内治安・必要最小限の公共事業にとどめるべきという国家観を<span class="blank show" data-ans="夜警国家">夜警国家</span>（小さな政府）と呼びました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>エンクロージャー（囲い込み）の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,3)">① 工場を囲む塀を建設し、労働者が逃げられないようにした制度。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,3)">② 産業革命後に機械を導入するために工場を柵で囲う政策。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,3)">③ 国家が農民に対して農地を強制的に返還させた制度。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,3)">④ 地主が農民を追い出し農地を柵で囲って羊を飼った動き。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解:④</strong><br>エンクロージャーは毛織物工業のための羊毛確保が目的。農民は土地を追われて都市労働者となった。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>アダム＝スミスが説いた「見えざる手」に関する記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,1)">① 国家が市場に積極的に介入することで経済が調整されるという考え方。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,1)">② 市場での自由競争に任せれば自然に生産・消費が調整されるという考え方。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,1)">③ 技術革新によって経済が発展するという考え方。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,1)">④ 国家が计画経済で社会全体の利益を守るという考え方。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解:②</strong><br>アダム＝スミスは自由放任主義を主張。「見えざる手」とは、各人が自己利益を追求することで市場が自動調整されるメカニズムのこと。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>マニュファクチャーの説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q2',0,2)">① 蒸気機関を動力として機械で大量生産する工場形態。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',1,2)">② 問屋が農家に原料を貸与して家内で製品を作らせる形態。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',2,2)">③ 資本家が工場を建て労働者を雇い分業で生産させる工場制家内工業。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',3,2)">④ 個々の農家が自給自足的に生産する伝統的農業形態。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q2"><strong>正解:③</strong><br>マニュファクチャー（工場制手工業）は資本家が工場を作り労働者を分業で生産させる形態。①は工場制機械工業、②は問屋制家内工業。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元3: 資本主義の変容 -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">資本主義の変容（独占・修正資本主義・ケインズ）</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">独占資本主義</div>
+      <div class="pcont">
+        <p>産業革命で企業が銀行とつながり、合併して巨大企業が生まれ、土地・建物が独占されるようになりました。このような資本主義を<span class="blank show" data-ans="独占資本主義">独占資本主義</span>といいます。</p>
+        <p>政府は生産地を求めて植民地拡大政策に乗り出す<span class="blank show" data-ans="帝国主義">帝国主義</span>国家へと変わっていきました。</p>
+        <p>オーストリアの経済学者<strong data-tip="1883〜1950年。オーストリア・ハンガリー帝国生まれ。著書『経済発展の理論』">シュンペーター</strong>は、著書「経済発展の理論」で、資本主義発展の原動力に古いものを破壊し新しいものを創造する「<span class="blank show" data-ans="技術革新イノベーション">技術革新イノベーション</span>」（創造的破壊）を重要視しました。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">修正資本主義</div>
+      <div class="pcont">
+        <p>1929年ニューヨークのウォール街の株価急落により<span class="blank show" data-ans="世界恐慌">世界恐慌</span>が起きました。各国は自由放任主義をやめ、国家が市場に介入するとともに社会保障により貧富の差の是正を図りました。このような資本主義を<span class="blank show" data-ans="修正資本主義">修正資本主義</span>といいます。民間と公共団体が補い合うので<span class="blank show" data-ans="混合経済">混合経済</span>とも呼ばれます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">ケインズ</div>
+      <div class="pcont">
+        <p>修正資本主義の根本原理はイギリスの経済学者<strong data-tip="1883〜1946年。著書『雇用・利子および貨幣の一般理論』で現代マクロ経済学の基礎を築いた。">ケインズ</strong>によりもたらされました。著書『<span class="blank show" data-ans="雇用・利子および貨幣の一般理論">雇用・利子および貨幣の一般理論</span>』で、実際にお金を払って商品を購入する購買力を伴った需要を<span class="blank show" data-ans="有効需要">有効需要</span>と名付け、その国の経済は有効需要の大きさで決まるとしました。</p>
+        <p>「不況の原因は有効需要の不足による。政府が金融政策や財政政策を行い、有効需要を増やせば不況から脱出できる」とし、公共投資で雇用を生み出すことを提唱しました。</p>
+        <p>世界恐慌後のアメリカ大統領<strong data-tip="第32代アメリカ大統領。1933〜1945年在任。ケインズ理論に基づきニューディール政策を実施。">フランクリン＝ローズヴェルト</strong>はケインズ理論に基づき<span class="blank show" data-ans="ニューディール政策">ニューディール政策</span>を行いました。テネシー川流域開発公社（<span class="blank show" data-ans="TVA">TVA</span>）を設立しダム建設などで雇用を創出しました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>ケインズの「有効需要」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,3)">① 国家が計画的に供給する財・サービスの総量。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,3)">② 技術革新によって生み出された新しい生産能力。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,3)">③ 将来の利益を期待した投機的な需要。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,3)">④ 実際にお金を払って商品を購入する購買力を伴った需要。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解:④</strong><br>有効需要とは購買力を伴った需要のこと。ケインズは国の経済規模は有効需要の大きさで決まると主張した。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>世界恐慌後のアメリカで実施されたニューディール政策の中心的な取り組みとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,1)">① 金融規制を緩和し、民間投資を促進した。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,1)">② テネシー川流域でダム建設などの公共投資を行い雇用を創出した。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,1)">③ 関税を引き下げ、自由貿易を推進した。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,1)">④ 農業生産量を拡大し、食料輸出を促進した。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解:②</strong><br>ニューディール政策の代表例がTVA（テネシー川流域開発公社）によるダム建設。ケインズ理論に基づく公共投資で有効需要を創出した。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>修正資本主義について正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q2',0,2)">① 国家が経済活動から完全に撤退し、市場に委ねる体制。</button>
+          <button class="uqc" onclick="ansUQ('u3q2',1,2)">② 生産手段を国有化し、計画経済を取り入れた体制。</button>
+          <button class="uqc" onclick="ansUQ('u3q2',2,2)">③ 国家が市場に介入し、社会保障で貧富の格差是正を図る体制。</button>
+          <button class="uqc" onclick="ansUQ('u3q2',3,2)">④ 企業間競争を禁止し、カルテルを合法化した体制。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q2"><strong>正解:③</strong><br>修正資本主義は1929年世界恐慌後に登場。自由放任主義を修正し、国家が市場介入・社会保障を行う。民間と公共が補い合うので混合経済とも呼ばれる。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元4: 反ケインズ主義・小さな政府 -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">反ケインズ主義と「小さな政府」への動き</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">反ケインズ主義</div>
+      <div class="pcont">
+        <p>石油危機以降、財政政策による有効需要拡大はインフレや財政赤字をもたらし、<span class="blank show" data-ans="スタグフレーション">スタグフレーション</span>（景気停滞とインフレが同時発生）が深刻化しました。ケインズ主義に反対する<span class="blank show" data-ans="反ケインズ主義">反ケインズ主義</span>が生まれ、<span class="blank show" data-ans="小さな">小さな</span>政府が求められました。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">フリードマン</div>
+      <div class="pcont">
+        <p>アメリカの経済学者<strong data-tip="1912〜2006年。シカゴ大学教授。マネタリズムを提唱。ノーベル経済学賞1976年受賞。">フリードマン</strong>は著書『<span class="blank show" data-ans="選択の自由">選択の自由</span>』で、市場機構が機能するため政府の経済政策は経済成長に見合う貨幣の供給量調整に限るべきで<span class="blank show" data-ans="小さな">小さな</span>政府へ戻るべきと主張しました。政府が財政・金融政策によって完全雇用を達成しようとする考え方を<span class="blank show" data-ans="マネタリズム">マネタリズム</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">レーガン・サッチャー・中曽根</div>
+      <div class="pcont">
+        <p>1980年代アメリカの<strong data-tip="第40代アメリカ大統領。1981〜1989年在任。「強いアメリカ」を掲げた。">レーガン</strong>大統領、イギリスの<strong data-tip="イギリス首相1979〜1990年。「鉄の女」と呼ばれた。">サッチャー</strong>首相は、国営企業の民営化・政府規制の緩和・減税政策・財政支出の削減・福祉政策の抑制などを実行しました。それぞれの政策は<span class="blank show" data-ans="レーガノミックス">レーガノミックス</span>、<span class="blank show" data-ans="サッチャリズム">サッチャリズム</span>と呼ばれました。</p>
+        <p>日本では<strong data-tip="第71・72・73代内閣総理大臣。1982〜1987年在任。「戦後政治の総決算」を掲げた。">中曽根康弘</strong>首相のとき、3公社が民営化されました。国鉄→JR、電電公社→NTT、専売公社→JT。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>フリードマンのマネタリズムの説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,2)">① 国家が積極的に財政出動することで有効需要を創出すべきという主張。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,2)">② 技術革新を通じて経済成長を遂げるべきという主張。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,2)">③ 政府の役割を貨幣の供給量調整に限り、市場機能を重視すべきという主張。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,2)">④ 国家が計画的に生産を管理し、所得格差を是正すべきという主張。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解:③</strong><br>マネタリズムはフリードマンが提唱。ケインズ主義の財政政策を批判し、政府の経済介入を最小化し通貨量調整に限るべきと主張した。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>日本の中曽根康弘首相が実施した主な政策として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① ケインズ理論に基づき大規模な公共投資を実施した。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② 国鉄・電電公社・専売公社の3公社を民営化した。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ 農地改革を実施し、地主制を解体した。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ 社会保障費を大幅に拡充し、福祉国家を目指した。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>中曽根内閣（1982〜1987年）では「小さな政府」路線のもと3公社が民営化。国鉄→JR、電電公社→NTT、専売公社→JT。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元5: 社会主義の歴史 -->
+<div class="s-card" data-unit="u5">
+  <div class="s-head-e"><div class="s-icon">5</div><div class="s-ht">社会主義の歴史と修正・移行</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">社会主義の誕生</div>
+      <div class="pcont">
+        <p>資本主義の矛盾を克服し、階級対立のない平等な社会をめざす考え方を<span class="blank show" data-ans="社会主義">社会主義</span>といいます。ドイツの経済学者<strong data-tip="1818〜1883年。ドイツ生まれ。エンゲルスとともに共産主義思想を確立。">マルクス</strong>の主著『<span class="blank show" data-ans="資本論">資本論</span>』の<span class="blank show" data-ans="科学的社会主義">科学的社会主義</span>が根本の理論です。1917年<span class="blank show" data-ans="レーニン">レーニン</span>率いる<span class="blank show" data-ans="ロシア革命">ロシア革命</span>により旧ソ連で誕生しました。</p>
+        <p>19世紀イギリスの実業家<strong data-tip="1771〜1858年。産業革命期の改革家。工場に幼稚園や共済店舗を設けるなど労働者の生活改善に尽力した。">ロバート＝オーエン</strong>は理想的共同社会を構想しましたが科学的分析がなく、マルクスの科学的社会主義に対し<span class="blank show" data-ans="空想的社会主義">空想的社会主義</span>と呼ばれています。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">修正社会主義</div>
+      <div class="pcont">
+        <p>ソ連では1965年に<span class="blank show" data-ans="リーベルマン方式">リーベルマン方式</span>（優良製品を作り利潤を上げた企業・個人にボーナスを与える制度）を採用。旧ユーゴスラビアでは生産を労働者が自主的に管理する<span class="blank show" data-ans="自主管理方式">自主管理方式</span>を取り入れました。このような社会主義を<span class="blank show" data-ans="修正社会主義">修正社会主義</span>といいます。</p>
+        <p>ソ連では1985年<strong data-tip="ソ連共産党書記長1985〜1991年。ペレストロイカ（改革）とグラスノスチ（情報公開）を推進した。">ゴルバチョフ</strong>が<span class="blank show" data-ans="ペレストロイカ">ペレストロイカ</span>（改革）を始め資本主義を取り入れました。情報公開の<span class="blank show" data-ans="グラスノスチ">グラスノスチ</span>も進みました。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">中国・ベトナム</div>
+      <div class="pcont">
+        <p>中国では1958年<span class="blank show" data-ans="人民公社">人民公社</span>制度（村が集団農場・病院・学校・工場を共同運営）がありましたが生産性が低下したため、1987年余剰分の自由市場販売を認める<span class="blank show" data-ans="生産責任制">生産責任制</span>が導入されました。1980年<span class="blank show" data-ans="経済特区">経済特区</span>が設けられ、外国企業を誘致しました。中国はこれらを<span class="blank show" data-ans="社会主義市場経済">社会主義市場経済</span>と呼び、2001年<span class="blank show" data-ans="WTO">WTO</span>に加盟しGDP世界2位となりました。</p>
+        <p>1997年イギリスから<span class="blank show" data-ans="香港">香港</span>、1998年ポルトガルから<span class="blank show" data-ans="マカオ">マカオ</span>が返還され、社会主義と資本主義が共存する<span class="blank show" data-ans="一国二制度">一国二制度</span>が適用されました。ベトナムでは「<span class="blank show" data-ans="ドイモイ（刷新）">ドイモイ（刷新）</span>」という改革が進みました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u5"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u5')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u5')" style="display:none" id="ub-check-u5">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u5')" style="display:none" id="ub-hint-u5">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u5')" style="display:none" id="ub-retry-u5">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u5')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u5" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u5">
+      <div class="unit-quiz-title">📝 単元5 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>マルクスの科学的社会主義に対して、ロバート＝オーエンの社会主義が「空想的」と呼ばれた理由として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q0',0,2)">① 武力革命によって体制を転覆しようとしたから。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',1,2)">② 労働者階級だけでなく資本家とも協力しようとしたから。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',2,2)">③ 科学的な分析がなく、理想的共同社会の構想にとどまっていたから。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',3,2)">④ 国家権力を利用して社会主義を実現しようとしたから。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q0"><strong>正解:③</strong><br>ロバート＝オーエンは理念的・理想主義的なアプローチで、マルクスのような資本主義の科学的分析に基づかなかったため「空想的社会主義」と呼ばれた。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>中国の「社会主義市場経済」の説明として最も適切なものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q1',0,3)">① 純粋な社会主義計画経済を維持しながら貿易のみを自由化した体制。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',1,3)">② 社会主義を放棄し、完全な資本主義市場経済に移行した体制。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',2,3)">③ 香港やマカオにのみ資本主義を認める一国二制度のこと。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',3,3)">④ 社会主義体制を維持しつつ経済特区の設置・市場原理の導入を行う体制。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q1"><strong>正解:④</strong><br>中国は共産党支配・社会主義体制を維持しながら、経済特区設置・市場原理導入・生産責任制など資本主義的要素を取り入れ「社会主義市場経済」と呼んでいる。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元6: 主な経済学者 -->
+<div class="s-card" data-unit="u6">
+  <div class="s-head-e"><div class="s-icon">6</div><div class="s-ht">主な経済学者と比較生産説</div></div>
+  <div class="s-body">
+
+    <table class="gtbl">
+      <thead>
+        <tr><th style="width:18%">学者名</th><th style="width:30%">主な著作</th><th style="width:52%">内容</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="blank show" data-ans="アダム＝スミス">アダム＝スミス</span><br><small>英</small></td>
+          <td>国富論</td>
+          <td>市場価格は神の<span class="blank show" data-ans="見えざる手">見えざる手</span>により調整される。政府が経済に介入しない<span class="blank show" data-ans="自由放任">自由放任</span>主義（<span class="blank show" data-ans="レッセ＝フェール">レッセ＝フェール</span>）を主張。</td>
+        </tr>
+        <tr>
+          <td><span class="blank show" data-ans="マルサス">マルサス</span><br><small>英</small></td>
+          <td>人口論</td>
+          <td>食糧生産量は算術級数的に増加するが、人口は幾何級数的に増加する。食糧生産の重要性を主張。</td>
+        </tr>
+        <tr>
+          <td><span class="blank show" data-ans="リカード">リカード</span><br><small>英</small></td>
+          <td>経済学および課税の原理</td>
+          <td>各国が得意なものを生産し交換しあった方が利益になるという<span class="blank show" data-ans="比較生産説">比較生産説</span>による自由貿易を主張。</td>
+        </tr>
+        <tr>
+          <td><span class="blank show" data-ans="シュンペーター">シュンペーター</span><br><small>墺</small></td>
+          <td>経済発展の理論</td>
+          <td>資本主義発展はイノベーション（<span class="blank show" data-ans="技術革新">技術革新</span>）が大切。旧来の仕組みを作り変える創造的破壊により経済が発展する。</td>
+        </tr>
+        <tr>
+          <td><span class="blank show" data-ans="ケインズ">ケインズ</span><br><small>英</small></td>
+          <td>雇用・利子及び貨幣の一般理論</td>
+          <td>その国の経済は、実際にお金を払って商品を購入する購買力をもった需要＝<span class="blank show" data-ans="有効需要">有効需要</span>の大きさで決まる。これを実行したのがニューディール政策。</td>
+        </tr>
+        <tr>
+          <td><span class="blank show" data-ans="フリードマン">フリードマン</span><br><small>米</small></td>
+          <td>選択の自由</td>
+          <td>ケインズの考えを批判し政府が貨幣量の調整をするという<span class="blank show" data-ans="マネタリズム">マネタリズム</span>を提唱した。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin:14px 0;padding:16px 18px;background:#f0f4ff;border-radius:8px;border-left:4px solid var(--blue);font-size:.88em;line-height:1.8">
+      <div style="font-weight:700;color:var(--blue);margin-bottom:12px;font-size:.95em">📊 リカードの比較生産説 — 数値で理解する</div>
+
+      <div style="font-weight:700;color:var(--ink);margin-bottom:6px">❶ 1単位を作るのに必要な人数（少ないほど得意）</div>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:.9em">
+        <thead>
+          <tr>
+            <th style="background:var(--blue);color:#fff;padding:6px 10px;border:1px solid #b0bbcc;text-align:center"></th>
+            <th style="background:var(--blue);color:#fff;padding:6px 10px;border:1px solid #b0bbcc;text-align:center">🔧 機械 1単位</th>
+            <th style="background:var(--blue);color:#fff;padding:6px 10px;border:1px solid #b0bbcc;text-align:center">🌾 小麦 1単位</th>
+            <th style="background:var(--blue);color:#fff;padding:6px 10px;border:1px solid #b0bbcc;text-align:center">得意</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;font-weight:700;text-align:center">A国</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#d4f5e2;text-align:center;font-weight:700;color:var(--green)">10人 ✔</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#fff;text-align:center">100人</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#f8fff8;text-align:center;font-weight:700;color:var(--green)">🔧 機械</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;font-weight:700;text-align:center">B国</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#fff;text-align:center">40人</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#d4f5e2;text-align:center;font-weight:700;color:var(--green)">20人 ✔</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#f8fff8;text-align:center;font-weight:700;color:var(--green)">🌾 小麦</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size:.81em;color:var(--muted);margin-bottom:14px;padding:6px 10px;background:#fff;border-radius:4px">👆 A国は機械が10人で作れて圧倒的に得意。B国は小麦が20人で作れて得意。</div>
+
+      <div style="font-weight:700;color:var(--ink);margin-bottom:6px">❷ それぞれの得意な商品に全員で集中すると？</div>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:.9em">
+        <thead>
+          <tr>
+            <th style="background:#2c3e50;color:#fff;padding:6px 10px;border:1px solid #8899aa;text-align:center"></th>
+            <th style="background:#2c3e50;color:#fff;padding:6px 10px;border:1px solid #8899aa;text-align:center">労働者数</th>
+            <th style="background:#2c3e50;color:#fff;padding:6px 10px;border:1px solid #8899aa;text-align:center">生産物</th>
+            <th style="background:#2c3e50;color:#fff;padding:6px 10px;border:1px solid #8899aa;text-align:center">計算</th>
+            <th style="background:#2c3e50;color:#fff;padding:6px 10px;border:1px solid #8899aa;text-align:center">生産量</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;font-weight:700;text-align:center">A国</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;text-align:center">110人</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;text-align:center">🔧 機械のみ</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;text-align:center">110 ÷ 10</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#fff3cd;text-align:center;font-weight:700;color:var(--red);font-size:1.05em">11単位</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;font-weight:700;text-align:center">B国</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;text-align:center">60人</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;text-align:center">🌾 小麦のみ</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;text-align:center">60 ÷ 20</td>
+            <td style="padding:7px 10px;border:1px solid #b0bbcc;background:#fff3cd;text-align:center;font-weight:700;color:var(--red);font-size:1.05em">3単位</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:var(--ink);color:#fff;border-radius:6px;padding:11px 14px;line-height:1.85">
+        <strong style="color:var(--gold2)">✅ 結論</strong><br>
+        各国が得意な商品に特化して自由貿易をすると、<br>
+        <strong style="color:var(--gold2)">両国の利益が最大化される</strong> ― これが <strong style="color:var(--gold2)">比較生産説（比較優位論）</strong> です。
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u6"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u6')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u6')" style="display:none" id="ub-check-u6">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u6')" style="display:none" id="ub-hint-u6">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u6')" style="display:none" id="ub-retry-u6">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u6')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u6" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u6">
+      <div class="unit-quiz-title">📝 単元6 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>次の学者と著作の組み合わせとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u6q0',0,0)">① アダム＝スミス — 国富論 / リカード — 経済発展の理論</button>
+          <button class="uqc" onclick="ansUQ('u6q0',1,0)">② アダム＝スミス — 資本論 / マルサス — 人口論</button>
+          <button class="uqc" onclick="ansUQ('u6q0',2,0)">③ ケインズ — 選択の自由 / フリードマン — 雇用・利子および貨幣の一般理論</button>
+          <button class="uqc" onclick="ansUQ('u6q0',3,0)">④ ケインズ — 選択の自由 / シュンペーター — 比較生産説</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u6q0"><strong>正解:①</strong><br>アダム＝スミス→国富論、マルサス→人口論、リカード→経済学および課税の原理、シュンペーター→経済発展の理論、ケインズ→雇用・利子および貨幣の一般理論、フリードマン→選択の自由。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>リカードの比較生産説の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u6q1',0,2)">① すべての商品で生産コストが低い国が世界市場を支配するという理論。</button>
+          <button class="uqc" onclick="ansUQ('u6q1',1,2)">② 各国が均等に全商品を生産しあうことで貿易の利益が最大化されるという理論。</button>
+          <button class="uqc" onclick="ansUQ('u6q1',2,2)">③ 各国が相対的に得意な生産物に特化して自由貿易をした方が全体の利益が大きいという理論。</button>
+          <button class="uqc" onclick="ansUQ('u6q1',3,2)">④ 関税を引き上げて国内産業を保護する方が国民全体の利益になるという理論。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u6q1"><strong>正解:③</strong><br>比較生産説は比較優位の原理。絶対的に劣っていても、相対的に得意な分野に特化し貿易をした方が両国にとって利益が大きくなるという自由貿易の理論的根拠。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 過去問セクション -->
+<div class="s-card">
+  <div class="s-head-k">📋 過去問チャレンジ</div>
+
+  <!-- 問1 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>産業革命について述べた文として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ①</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)" data-tip="問屋制家内工業の説明に近い">① 問屋制家内工業とは、資本家が工場を作り労働者を雇って機械で大量生産する形態である。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)" data-tip="正解の選択肢">② 産業革命後、蒸気機関を動力とした工場制機械工業が普及し、綿製品などが機械で大量生産されるようになった。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)" data-tip="エンクロージャーの説明と混同">③ エンクロージャーとは、農民が自発的に共同耕作地を柵で囲い、集落を守った運動である。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)" data-tip="マニュファクチャーは工場制機械工業ではない">④ マニュファクチャーとは蒸気機関を利用した工場制機械工業のことであり、産業革命の中核を担った。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解: ②</strong><br>②正しい。産業革命で蒸気機関を動力とする工場制機械工業が成立し、大量生産が可能となった。①誤り：問屋制家内工業は農家が家内で生産する形態。③誤り：エンクロージャーは地主が農民を追い出して柵で囲い羊を飼ったもの。④誤り：マニュファクチャーは手工業による工場制家内工業。</div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>アダム＝スミスの経済思想として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ②</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)" data-tip="正解の選択肢">① 国家が経済に干渉せず、市場での自由競争に任せれば「見えざる手」により社会全体に利益がもたらされる。</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)" data-tip="ケインズの主張">② 政府は財政政策や金融政策で有効需要を拡大させ、景気を回復すべきである。</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)" data-tip="マルクスの主張">③ 資本主義は矛盾を抱えており、労働者階級が革命によって生産手段を共有化すべきである。</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)" data-tip="フリードマンの主張">④ 政府の役割は貨幣供給量の調整に限定すべきで、財政政策による有効需要の拡大は不要である。</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解: ①</strong><br>①正しい。アダム＝スミスは自由放任主義（レッセ＝フェール）を主張。「見えざる手」が市場を調整するとした。②はケインズ、③はマルクス、④はフリードマンの主張。</div>
+  </div>
+
+  <!-- 問3 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>ケインズの経済理論についての記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ③</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)" data-tip="アダム＝スミスの主張">① 市場経済における自由競争こそが最も効率的な資源配分を実現し、政府の介入は不要である。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)" data-tip="フリードマンの主張">② 政府は貨幣供給量の管理のみに専念すべきで、財政政策は長期的に経済を改善しない。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)" data-tip="マルクスの主張">③ 資本主義は搾取の仕組みをもっており、労働者革命により生産手段を共有化すべきである。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)" data-tip="正解の選択肢">④ 不況の原因は有効需要の不足であり、政府の公共投資などで有効需要を増やせば景気回復できる。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解: ④</strong><br>④正しい。ケインズは有効需要不足が不況の原因と主張。政府の財政政策（公共投資）で有効需要を増やすことを提唱。①はアダム＝スミス、②はフリードマン、③はマルクスの主張。</div>
+  </div>
+
+  <!-- 問4 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>修正資本主義に関する記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ④</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)" data-tip="正解の選択肢">① 1929年の世界恐慌後、自由放任主義を修正し国家が市場に介入するとともに社会保障で格差是正を図る体制。</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)" data-tip="社会主義経済の特色">② 生産手段の国有化と計画経済を通じて平等な社会を実現しようとする体制。</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)" data-tip="独占資本主義の特色">③ 大企業が合併・独占することで産業を支配する経済体制。</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)" data-tip="自由主義経済の特色">④ 国家の経済介入を排除し、市場の自動調節機能に完全に委ねる体制。</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解: ①</strong><br>①正しい。修正資本主義は世界恐慌後の反省から生まれた。ケインズ理論を基礎に国家が市場介入・社会保障を行う。民間と公共が補い合うので混合経済とも呼ばれる。</div>
+  </div>
+
+  <!-- 問5 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>1980年代の「小さな政府」への動きとして最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑤</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)" data-tip="ニューディール政策はケインズ主義">① アメリカのルーズヴェルト大統領がニューディール政策を実施し、大規模な公共投資で有効需要を創出した。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)" data-tip="正解の選択肢">② アメリカのレーガン大統領やイギリスのサッチャー首相が国営企業の民営化・規制緩和・減税を実施した。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)" data-tip="社会主義的な政策">③ 各国政府が生産手段を国有化し、計画経済で経済運営を行った。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)" data-tip="修正資本主義の内容">④ ケインズ理論に基づき各国が協調して有効需要を拡大する財政政策を実施した。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解: ②</strong><br>②正しい。レーガノミックス（アメリカ）、サッチャリズム（イギリス）、中曽根内閣（日本）が代表例。フリードマンのマネタリズム・小さな政府論に基づく政策群。</div>
+  </div>
+
+  <!-- 問6 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>社会主義経済の特色として誤っているものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑥</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)" data-tip="社会主義の特色として正しい">① 生産手段は国有または共同所有を原則とする。</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)" data-tip="社会主義の特色として正しい">② 国が生産計画を立て、企業は自由に決めることができない計画経済である。</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)" data-tip="正解：これは資本主義の特色">③ 資本家と労働者の2階級が存在し、企業は利潤を追求するために活動する。</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)" data-tip="社会主義の特色として正しい">④ 労働者は国営企業で働く公務員として位置づけられる。</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解: ③</strong><br>③は資本主義経済の特色。社会主義では資本家・地主は存在せず、企業間の自由競争もない。①②④はすべて社会主義経済の特色として正しい。</div>
+  </div>
+
+  <!-- 問7 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>ソ連の経済改革についての記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑦</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)" data-tip="中国の経済特区と混同">① ゴルバチョフが経済特区を設置し、外国企業の誘致を図った。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)" data-tip="正解の選択肢">② ゴルバチョフがペレストロイカ（改革）を推進し、個人経営を認めるなど資本主義的要素を取り入れた。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)" data-tip="ベトナムの改革と混同">③ ゴルバチョフが「ドイモイ（刷新）」政策を実施し、経済の自由化を進めた。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)" data-tip="1965年リーベルマン方式は正しいが対象が違う">④ 1985年にリーベルマン方式を導入し、優良企業にボーナスを与える制度を設けた。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解: ②</strong><br>②正しい。ゴルバチョフは1985年書記長就任後、ペレストロイカ（改革）とグラスノスチ（情報公開）を推進。①③は中国・ベトナムの改革。④はリーベルマン方式は1965年の話で正確ではない。</div>
+  </div>
+
+  <!-- 問8 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr8"></div>
+    <div class="kq-stem"><span class="kq-num">問8</span>リカードの比較生産説についての記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑧</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(8,0,this)" data-tip="関税は比較生産説と逆の政策">① 各国が関税を引き上げて国内産業を保護することで、国際的な利益が最大化される。</button>
+      <button class="kqc" onclick="ansKakomon(8,1,this)" data-tip="すべての商品で比較優位は不要">② 生産コストがすべての商品で他国より低い国だけが自由貿易の恩恵を受けられる。</button>
+      <button class="kqc" onclick="ansKakomon(8,2,this)" data-tip="正解の選択肢">③ 各国が相対的に得意な生産物に特化して自由貿易を行うことで、全体として大きな利益が得られる。</button>
+      <button class="kqc" onclick="ansKakomon(8,3,this)" data-tip="生産コストの均等化は比較生産説の結論ではない">④ 自由貿易によって各国の生産コストが均等化され、格差がなくなる。</button>
+    </div>
+    <div class="kq-explain" id="ke8"><strong>正解: ③</strong><br>③正しい。比較生産説（比較優位論）はリカードが提唱。絶対的に生産効率が低くても、相対的に得意な分野に特化して貿易すれば両国に利益が生じる。自由貿易の理論的根拠となっている。</div>
+  </div>
+
+</div><!-- /過去問セクション -->
+
+</div><!-- /main -->
+
+<script>
+// ── 花吹雪 ──────────────────────────────────────
+function launchConfetti(){
+  const colors=['#c8972a','#1a3a6b','#c0392b','#1a6b3a','#f0c040','#e67e22'];
+  for(let i=0;i<90;i++){
+    const p=document.createElement('div');
+    const size=Math.random()*9+5;
+    p.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}vw;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};z-index:9999;pointer-events:none;animation:cf ${1.4+Math.random()*1.6}s ease-in ${Math.random()*0.8}s forwards`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3500);
+  }
+}
+const cfStyle=document.createElement('style');
+cfStyle.textContent='@keyframes cf{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}';
+document.head.appendChild(cfStyle);
+
+// ── 語群チャレンジ ──────────────────────────────
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{
+    b.classList.remove('show','ok','ng');
+    b.textContent='';
+  });
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-0.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';
+    c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){
+    chip.classList.remove('sel');
+    return;
+  }
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;
+      b.classList.add('show');
+      chip.classList.remove('sel');
+      chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let correct=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    const ans=b.getAttribute('data-ans');
+    if(b.textContent===ans){
+      b.classList.add('ok'); b.classList.remove('ng');
+      correct++;
+    } else {
+      b.classList.add('ng'); b.classList.remove('ok');
+    }
+  });
+  const scoreEl=document.getElementById(`ub-score-${u}`);
+  scoreEl.textContent=`${correct}/${total}問正解`;
+  scoreEl.style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+  if(correct===total) launchConfetti();
+}
+
+function hintUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{
+    if(!b.classList.contains('show')){
+      b.textContent=b.getAttribute('data-ans');
+      b.classList.add('show');
+    }
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+
+function retryUnit(u){ startUnitChallenge(u); }
+
+function openUnitQuiz(u){
+  document.getElementById(`uq-${u}`).classList.toggle('on');
+}
+
+// ── 確認問題採点 ────────────────────────────────
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('correct');
+    else if(i===choice&&choice!==correct) b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+
+// ── 過去問採点(0始まりインデックス) ──────────────
+function ansKakomon(qnum,selected,el){
+  // 正解マップ(0始まり)
+  // 問1:②→1, 問2:①→0, 問3:④→3, 問4:①→0, 問5:②→1
+  // 問6:③→2, 問7:②→1, 問8:③→2
+  const correctMap={
+    1:1,
+    2:0,
+    3:3,
+    4:0,
+    5:1,
+    6:2,
+    7:1,
+    8:2
+  };
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong')) return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+
+</body>
+</html>

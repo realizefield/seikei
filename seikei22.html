@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉒ 経済理論(1) 経済主体・株式会社</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-radius:9px 9px 0 0}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.gtbl td:first-child{font-weight:700;background:#f0f4ff;color:var(--blue)}
+.note-box{font-size:.78em;color:var(--muted);margin-top:9px;padding:7px 12px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.6}
+.important-box{font-size:.86em;margin:12px 0;padding:12px 16px;background:#fffbe6;border-radius:6px;border-left:4px solid var(--gold);line-height:1.85}
+.important-box strong{color:var(--red)}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+/* 過去問セクション */
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em;border-radius:9px 9px 0 0}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-src{font-size:.72em;color:var(--muted);margin-left:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+/* tip */
+[data-tip]{cursor:help;border-bottom:1.5px dotted var(--gold);color:inherit;position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.75em;white-space:pre-wrap;max-width:260px;min-width:120px;padding:6px 10px;border-radius:6px;z-index:500;line-height:1.55;pointer-events:none;font-weight:400;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉒ 経済理論(1) 経済主体・株式会社</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- 単元1: 経済活動と財・サービス -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">経済活動と財・サービス</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">経済活動</div>
+      <div class="pcont">
+        <p>商品を生産し販売し、購入し消費することが繰り返されることを<span class="blank show" data-ans="経済活動">経済活動</span>といい、取引される場を<span class="blank show" data-ans="市場">市場</span>といいます。</p>
+        <p>商品は<span class="blank show" data-ans="財">財</span>と<span class="blank show" data-ans="サービス">サービス</span>の2種類があります。テレビ・自動車などの形ある商品が<strong>財</strong>、医療や教育のように何かをしてもらうものが<strong>サービス</strong>です。</p>
+        <p>特に、財の中でも、国や地方公共団体が人々に供給する道路・公園・警察・消防などを<span class="blank show" data-ans="公共財">公共財</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">耐久消費財 / 非耐久消費財</div>
+      <div class="pcont">
+        <p>家電製品や車・住宅など、長期使用に耐える消費財を<span class="blank show" data-ans="耐久消費財">耐久消費財</span>といいます。一方、食料品など短期で消費されるものを<span class="blank show" data-ans="非耐久消費財">非耐久消費財</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>公共財の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 民間企業が利潤を目的として供給する財・サービス。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② 形がなく医療や教育のように何かをしてもらうサービス全般。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ 国や地方公共団体が人々に供給する道路・公園・警察・消防などの財やサービス。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ 家電製品や自動車など長期使用に耐える消費財のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>公共財は国・地方公共団体が供給する道路・公園・警察・消防など。①は私企業が提供する財、②はサービスの説明、④は耐久消費財の説明。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>耐久消費財の例として最も適切なものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,1)">① 毎日消費するパンや牛乳。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,1)">② 長期使用に耐える自動車や家電製品。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,1)">③ 医療機関での診察や治療。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,1)">④ 道路・公園などの公共インフラ。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>耐久消費財は車・家電・住宅など長期使用に耐えるもの。①は非耐久消費財、③はサービス、④は公共財。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元2: 経済主体と経済循環 -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">経済主体と経済循環</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">3つの経済主体</div>
+      <div class="pcont">
+        <p>経済は、消費の中心的活動をする<span class="blank show" data-ans="家計">家計</span>、商品の生産を行う<span class="blank show" data-ans="企業">企業</span>、社会生活を営むための公共的な道路・病院・学校を運営する<span class="blank show" data-ans="政府">政府</span>の3つの要素で成り立っています。</p>
+        <p>この家計・企業・政府の3つを<span class="blank show" data-ans="経済主体">経済主体</span>といい、3つが結びついて循環することを<span class="blank show" data-ans="経済循環">経済循環</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">可処分所得・エンゲル係数</div>
+      <div class="pcont">
+        <p>家計に入ってくる所得のうち、政府に納める直接税や社会保険料を除いた自由に使える部分を<span class="blank show" data-ans="可処分所得">可処分所得</span>といいます。可処分所得は<span class="blank show" data-ans="消費">消費</span>に使われ、残りは<span class="blank show" data-ans="貯蓄">貯蓄</span>されます。</p>
+
+        <div class="important-box">
+          <strong>【重要】</strong><br>
+          可処分所得 ＝ 所得 ー <span class="blank show" data-ans="直接税">直接税</span> ー <span class="blank show" data-ans="社会保険料">社会保険料</span><br>
+          可処分所得 ＝ <span class="blank show" data-ans="消費">消費</span> ＋ <span class="blank show" data-ans="貯蓄">貯蓄</span>
+        </div>
+
+        <p>家計の消費支出のうちに占める食糧費の割合を<span class="blank show" data-ans="エンゲル係数">エンゲル係数</span>といい、生活水準を示す指標です。食糧費は所得にかかわらず一定額以上必要なので、低所得者ほどエンゲル係数は<span class="blank show" data-ans="大きくなります">大きくなります</span>。これを<span class="blank show" data-ans="エンゲルの法則">エンゲルの法則</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>エンゲル係数についての説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,3)">① 所得に占める貯蓄の割合のこと。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,3)">② 可処分所得に占める消費支出の割合のこと。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,3)">③ 高所得者ほどエンゲル係数が高くなる傾向がある。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,3)">④ 消費支出に占める食糧費の割合のことで、低所得者ほど高くなる。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解:④</strong><br>エンゲル係数は消費支出に占める食糧費の割合。食糧費は最低限必要なため、所得が低いほど食糧費の占める割合（エンゲル係数）が高くなる（エンゲルの法則）。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>可処分所得の計算として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,2)">① 所得 ＋ 直接税 ＋ 社会保険料</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,2)">② 所得 ー 間接税 ー 消費税</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,2)">③ 所得 ー 直接税 ー 社会保険料</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,2)">④ 所得 ー 消費 ー 貯蓄</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解:③</strong><br>可処分所得 ＝ 所得 ー 直接税 ー 社会保険料。この可処分所得が消費と貯蓄に分かれる。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元3: 企業の種類・持分会社と株式会社 -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">企業の種類・持分会社と株式会社</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">生産の三要素</div>
+      <div class="pcont">
+        <p>生産活動に必要な要素は<span class="blank show" data-ans="資本">資本</span>・<span class="blank show" data-ans="労働力">労働力</span>・<span class="blank show" data-ans="土地">土地</span>の3つで、これらを<span class="blank show" data-ans="生産の三要素">生産の三要素</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">企業の種類</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>種類</th><th>説明</th></tr></thead>
+          <tbody>
+            <tr><td>私企業</td><td>民間が出資する企業</td></tr>
+            <tr><td>公企業</td><td>国や地方公共団体が出資する企業【例】東京都水道局・市営地下鉄</td></tr>
+            <tr><td>公私合同企業</td><td>国と民間が出資する企業　【例】<span class="blank show" data-ans="日本銀行">日本銀行</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">持分会社と株式会社</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>種類</th><th>説明</th></tr></thead>
+          <tbody>
+            <tr><td>持分会社</td><td>特定の少数の人が出資し、<span class="blank show" data-ans="人間関係">人間関係</span>で結ばれる会社</td></tr>
+            <tr><td>株式会社</td><td>株式のように不特定多数の人の資金をもとに<span class="blank show" data-ans="資本">資本</span>で結ばれる会社</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note-box">
+          <strong>有限責任</strong>：出資額をこえて責任をとる必要はない<br>
+          <strong>無限責任</strong>：会社が倒産した場合、出資額を超えて自己の財産から支払わなければならない<br>
+          【重要】2005年、会社法が改正され<span class="blank show" data-ans="有限会社">有限会社</span>は廃止となりました。
+        </div>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge dk">会社形態の比較</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>会社形態</th><th>出資者責任</th><th>構成</th><th>特徴</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>株式会社</td>
+              <td><span class="blank show" data-ans="有限責任">有限責任</span></td>
+              <td>株主（出資者）</td>
+              <td>所有と経営が分離。社会的信用が高く上場が可能。</td>
+            </tr>
+            <tr>
+              <td>合同会社</td>
+              <td>有限責任</td>
+              <td>有限責任社員のみ</td>
+              <td>所有と経営が一致。設立費用が安く利益配分を自由に決められる。</td>
+            </tr>
+            <tr>
+              <td>合資会社</td>
+              <td>無限責任＋有限責任</td>
+              <td>無限責任社員1名＋有限責任社員1名（計2名以上）</td>
+              <td>責任の重さが異なる2種類の社員が必要。現在はあまり新設されない。</td>
+            </tr>
+            <tr>
+              <td>合名会社</td>
+              <td><span class="blank show" data-ans="無限責任">無限責任</span></td>
+              <td>無限責任社員のみ</td>
+              <td>全員が会社の借金に対して私財をなげうって責任を負う。親族経営などに多い。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box">最低資本金の制度は撤廃されました（資本金1円から設立可能）。</div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>株式会社の特徴として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,2)">① 特定の少数の人が出資し、人間関係で結ばれる会社。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,2)">② 株主が会社の債務に対して無限の責任を負う。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ 不特定多数の人の資金をもとに資本で結ばれ、所有と経営が分離している。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,2)">④ 無限責任社員と有限責任社員の2種類の社員が必要。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解:③</strong><br>株式会社は不特定多数からの資本調達・有限責任・所有と経営の分離が特徴。①は持分会社、②は合名会社の特色、④は合資会社の特色。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>有限責任の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,0)">① 出資額をこえて責任をとる必要はなく、出資した金額が損失の上限となる。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,0)">② 会社が倒産した場合、出資額を超えて自己財産から支払わなければならない。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,0)">③ 株主と経営者が同一人物であることが条件。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,0)">④ 国や地方公共団体が出資した場合にのみ適用される責任形態。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解:①</strong><br>有限責任は出資額が損失の上限となる仕組み。株主は出資以上の負担をしない。②は無限責任の説明。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元4: 株式会社のしくみ -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">株式会社のしくみと所有・経営の分離</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">株主</div>
+      <div class="pcont">
+        <p>会社の所有者は、有限責任の出資者である<span class="blank show" data-ans="株主">株主</span>です。株主は会社の利益の一部を<span class="blank show" data-ans="配当金">配当金</span>として受け取ります。</p>
+        <p>株主は原則として、自分が出資した株式を自由に売って現金に換えることができます。</p>
+        <p>会社の運営は、<span class="blank show" data-ans="1株1票">1株1票</span>での議決によって決まります。会社の経営は<span class="blank show" data-ans="株主総会">株主総会</span>で選出された<span class="blank show" data-ans="取締役">取締役</span>が行います。これを「所有と経営の分離」といいます。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">拡大再生産・取引形態</div>
+      <div class="pcont">
+        <p>私企業は利潤の最大化のために投資を行い、生産活動の規模を大きくして生産を繰り返そうとします。このような生産の仕方を<span class="blank show" data-ans="拡大再生産">拡大再生産</span>といいます。</p>
+
+        <table class="gtbl" style="margin-top:10px">
+          <thead><tr><th>略称</th><th>正式名称</th><th>意味・具体例</th></tr></thead>
+          <tbody>
+            <tr><td>B to B</td><td>Business to Business</td><td>企業間取引。【例】部品メーカーがトヨタに部品を売る。</td></tr>
+            <tr><td>B to C</td><td>Business to Consumer</td><td>企業対消費者。【例】コンビニ・Amazon・外食チェーン。</td></tr>
+            <tr><td>C to C</td><td>Consumer to Consumer</td><td>消費者間取引。【例】メルカリ・ヤフオク！・Airbnb。</td></tr>
+            <tr><td>B to G</td><td>Business to Government</td><td>企業対行政。【例】道路工事の請負・役所のパソコン導入。</td></tr>
+            <tr><td>G to C</td><td>Government to Consumer</td><td>行政対個人。【例】住民票のオンライン申請・e-Tax。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">R&amp;D・M&amp;A・ステークホルダー</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>用語</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="R&amp;D">R&amp;D</span></td><td>Research and Development。企業が新しい製品・技術を生み出すための研究開発活動。</td></tr>
+            <tr><td><span class="blank show" data-ans="M&amp;A">M&amp;A</span></td><td>Mergers and Acquisitions。会社が他の会社を買収・合併すること。</td></tr>
+            <tr><td><span class="blank show" data-ans="ステークホルダー">ステークホルダー</span></td><td>Stakeholder。企業に関わるすべての利害関係者（株主・従業員・顧客・地域社会など）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>株式会社の「所有と経営の分離」の意味として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,3)">① 株主が会社の日常業務を直接管理・運営すること。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,3)">② 会社の所有者と従業員が完全に分離していること。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,3)">③ 政府と民間企業が共同で会社を運営すること。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,3)">④ 会社の所有者（株主）と実際に経営を行う取締役が異なること。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解:④</strong><br>所有と経営の分離とは、会社の所有者である株主が株主総会で取締役を選び、その取締役が経営を担う仕組みのこと。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>M&amp;Aの説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① 企業が自社の業務の一部を外部業者に委託すること。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② 会社が他の会社を買収したり、複数の会社が合体したりすること。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ 企業が新しい製品・技術を生み出すための研究開発活動。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ 企業が持つ事業の組み合わせ全体を指す戦略概念。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>M&amp;A（Mergers and Acquisitions）は合併・買収のこと。①はアウトソーシング、③はR&amp;D、④は事業ポートフォリオ。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元5: 企業の資金・コーポレートガバナンス -->
+<div class="s-card" data-unit="u5">
+  <div class="s-head-e"><div class="s-icon">5</div><div class="s-ht">企業の資金・コーポレートガバナンス・社会貢献</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">企業の資金</div>
+      <div class="pcont">
+        <p>企業の資金は<span class="blank show" data-ans="内部資金">内部資金</span>と<span class="blank show" data-ans="外部資金">外部資金</span>に分かれます。</p>
+        <table class="gtbl">
+          <thead><tr><th>区分</th><th>種類</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td rowspan="2">内部資金</td>
+              <td><span class="blank show" data-ans="内部留保">内部留保</span></td>
+              <td>企業の利益から配当や役員賞与などを除いた社内に留めておくことのできる利益部分。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="減価償却積立金">減価償却積立金</span></td>
+              <td>長期使用に耐える機械や設備が劣化した際に交換できるよう毎年積み立てるお金。</td>
+            </tr>
+            <tr>
+              <td rowspan="2">外部資金</td>
+              <td><span class="blank show" data-ans="直接金融">直接金融</span></td>
+              <td>株式や社債の発行によって外部から調達した資金。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="間接金融">間接金融</span></td>
+              <td>銀行からの借入金など、銀行を通して間接的に調達した資金。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box">
+          <strong>自己資本</strong>：株式発行で調達した資金・内部留保・減価償却積立金による資本<br>
+          <strong>他人資本</strong>：社債の発行で得た資金・銀行からの借入金による資本
+        </div>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">コーポレートガバナンス</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>用語</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="コンプライアンス">コンプライアンス</span></td><td>法令遵守のこと。comply with the rules（規則に従う）から派生。</td></tr>
+            <tr><td><span class="blank show" data-ans="コーポレートガバナンス">コーポレートガバナンス</span></td><td>会社が正しく運営されているかチェックする仕組み（企業統治）。株主総会が最高意思決定機関。</td></tr>
+            <tr><td><span class="blank show" data-ans="ディスクロージャー">ディスクロージャー</span></td><td>企業が投資家や取引先に対して経営状態・財務状況などの情報を公開すること（情報開示）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">企業の社会貢献・環境</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>用語</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="フィランソロピー">フィランソロピー</span></td><td>企業が教育・医療・環境保全などに寄付や奉仕活動をすること。</td></tr>
+            <tr><td><span class="blank show" data-ans="メセナ">メセナ</span></td><td>企業による文化・芸術活動に対する支援。</td></tr>
+            <tr><td><span class="blank show" data-ans="ゼロエミッション">ゼロエミッション</span></td><td>ある工場からの排出物を別の工場の原材料として使うなど、廃棄物をゼロにする活動。</td></tr>
+            <tr><td>ISO14000シリーズ</td><td>国際標準化機構（ISO）が定めた、環境に配慮した経営を国際的に認証する規格。</td></tr>
+            <tr><td><span class="blank show" data-ans="グリーン購入法">グリーン購入法</span></td><td>2000年に制定。環境への負担の少ない物品の購入を義務づけた法律。</td></tr>
+            <tr><td><span class="blank show" data-ans="リストラクチャリング">リストラクチャリング</span></td><td>本来の意味は「企業の再構築（立て直し）」。不採算部門の切離しや成長分野への集中。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u5"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u5')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u5')" style="display:none" id="ub-check-u5">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u5')" style="display:none" id="ub-hint-u5">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u5')" style="display:none" id="ub-retry-u5">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u5')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u5" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u5">
+      <div class="unit-quiz-title">📝 単元5 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>直接金融の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q0',0,1)">① 銀行からの借入金など、銀行を通して間接的に調達した資金。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',1,1)">② 株式や社債の発行によって外部から直接調達した資金。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',2,1)">③ 企業の内部利益から積み立てた内部留保のこと。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',3,1)">④ 政府が企業に交付する補助金・助成金のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q0"><strong>正解:②</strong><br>直接金融は株式・社債の発行による外部からの調達。①は間接金融（銀行借入）。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>メセナの説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q1',0,3)">① 企業が教育・医療・環境保全などに寄付や奉仕活動をすること。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',1,3)">② 企業が廃棄物ゼロを目指す環境活動のこと。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',2,3)">③ 企業が情報を公開し投資家に経営状態を知らせること。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',3,3)">④ 企業による文化・芸術活動に対する支援のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q1"><strong>正解:④</strong><br>メセナは企業による文化・芸術支援。①はフィランソロピー、②はゼロエミッション、③はディスクロージャー。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 過去問セクション -->
+<div class="s-card">
+  <div class="s-head-k">📋 過去問チャレンジ</div>
+
+  <!-- 問1 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>次の図は、三つの経済主体による国民経済の循環を表している。Xには政府あるいは家計のいずれか一方が、Yには他の一方が入る。図中の矢印A〜Cとその内容ア〜ウとの組合せとして正しいものを、次の①〜⑥のうちから一つ選べ。（ア：賃金・地代・配当・利子　イ：賃金・社会保障給付・サービス　ウ：補助金・財・サービス代金）<span class="kq-src">過去問 ①</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① A－ア　B－イ　C－ウ</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② A－ア　B－ウ　C－イ</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ A－イ　B－ア　C－ウ</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ A－イ　B－ウ　C－ア</button>
+      <button class="kqc" onclick="ansKakomon(1,4,this)">⑤ A－ウ　B－ア　C－イ</button>
+      <button class="kqc" onclick="ansKakomon(1,5,this)">⑥ A－ウ　B－イ　C－ア</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解: ①</strong><br>A（企業→家計）：賃金・地代・配当・利子（ア）。B（政府→家計）：賃金・社会保障給付・サービス（イ）。C（政府→企業）：補助金・財・サービス代金（ウ）。よってXは家計、Yは政府。</div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>次の図は、三つの経済主体間における経済循環の基本構造を示したものである。図中のA〜Cに当てはまるものの組合せとして最も適当なものを、次の①〜⑥のうちから一つ選べ。<span class="kq-src">過去問 ②</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① A 資本 / B 租税・社会保険料 / C 社会資本</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② A 資本 / B 社会資本 / C 租税・社会保険料</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ A 社会資本 / B 資本 / C 租税・社会保険料</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ A 社会資本 / B 租税・社会保険料 / C 資本</button>
+      <button class="kqc" onclick="ansKakomon(2,4,this)">⑤ A 租税・社会保険料 / B 資本 / C 社会資本</button>
+      <button class="kqc" onclick="ansKakomon(2,5,this)">⑥ A 租税・社会保険料 / B 社会資本 / C 資本</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解: ⑤</strong><br>A（家計→政府）：租税・社会保険料。B（企業→家計）：賃金などの資本所得。C（政府→企業・国民）：社会資本（公共サービス）。</div>
+  </div>
+
+  <!-- 問3 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>経済活動に関連して代表的な経済主体には家計・企業・政府などがあげられる。次の説明A〜Cのうち正しいものはどれか。当てはまる説明すべてを含むものを次の①〜⑦のうちから一つ選べ。（A：家計は保有する株や土地などの価格が上がると消費を増やす傾向があり、これは資産効果といわれる。B：企業は生産が一定の地域で集中的に行われることにより生産および流通に必要な経費を節約できることがあり、これは集積の利益といわれる。C：政府は必要な資金が不足する場合に公債を発行して中央銀行に直接引き受けてもらうことがあり、これは公債の市中消化といわれる。）<span class="kq-src">過去問 ③</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① A</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② B</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ C</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ AとB</button>
+      <button class="kqc" onclick="ansKakomon(3,4,this)">⑤ AとC</button>
+      <button class="kqc" onclick="ansKakomon(3,5,this)">⑥ BとC</button>
+      <button class="kqc" onclick="ansKakomon(3,6,this)">⑦ AとBとC</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解: ④（AとB）</strong><br>A正しい：資産効果（株価・地価上昇→消費増）の正しい説明。B正しい：集積の利益（産業集積で調達・物流コスト低下）の正しい説明。C誤り：中央銀行の直接引き受けは「日銀直受け」と呼ばれ財政法で原則禁止。「市中消化」は民間金融機関が国債を購入すること。</div>
+  </div>
+
+  <!-- 問4 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>株式会社では株主は会社の債務に対して[ ア ]よ。会社の債務について出資者がどこまで責任を負うかは[ イ ]も同じだね。[ ウ ]は、そうした事態を避けるために有効だよね。（[ ア ]: a.出資額をこえた責任は負わない / b.出資額をこえた責任を負う　[ イ ]: c.合同会社 / d.合名会社　[ ウ ]: e.会社が株主代表訴訟を通じて株主の責任を追及すること / f.会社に社会的責任を果たさせて幅広いステークホルダーの利益を確保すること）<span class="kq-src">過去問 ④</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① ア－a　イ－c　ウ－e</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② ア－a　イ－c　ウ－f</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ ア－a　イ－d　ウ－e</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ ア－a　イ－d　ウ－f</button>
+      <button class="kqc" onclick="ansKakomon(4,4,this)">⑤ ア－b　イ－c　ウ－e</button>
+      <button class="kqc" onclick="ansKakomon(4,5,this)">⑥ ア－b　イ－c　ウ－f</button>
+      <button class="kqc" onclick="ansKakomon(4,6,this)">⑦ ア－b　イ－d　ウ－e</button>
+      <button class="kqc" onclick="ansKakomon(4,7,this)">⑧ ア－b　イ－d　ウ－f</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解: ②（ア－a　イ－c　ウ－f）</strong><br>ア：株式会社の株主は「有限責任」→a。イ：同じく有限責任のみの会社は「合同会社」→c（合名会社は無限責任のみ）。ウ：株主の行き過ぎた利益追求を抑えるにはCSR（企業の社会的責任）→f。</div>
+  </div>
+
+  <!-- 問5 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>日本における株式会社についての記述として正しいものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑤</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① 独占禁止法の下では、事業活動を支配することを目的として他の株式会社の株式を保有することが禁止されている。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 経営者や従業員に自社の株式を一定の価格で購入する権利を与えることを、R&amp;Dという。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 株式会社のコーポレート・ガバナンスに関しては、バブル経済の崩壊以降、株主の権限の制約が主張されている。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 株式会社の活動によって生じた利潤は、株主への配当以外に、投資のための資金としても利用されている。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解: ④</strong><br>④正しい：利潤は配当のほか内部留保として設備投資に活用される。①誤り：持株会社は1997年独禁法改正で解禁。②誤り：自社株購入権はストックオプション（R&amp;Dは研究開発）。③誤り：バブル崩壊後は株主による監視・権限強化が求められた。</div>
+  </div>
+
+  <!-- 問6 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>日本における企業に関する記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑥</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① 自社の株価の低下を招くような社内の行為をその会社の株主が監視することを、リストラクチャリングという。</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② ある企業の1年間の利潤のうち、株主への分配率が上昇すると内部留保への配分率も上昇し、企業は設備投資を増やすようになる。</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ 世界的に拡大した感染症による経済的影響として、いわゆる巣ごもり需要の増加に対応することで2020年に売上を伸ばした企業があった。</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ 1990年代のバブル経済崩壊後、会社法が制定され、株式会社設立のための最低資本金額が引き上げられた。</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解: ③</strong><br>③正しい：2020年コロナ禍で外出自粛→巣ごもり需要でEC・動画配信などが売上増。①誤り：株主が経営者を監視する仕組みはコーポレートガバナンス。②誤り：配当↑なら内部留保↓（トレードオフ）。④誤り：会社法で最低資本金制度は撤廃（1円から設立可能）。</div>
+  </div>
+
+  <!-- 問7 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>ある基幹事業を中心にいくつかの事業を行っているA社が、自社の持つ事業分野を増やすためのリストラクチャリング（再構築）を行ったことを示す事例として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑦</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)">① 市場の変化によって不振となったA社のある事業をB社として完全に分社化し、その事業をB社の基幹事業として経営させることとした。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)">② A社は、事業の業績の向上によって資産が増えたため、その管理や運用のみをC社に委託した。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)">③ 自社製品の品質向上のため、関連技術をもつD社を買収し、A社の当該製品の事業のみに注力させることとした。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)">④ A社は、自社の基幹事業を行いつつ、成長が期待される事業を創設するため、関連技術をもつE社の株式を完全に取得して吸収合併した。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解: ④</strong><br>「事業分野を増やす」リストラクチャリングの事例。①不振事業の分社化（分野を減らす）②資産運用委託（新分野創出ではない）③特定事業への集中（多角化ではない）④M&amp;Aで新事業取込→事業分野を増やす。</div>
+  </div>
+
+  <!-- 問8 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr8"></div>
+    <div class="kq-stem"><span class="kq-num">問8</span>生徒Xは資本主義経済の成立と発展の概要について考察するためにキーワードを整理したノートにまとめた。ノート中の下線部ア〜エのうち誤っているものを、後の①〜④のうちから一つ選べ。（ア：生産手段を私有できることで、資本蓄積への意欲が高められる。イ：市場での自由な取引を通じて企業は利潤を追求し、その利潤がさらなる設備投資の資金となって経済が成長する。ウ：マルクスは資本主義経済を分析し、資本家と労働者との間の利害の対立構造を明らかにした。エ：ケインズは資本主義経済下での不況の原因は供給能力の不足にあるとの理論を示した。）<span class="kq-src">過去問 ⑧</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(8,0,this)">① 下線部ア</button>
+      <button class="kqc" onclick="ansKakomon(8,1,this)">② 下線部イ</button>
+      <button class="kqc" onclick="ansKakomon(8,2,this)">③ 下線部ウ</button>
+      <button class="kqc" onclick="ansKakomon(8,3,this)">④ 下線部エ</button>
+    </div>
+    <div class="kq-explain" id="ke8"><strong>正解: ④（下線部エ）</strong><br>エが誤り。ケインズは不況の原因を「有効需要（購買力を伴った需要）の不足」と主張した。「供給能力の不足」ではない。ア・イ・ウはいずれも正しい説明。</div>
+  </div>
+
+  <!-- 問9 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr9"></div>
+    <div class="kq-stem"><span class="kq-num">問9</span>次のメモは、企業の土地利用を事例にして、機会費用の考え方とその適用例をまとめたものである。メモ中の空欄ア・イに当てはまる語句として最も適当なものを、後の①〜④のうちから一つ選べ。（◇事例：土地を公園・駐車場・宅地のいずれかとして利用する。利益の大きさは駐車場＞公園＞宅地の順。◇適用例：ある土地をすべて駐車場として利用した場合、[ ア ]の関係から他の用途に利用できないため、そのときの機会費用は[ イ ]を選択したときの利益に等しい。）<span class="kq-src">過去問 ⑨</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(9,0,this)">① ア：トレード・オフ　　イ：公園</button>
+      <button class="kqc" onclick="ansKakomon(9,1,this)">② ア：トレード・オフ　　イ：宅地</button>
+      <button class="kqc" onclick="ansKakomon(9,2,this)">③ ア：ポリシー・ミックス　イ：公園</button>
+      <button class="kqc" onclick="ansKakomon(9,3,this)">④ ア：ポリシー・ミックス　イ：宅地</button>
+    </div>
+    <div class="kq-explain" id="ke9"><strong>正解: ①</strong><br>ア：駐車場にすると他の用途に使えない両立不可能な関係→トレード・オフ。イ：機会費用は諦めた選択肢の中で最大の利益。利益順は駐車場＞公園＞宅地なので、駐車場を選んだ際に諦めた中で最大は公園。</div>
+  </div>
+
+  <!-- 問10 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr10"></div>
+    <div class="kq-stem"><span class="kq-num">問10</span>家計に関心をもった生徒Yは、単身勤労世帯3例の家計収支データ（例a：実収入550・消費支出300・食料費60・非消費支出150 / 例b：実収入310・消費支出180・食料費42・非消費支出60 / 例c：実収入140・消費支出100・食料費30・非消費支出20、単位：千円）を分析した。「例aと例bで平均消費性向（可処分所得に占める消費支出の割合）が高い方は[ ア ]の方。例cのエンゲル係数は[ イ ]」に当てはまるものの組合せとして最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑩</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(10,0,this)">① ア：例a　イ：25%</button>
+      <button class="kqc" onclick="ansKakomon(10,1,this)">② ア：例a　イ：30%</button>
+      <button class="kqc" onclick="ansKakomon(10,2,this)">③ ア：例b　イ：25%</button>
+      <button class="kqc" onclick="ansKakomon(10,3,this)">④ ア：例b　イ：30%</button>
+    </div>
+    <div class="kq-explain" id="ke10"><strong>正解: ②</strong><br>可処分所得＝実収入－非消費支出。例a：550－150＝400、消費性向300÷400＝75%。例b：310－60＝250、消費性向180÷250＝72%。→例aの方が高い（ア：例a）。例cのエンゲル係数：食料費30÷消費支出100＝30%（イ：30%）。</div>
+  </div>
+
+  <!-- 問11 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr11"></div>
+    <div class="kq-stem"><span class="kq-num">問11</span>企業についての記述として正しいものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑪</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(11,0,this)">① 日本の会社法に基づいて設立できる企業に、有限会社がある。</button>
+      <button class="kqc" onclick="ansKakomon(11,1,this)">② 企業の経営者による株主の監視を、コーポレート・ガバナンスという。</button>
+      <button class="kqc" onclick="ansKakomon(11,2,this)">③ 日本の中央銀行である日本銀行は、政府全額出資の企業である。</button>
+      <button class="kqc" onclick="ansKakomon(11,3,this)">④ 企業による芸術や文化への支援活動を、メセナという。</button>
+    </div>
+    <div class="kq-explain" id="ke11"><strong>正解: ④</strong><br>④正しい：メセナは企業による文化・芸術支援。①誤り：2006年会社法施行で有限会社の新設不可（現在は株式・合同・合資・合名の4種類）。②誤り：コーポレートガバナンスは「株主などが経営者を監視する仕組み」（主客逆）。③誤り：日銀は政府55%出資、残り45%は民間等が出資（全額出資ではない）。</div>
+  </div>
+
+  <!-- 問12 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr12"></div>
+    <div class="kq-stem"><span class="kq-num">問12</span>利潤についての記述として正しいものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑫</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(12,0,this)">① 企業内部に蓄えられた利潤は、設備投資のような企業規模の拡大のための原資として用いられることがある。</button>
+      <button class="kqc" onclick="ansKakomon(12,1,this)">② 国民経済計算では、企業の利潤は雇用者報酬に分類される。</button>
+      <button class="kqc" onclick="ansKakomon(12,2,this)">③ 企業の利潤は、賃金や原材料費などの費用に生産活動により得られた収入を付け加えたものである。</button>
+      <button class="kqc" onclick="ansKakomon(12,3,this)">④ 株式会社の場合、利潤から株主に支払われる分配金は出資金と呼ばれる。</button>
+    </div>
+    <div class="kq-explain" id="ke12"><strong>正解: ①</strong><br>①正しい：利潤の一部を内部留保として蓄え、将来の設備投資に活用する。②誤り：利潤は「営業余剰」に分類（雇用者報酬は労働者への賃金）。③誤り：利潤＝総収入－費用（費用に収入を足すのではない）。④誤り：利潤から株主へ支払われるのは「配当」（出資金は株主が最初に払い込んだお金）。</div>
+  </div>
+
+  <!-- 問13 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr13"></div>
+    <div class="kq-stem"><span class="kq-num">問13</span>日本における株式会社についての記述として正しいものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑬</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(13,0,this)">① 独占禁止法の下では、事業活動を支配することを目的として、他の株式会社の株式を保有することが禁止されている。</button>
+      <button class="kqc" onclick="ansKakomon(13,1,this)">② 会社法の下では、株式会社の設立にあたって、最低資本金の額が定められている。</button>
+      <button class="kqc" onclick="ansKakomon(13,2,this)">③ 株式会社のコーポレート・ガバナンスに関しては、バブル経済の崩壊以降、株主の権限の制約が主張されている。</button>
+      <button class="kqc" onclick="ansKakomon(13,3,this)">④ 株式会社の活動によって生じた利潤は、株主への配当以外に投資のための資金としても利用されている。</button>
+    </div>
+    <div class="kq-explain" id="ke13"><strong>正解: ④</strong><br>④正しい：利潤は配当と内部留保（設備投資原資）に分けられる。①誤り：持株会社は1997年独禁法改正で解禁。②誤り：会社法で最低資本金制度は撤廃（1円から設立可能）。③誤り：バブル崩壊後はむしろ株主の監視機能強化が重視された。</div>
+  </div>
+
+  <!-- 問14 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr14"></div>
+    <div class="kq-stem"><span class="kq-num">問14</span>日本における企業に関する記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑭</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(14,0,this)">① 自社の株価の低下を招くような社内の行為をその会社の株主が監視することを、リストラクチャリングという。</button>
+      <button class="kqc" onclick="ansKakomon(14,1,this)">② ある企業の1年間の利潤のうち、株主への分配率が上昇すると内部留保への配分率も上昇し、企業は設備投資を増やすようになる。</button>
+      <button class="kqc" onclick="ansKakomon(14,2,this)">③ 世界的に拡大した感染症による経済的影響として、いわゆる巣ごもり需要の増加に対応することで2020年に売上を伸ばした企業があった。</button>
+      <button class="kqc" onclick="ansKakomon(14,3,this)">④ 1990年代のバブル経済崩壊後、会社法が制定され、株式会社設立のための最低資本金額が引き上げられた。</button>
+    </div>
+    <div class="kq-explain" id="ke14"><strong>正解: ③</strong><br>③正しい：2020年コロナ禍の巣ごもり需要でEC・ゲーム・動画配信などが売上増。①誤り：株主が経営者を監視する仕組みはコーポレートガバナンス。②誤り：配当↑⇔内部留保↓（トレードオフの関係）。④誤り：2006年会社法で最低資本金は撤廃（引き下げ）。</div>
+  </div>
+
+  <!-- 問15 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr15"></div>
+    <div class="kq-stem"><span class="kq-num">問15</span>日本とアメリカの企業資金調達の比較表（銀行等借入・債券・株式出資金の割合）から読みとれる内容として最も適当なものを、次の①〜④のうちから一つ選べ。（日本1999年末：銀行38.8・債券9.3・株式33.8 / 日本2017年初：銀行24.2・債券4.1・株式49.9 / 米1999年末：銀行12.1・債券8.2・株式66.6 / 米2017年初：銀行6.2・債券13.7・株式56.5 単位：%）<span class="kq-src">過去問 ⑮</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(15,0,this)">① 日本の企業における資金調達のあり方を1999年末と2017年初で比較した場合、2017年の方が他人資本の割合が高い。</button>
+      <button class="kqc" onclick="ansKakomon(15,1,this)">② アメリカの企業における資金調達のあり方を1999年末と2017年初で比較した場合、2017年の方が間接金融の割合が低い。</button>
+      <button class="kqc" onclick="ansKakomon(15,2,this)">③ 2017年初の資金調達において、日本の企業はアメリカの企業よりも直接金融の割合が高い。</button>
+      <button class="kqc" onclick="ansKakomon(15,3,this)">④ 1999年末の資金調達においてアメリカの企業は日本の企業よりも自己資本の割合が低い。</button>
+    </div>
+    <div class="kq-explain" id="ke15"><strong>正解: ②</strong><br>②正しい：アメリカの間接金融（銀行等借入）は1999年12.1%→2017年6.2%と低下。①誤り：日本の他人資本（借入＋債券）は1999年48.1%→2017年28.3%と低下。③誤り：2017年直接金融は日本54.0% vs 米国70.2%（米国の方が高い）。④誤り：1999年自己資本は日本33.8% vs 米国66.6%（米国の方が高い）。</div>
+  </div>
+
+  <!-- 問16 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr16"></div>
+    <div class="kq-stem"><span class="kq-num">問16</span>市場の変化によって自社のリストラクチャリング（再構築）が必要になる場合がある。ある基幹事業を中心にいくつかの事業を行っているA社が、自社の持つ事業分野を増やすためのリストラクチャリングを行ったことを示す事例として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑯</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(16,0,this)">① 市場の変化によって不振となったA社のある事業をB社として完全に分社化し、その事業をB社の基幹事業として経営させることとした。</button>
+      <button class="kqc" onclick="ansKakomon(16,1,this)">② A社は、事業の業績の向上によって資産が増えたため、その管理や運用のみをC社に委託した。</button>
+      <button class="kqc" onclick="ansKakomon(16,2,this)">③ 自社製品の品質向上のため、関連技術をもつD社を買収し、A社の当該製品の事業のみに注力させることとした。</button>
+      <button class="kqc" onclick="ansKakomon(16,3,this)">④ A社は、自社の基幹事業を行いつつ、成長が期待される事業を創出するため、関連技術をもつE社の株式を完全に取得して吸収合併した。</button>
+    </div>
+    <div class="kq-explain" id="ke16"><strong>正解: ④</strong><br>「事業分野を増やす」リストラクチャリング。①不振事業の分社化（分野を減らす方向）。②資産運用委託（アウトソーシング、新分野創出ではない）。③特定事業への集中（多角化ではない）。④M&amp;Aで新成長事業を取込→事業分野の拡大に合致。</div>
+  </div>
+
+</div><!-- /過去問セクション -->
+
+</div><!-- /main -->
+
+<script>
+// ── 花吹雪 ──────────────────────────────────────
+function launchConfetti(){
+  const colors=['#c8972a','#1a3a6b','#c0392b','#1a6b3a','#f0c040','#e67e22'];
+  for(let i=0;i<90;i++){
+    const p=document.createElement('div');
+    const size=Math.random()*9+5;
+    p.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}vw;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};z-index:9999;pointer-events:none;animation:cf ${1.4+Math.random()*1.6}s ease-in ${Math.random()*0.8}s forwards`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3500);
+  }
+}
+const cfStyle=document.createElement('style');
+cfStyle.textContent='@keyframes cf{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}';
+document.head.appendChild(cfStyle);
+
+// ── 語群チャレンジ ──────────────────────────────
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{
+    b.classList.remove('show','ok','ng');
+    b.textContent='';
+  });
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-0.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';
+    c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){
+    chip.classList.remove('sel');
+    return;
+  }
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;
+      b.classList.add('show');
+      chip.classList.remove('sel');
+      chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let correct=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    const ans=b.getAttribute('data-ans');
+    if(b.textContent===ans){
+      b.classList.add('ok'); b.classList.remove('ng');
+      correct++;
+    } else {
+      b.classList.add('ng'); b.classList.remove('ok');
+    }
+  });
+  const scoreEl=document.getElementById(`ub-score-${u}`);
+  scoreEl.textContent=`${correct}/${total}問正解`;
+  scoreEl.style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+  if(correct===total) launchConfetti();
+}
+
+function hintUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{
+    if(!b.classList.contains('show')){
+      b.textContent=b.getAttribute('data-ans');
+      b.classList.add('show');
+    }
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+
+function retryUnit(u){ startUnitChallenge(u); }
+
+function openUnitQuiz(u){
+  document.getElementById(`uq-${u}`).classList.toggle('on');
+}
+
+// ── 確認問題採点 ────────────────────────────────
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('correct');
+    else if(i===choice&&choice!==correct) b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+
+// ── 過去問採点(0始まりインデックス) ──────────────
+function ansKakomon(qnum,selected,el){
+  // 正解マップ(0始まり)
+  // 問1:①→0, 問2:⑤→4, 問3:④→3, 問4:②→1
+  // 問5:④→3, 問6:③→2, 問7:④→3, 問8:④→3
+  // 問9:①→0, 問10:②→1, 問11:④→3, 問12:①→0
+  // 問13:④→3, 問14:③→2, 問15:②→1, 問16:④→3
+  const correctMap={
+    1:0,
+    2:4,
+    3:3,
+    4:1,
+    5:3,
+    6:2,
+    7:3,
+    8:3,
+    9:0,
+    10:1,
+    11:3,
+    12:0,
+    13:3,
+    14:2,
+    15:1,
+    16:3
+  };
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong')) return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+
+</body>
+</html>

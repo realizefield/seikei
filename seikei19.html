@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ⑲ 冷戦・国際紛争①</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.hdr-back{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;background:var(--gold);color:var(--ink);border:none;padding:6px 14px;border-radius:6px;cursor:pointer;}
+.hdr-back:hover{opacity:.85}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-radius:9px 9px 0 0;}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.84em}
+.tbl th,.tbl td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.tbl tbody tr:nth-child(even){background:#f8f5f0}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.score-num{font-size:1.4em;font-weight:700;color:var(--green);margin-right:4px}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em;border-radius:9px 9px 0 0;}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-src{font-size:.72em;color:var(--muted);margin-left:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+/* tip */
+.tip{position:relative;display:inline-block;font-weight:700;color:var(--blue);border-bottom:1.5px dotted var(--gold);cursor:help;}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.78em;font-weight:400;line-height:1.6;padding:7px 11px;border-radius:7px;white-space:normal;width:220px;max-width:min(220px,80vw);text-align:left;box-shadow:0 4px 16px rgba(0,0,0,.28);pointer-events:none;opacity:0;transition:opacity .18s;z-index:9999;}
+.tip::before{content:'';position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);pointer-events:none;opacity:0;transition:opacity .18s;z-index:10000;}
+.tip:hover::after,.tip:hover::before,.tip.tip-open::after,.tip.tip-open::before{opacity:1;}
+@media(max-width:480px){.tip::after{width:180px;font-size:.75em;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">⑲ 冷戦・国際紛争①</div>
+  </div>
+  <button class="hdr-back" onclick="location.href='seikei_index.html'">← 目次</button>
+</div>
+
+<div class="main">
+
+<!-- 単元1: 冷戦の始まり・冷戦前期 -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">冷戦の始まり・冷戦前期</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">資本主義陣営</div>
+      <div class="pcont">
+        <p>1946年 イギリス首相<span class="blank show" data-ans="チャーチル">チャーチル</span>がソ連の秘密主義を批判し、反共産ブロックを作るという<span class="tip" data-tip="1946年チャーチルのフルトン演説。ソ連の拡張主義を批判し「鉄のカーテン」が東欧に下りたと表現した。">「鉄のカーテン」演説</span>をしました。</p>
+        <p>1947年 アメリカの<span class="blank show" data-ans="トルーマン">トルーマン</span>大統領が「封じ込め政策」を行いました。この政策を<span class="tip" data-tip="共産主義の拡大をソ連の国境内に封じ込めるアメリカの政策。ギリシャ・トルコへの軍事・経済援助を宣言。">「トルーマン・ドクトリン」</span>といいます。</p>
+        <p>1947年 <span class="tip" data-tip="ヨーロッパ復興援助計画。マーシャル国務長官が提唱。資本主義陣営の西欧諸国への大規模経済援助。ソ連・東欧は参加拒否。">マーシャルプラン</span>（欧州復興援助計画）：<span class="blank show" data-ans="マーシャル">マーシャル</span>国務長官が提唱しました。</p>
+        <p>1948年 <span class="tip" data-tip="米英仏が通貨改革→ソ連が西ベルリンへの交通路を封鎖。東西ドイツ分裂のきっかけ。航空機による物資輸送（空輸作戦）で対応。">ベルリン危機</span>：ソ連が西ベルリンへの交通路を封鎖し対立しました。</p>
+        <p>1949年 西側の軍事同盟である<span class="blank show" data-ans="北大西洋条約機構">北大西洋条約機構</span>（NATO）が結成されました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">社会主義陣営</div>
+      <div class="pcont">
+        <p>政治面 <span class="blank show" data-ans="コミンフォルム">コミンフォルム</span>（共産党国際情報局・1947〜56年）：各国共産党の連絡機関で東側陣営の政治的結束を図りました。</p>
+        <p>経済面 <span class="tip" data-tip="東欧経済相互援助会議（1949〜91年）。ソ連が東欧諸国への経済援助をすることで結束を高めた。マーシャルプランへの対抗。">COMECON（コメコン）</span>（1949〜91年）：東欧経済相互援助会議でソ連が東欧諸国を経済援助しました。</p>
+        <p>軍事面 <span class="blank show" data-ans="ワルシャワ条約機構">ワルシャワ条約機構</span>（WTO・1955〜91年）：NATOに対抗してソ連を中心とした東欧諸国の軍事同盟をつくりました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">朝鮮戦争</div>
+      <div class="pcont">
+        <p>朝鮮は戦後、アメリカ側の韓国（<span class="blank show" data-ans="大韓民国">大韓民国</span>）とソ連側の北朝鮮（<span class="blank show" data-ans="朝鮮民主主義人民共和国">朝鮮民主主義人民共和国</span>）に分断されました。</p>
+        <p>1950年 北朝鮮が韓国に侵攻し<span class="blank show" data-ans="朝鮮">朝鮮</span>戦争が起こりました。アメリカ軍主体の国連軍が韓国を、中華人民共和国の人民義勇軍が北朝鮮を支援しました。1953年休戦協定が結ばれ北緯38度線が国境となりました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1">
+        <button class="chip" onclick="selectChip(this,'u1')">チャーチル</button>
+        <button class="chip" onclick="selectChip(this,'u1')">トルーマン</button>
+        <button class="chip" onclick="selectChip(this,'u1')">マーシャル</button>
+        <button class="chip" onclick="selectChip(this,'u1')">北大西洋条約機構</button>
+        <button class="chip" onclick="selectChip(this,'u1')">コミンフォルム</button>
+        <button class="chip" onclick="selectChip(this,'u1')">ワルシャワ条約機構</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>冷戦前期のアメリカの政策に関する記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 「鉄のカーテン」演説を行ったのはアメリカのトルーマン大統領である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② マーシャルプランはソ連のマーシャル将軍が提唱した計画である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ トルーマン・ドクトリンは共産主義の封じ込めを目的としたアメリカの政策である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ NATOはソ連が中心となって結成した東側の軍事同盟である。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>①誤り：「鉄のカーテン」演説はイギリスのチャーチル首相です。②誤り：マーシャルプランはアメリカのマーシャル国務長官が提唱しました。③正しい。④誤り：NATOは西側（アメリカ中心）の軍事同盟です。ソ連中心の軍事同盟はワルシャワ条約機構です。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>朝鮮戦争に関する記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,1)">① 1950年に韓国が北朝鮮に侵攻して始まった。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,1)">② 休戦協定により北緯38度線が事実上の国境となった。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,1)">③ ソ連軍が韓国を支援した。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,1)">④ 朝鮮は現在も統一されている。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>①誤り：北朝鮮が韓国に侵攻しました。②正しい。③誤り：韓国を支援したのはアメリカ軍主体の国連軍です。北朝鮮を支援したのは中華人民共和国の人民義勇軍です。④誤り：朝鮮は現在も南北に分断されたままです。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u1',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u1',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u1" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元2: 冷戦中期・デタント・多極化 -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">冷戦中期・デタント・多極化</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">デタント</div>
+      <div class="pcont">
+        <p>冷戦中期（1955〜1979年）は緊張緩和（<span class="blank show" data-ans="デタント">デタント</span>）に特徴があります。</p>
+        <p>1955年 <span class="tip" data-tip="米英仏ソ4カ国首脳がスイスのジュネーブで会談。平和共存の路線を確認。東西緊張緩和の第一歩。">ジュネーブ4巨頭会談</span>：米英仏ソ首脳が平和共存の路線を確認しました。</p>
+        <p>1959年 米ソ首脳会談：ソ連の<span class="blank show" data-ans="フルシチョフ">フルシチョフ</span>首相とアメリカの<span class="blank show" data-ans="アイゼンハワー">アイゼンハワー</span>大統領が平和共存の方向性を確認しました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">再緊張</div>
+      <div class="pcont">
+        <p>1961年 <span class="tip" data-tip="東ベルリンの住民が西側に逃げ出すのを防ぐためフルシチョフが建設を命令。冷戦の象徴的建造物。1989年崩壊。">ベルリンの壁</span>が建設されました。東ベルリンの住民の西側への流出を防ぐためでした。</p>
+        <p>1962年 <span class="blank show" data-ans="キューバ危機">キューバ危機</span>：ソ連がキューバにミサイル基地を建設。アメリカの<span class="blank show" data-ans="ケネディ">ケネディ</span>大統領が海上封鎖し、核戦争の瀬戸際となりました。</p>
+        <p>1963年 <span class="tip" data-tip="キューバ危機の教訓から米ソ首脳間に設置された緊急直通電話。核戦争を防ぐための危機管理システム。">ホットライン</span>設置：米ソ首脳間に直通電話回線が設置されました。</p>
+        <p>1960〜75年 <span class="blank show" data-ans="ベトナム">ベトナム</span>戦争：アメリカが南ベトナムを支援し北爆。1973年<span class="tip" data-tip="アメリカ国内での反戦運動・泥沼化・国際的非難を受けてアメリカが撤退した和平協定。">ベトナム和平協定</span>でアメリカが撤退しました。</p>
+        <p>1975年 <span class="tip" data-tip="アルバニアを除く全ヨーロッパ+米加の35カ国が参加。武力不行使・国境不可侵を定めたヘルシンキ宣言を発表。">全欧安全保障協力会議</span>（CSCE）：<span class="blank show" data-ans="ヘルシンキ">ヘルシンキ</span>宣言を発表しました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">多極化</div>
+      <div class="pcont">
+        <p>米ソ対立の中で<span class="blank show" data-ans="第三勢力">第三勢力</span>（非同盟諸国）が形成されました。</p>
+        <table class="tbl">
+          <thead><tr><th>出来事</th><th>概要</th></tr></thead>
+          <tbody>
+            <tr><td>平和五原則（1954年）</td><td>インドの<span class="blank show" data-ans="ネルー">ネルー</span>首相と中国の<span class="blank show" data-ans="周恩来">周恩来</span>首相が会談。①領土主権の尊重②相互不可侵③内政不干渉④平等互恵⑤平和共存を発表。</td></tr>
+            <tr><td>アジア・アフリカ会議（1955年）</td><td>インドネシアのバンドンに29カ国が集まり、<span class="blank show" data-ans="平和十原則">平和十原則</span>（反植民地主義など）を採択。</td></tr>
+            <tr><td>アフリカの年（1960年）</td><td>アフリカで17の新興国が独立。国連総会で植民地独立付与宣言が採択されました。</td></tr>
+            <tr><td>第1回非同盟諸国首脳会議（1961年）</td><td>旧ユーゴスラビアの<span class="blank show" data-ans="チトー">チトー</span>大統領の首都ベオグラードで非同盟の25カ国が集まりました。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2">
+        <button class="chip" onclick="selectChip(this,'u2')">デタント</button>
+        <button class="chip" onclick="selectChip(this,'u2')">フルシチョフ</button>
+        <button class="chip" onclick="selectChip(this,'u2')">キューバ危機</button>
+        <button class="chip" onclick="selectChip(this,'u2')">ベトナム</button>
+        <button class="chip" onclick="selectChip(this,'u2')">ネルー</button>
+        <button class="chip" onclick="selectChip(this,'u2')">平和十原則</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>キューバ危機（1962年）について正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,1)">① ソ連がキューバの軍事基地を爆撃したことが原因となった。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,1)">② ソ連がキューバにミサイル基地を建設し、ケネディ大統領が海上封鎖で対抗した。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,1)">③ 危機は核戦争の勃発によって解決した。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,1)">④ この危機をきっかけにベルリンの壁が建設された。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解:②</strong><br>②正しい。①誤り：ソ連がキューバにミサイル基地を建設したことが原因です。③誤り：ソ連がミサイル基地を撤去し核戦争は回避されました。④誤り：ベルリンの壁は1961年（キューバ危機の前年）に建設されました。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>1954年の平和五原則を発表したのはどの2人か。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,2)">① チャーチルとスターリン</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,2)">② ケネディとフルシチョフ</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,2)">③ ネルーと周恩来</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,2)">④ チトーとアイゼンハワー</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解:③</strong><br>インドのネルー首相と中国の周恩来首相が1954年に会談し、5つの平和原則を発表しました。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u2',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u2',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u2" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元3: 冷戦後期・冷戦の終結 -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">冷戦後期・冷戦の終結</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">冷戦後期</div>
+      <div class="pcont">
+        <p>1979年 ソ連が<span class="tip" data-tip="ソ連が民主化運動を軍事力で鎮圧。アメリカはSALTⅡの批准を拒否し、モスクワオリンピックをボイコット。新冷戦の始まり。">アフガニスタンに侵攻</span>し、緊張が再び高まりました。</p>
+        <p>アメリカの<span class="blank show" data-ans="レーガン">レーガン</span>大統領は「強いアメリカ」政策をとりました。①ソ連を「悪の帝国」と批判し軍事費を拡大。②宇宙戦略防衛構想（SDI）いわゆる<span class="tip" data-tip="スターウォーズ計画とも呼ばれる。宇宙空間からソ連のミサイルを迎撃するシステム構想。ソ連を軍拡競争に引き込む戦略ともいわれた。">「スターウォーズ」計画</span>。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">冷戦終結</div>
+      <div class="pcont">
+        <p>1985年 <span class="blank show" data-ans="ゴルバチョフ">ゴルバチョフ</span>がソ連共産党書記長に就任し、<span class="blank show" data-ans="ペレストロイカ">ペレストロイカ</span>（改革）・<span class="blank show" data-ans="グラスノスチ">グラスノスチ</span>（情報公開）を行い<span class="tip" data-tip="冷戦型の思考から脱却した協調外交。核軍縮・東西関係の改善を推進した。">新思考外交</span>を展開しました。</p>
+        <p>1987年 <span class="tip" data-tip="中距離核戦力全廃条約。米ソが初めて核兵器の削減に合意した画期的な条約。レーガンとゴルバチョフが調印。">INF（中距離核戦力）全廃条約</span>に調印しました。</p>
+        <p>1989年 <span class="blank show" data-ans="ベルリン">ベルリン</span>の壁崩壊：東ドイツが出国の自由を発表し市民が壁を破壊しました。</p>
+        <p>1989年 <span class="blank show" data-ans="マルタ">マルタ</span>会談：アメリカ大統領<span class="blank show" data-ans="ブッシュ">ブッシュ</span>とゴルバチョフが地中海のマルタ島で会談し<span class="tip" data-tip="米ソ首脳が「冷戦は終わった」と宣言。1945年以来続いた東西対立に終止符が打たれた。">冷戦の終結を宣言</span>しました。</p>
+        <p>1991年 ソ連が解体し、<span class="blank show" data-ans="独立国家共同体">独立国家共同体</span>（CIS）が発足しました（バルト三国を除く12カ国）。ワルシャワ条約機構も解体し、旧東欧諸国はEUやNATOに加盟しました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3">
+        <button class="chip" onclick="selectChip(this,'u3')">レーガン</button>
+        <button class="chip" onclick="selectChip(this,'u3')">ゴルバチョフ</button>
+        <button class="chip" onclick="selectChip(this,'u3')">ペレストロイカ</button>
+        <button class="chip" onclick="selectChip(this,'u3')">グラスノスチ</button>
+        <button class="chip" onclick="selectChip(this,'u3')">マルタ</button>
+        <button class="chip" onclick="selectChip(this,'u3')">独立国家共同体</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>ゴルバチョフが行った政策の組合せとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,1)">① トルーマン・ドクトリンとマーシャルプラン</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,1)">② ペレストロイカ（改革）とグラスノスチ（情報公開）</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,1)">③ スターウォーズ計画と「悪の帝国」批判</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,1)">④ 封じ込め政策とコミンフォルム結成</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解:②</strong><br>ゴルバチョフはペレストロイカ（改革）とグラスノスチ（情報公開）を行い、新思考外交で冷戦終結に貢献しました。①はアメリカの冷戦前期の政策。③はレーガン大統領の政策。④はアメリカとソ連の政策の混合です。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>冷戦終結に関連する出来事として誤っているものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,2)">① 1989年にベルリンの壁が崩壊した。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,2)">② マルタ会談でブッシュとゴルバチョフが冷戦終結を宣言した。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,2)">③ ハンガリー動乱が起こり、半年で東欧の社会主義体制がすべて崩壊した。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,2)">④ ソ連解体後、独立国家共同体（CIS）が発足した。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解:③</strong><br>③が誤り。ハンガリー動乱は1956年のソ連支配に対する民衆の蜂起で、冷戦終結（1989年〜）とは別の出来事です。①②④はすべて正しい記述です。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u3',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u3',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u3" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 単元4: 核兵器と軍縮 -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">核兵器と軍縮</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">核廃絶運動</div>
+      <div class="pcont">
+        <p>1950年 <span class="tip" data-tip="スウェーデンのストックホルムで開かれた平和大会で核兵器廃絶が宣言。全世界から5億の署名が集まった。">ストックホルムアピール</span>：全世界から5億の署名が集まりました。</p>
+        <p>1954年 <span class="blank show" data-ans="第五福竜丸">第五福竜丸</span>事件：ビキニ環礁でのアメリカ水爆実験でマグロ漁船が被爆しました。久保山愛吉さんが死亡。</p>
+        <p>1957年 <span class="blank show" data-ans="パグウォッシュ">パグウォッシュ</span>会議：イギリスの数学者<span class="blank show" data-ans="バートランド＝ラッセル">バートランド＝ラッセル</span>とドイツ生まれの物理学者<span class="blank show" data-ans="アインシュタイン">アインシュタイン</span>が核兵器の廃絶を訴える国際会議を開きました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">軍縮条約</div>
+      <div class="pcont">
+        <table class="tbl">
+          <thead><tr><th>条約</th><th>年</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="部分的核実験禁止">部分的核実験禁止</span>条約（PTBT）</td><td>1963年</td><td>地下核実験を除く大気圏内・宇宙・水中での核実験を禁止。</td></tr>
+            <tr><td><span class="blank show" data-ans="核兵器不拡散条約">核兵器不拡散条約</span>（NPT）</td><td>1968年</td><td>核の非保有国が新たに核兵器を保有することを禁止。5大国のみ核保有を認める不平等条約。</td></tr>
+            <tr><td>SALTⅠ・SALTⅡ</td><td>1972・1979年</td><td>米ソの<span class="tip" data-tip="Strategic Arms Limitation Talks。核兵器の数を上限で制限する交渉。削減ではなく制限がポイント。">戦略兵器制限条約</span>。核兵器の数を制限する交渉。</td></tr>
+            <tr><td><span class="blank show" data-ans="INF">INF</span>（中距離核戦力）全廃条約</td><td>1987年</td><td>レーガンとゴルバチョフが調印。初めて核兵器を削減（廃絶）した条約。</td></tr>
+            <tr><td>STARTⅠ・STARTⅡ</td><td>1991・1993年</td><td>米ソの<span class="tip" data-tip="Strategic Arms Reduction Treaty。SALTと異なり、核弾頭数の削減（reduce）が目的。ICBMなども削減。">戦略兵器削減条約</span>。核弾頭数を実際に削減。</td></tr>
+            <tr><td><span class="blank show" data-ans="包括的核実験禁止">包括的核実験禁止</span>条約（CTBT）</td><td>1996年</td><td>国連総会で採択。地下核実験も禁止。アメリカが批准を拒否し未発効。</td></tr>
+            <tr><td><span class="blank show" data-ans="新戦略兵器削減">新戦略兵器削減</span>条約（新START）</td><td>2010年</td><td>オバマ大統領「核なき世界」演説を受け、核兵器のさらなる削減を約束。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4">
+        <button class="chip" onclick="selectChip(this,'u4')">第五福竜丸</button>
+        <button class="chip" onclick="selectChip(this,'u4')">パグウォッシュ</button>
+        <button class="chip" onclick="selectChip(this,'u4')">部分的核実験禁止</button>
+        <button class="chip" onclick="selectChip(this,'u4')">核兵器不拡散条約</button>
+        <button class="chip" onclick="selectChip(this,'u4')">INF</button>
+        <button class="chip" onclick="selectChip(this,'u4')">包括的核実験禁止</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>核兵器不拡散条約（NPT）の記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,2)">① すべての国が核兵器を保有することを禁止している。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,2)">② 地下核実験も含むすべての核実験を禁止している。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,2)">③ 米英ソ仏中の5大国には核兵器の保有が認められている不平等条約である。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,2)">④ インドとパキスタンも批准している。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解:③</strong><br>③正しい。NPTは5大国（米英仏ロ中）のみ核保有を認め、他国の核保有を禁止する不平等条約です。①誤り：5大国は核保有が認められています。②誤り：地下核実験を禁止するのはCTBT（1996年）です。PTBTは地下核実験を除く禁止。④誤り：インドとパキスタンはNPTに加盟せず核実験を行っています。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>戦略兵器削減条約（START）についての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① STARTはSALTと同様に核兵器の数の上限を設定するものである。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② STARTはSALTと異なり、核弾頭数を実際に削減することを目的とした条約である。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ STARTは1963年に米ソ間で最初に締結された。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ 新STARTはレーガン大統領の「核なき世界」演説を受けて締結された。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>②正しい。SALTが「制限（Limitation）」であるのに対し、STARTは「削減（Reduction）」です。①誤り：SALTが制限、STARTが削減です。③誤り：STARTⅠは1991年です。④誤り：「核なき世界」演説はオバマ大統領（2009年）で、新STARTは2010年締結です。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u4',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u4',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u4" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 過去問セクション①: 国際関係の基本的要因 -->
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習 — 国際関係の基本的要因</div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>安全保障を主たる目的としている、現存する国際的な機関として正しいものを選べ。<span class="kq-src">[14追]</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① EC（欧州共同体）</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② ICC（国際刑事裁判所）</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ NATO（北大西洋条約機構）</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ WTO（ワルシャワ条約機構）</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解: ③</strong><br>③正しい。NATOは北大西洋条約に基づく西側諸国の集団防衛機構で、現在も存続しています。①誤り：ECは1993年にEUとなりました。②誤り：ICCは刑事裁判所であり安全保障機関ではありません。④誤り：WTO（ワルシャワ条約機構）は1991年にソ連崩壊とともに解体し現存しません。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>1989年からの30年間で起きた出来事ア〜ウを古いものから順に並べたとき、その順序として正しいものを選べ。<span class="kq-src">[19本]</span><br>ア 自衛隊が、PKOへの初めての参加としてカンボジアに派遣された。<br>イ G20首脳会議が初めて開催された。<br>ウ 「パリ協定」がCOP21で採択された。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① ア→イ→ウ</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② ア→ウ→イ</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ イ→ア→ウ</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ イ→ウ→ア</button>
+      <button class="kqc" onclick="ansKakomon(2,4,this)">⑤ ウ→ア→イ</button>
+      <button class="kqc" onclick="ansKakomon(2,5,this)">⑥ ウ→イ→ア</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解: ①</strong><br>ア：自衛隊のカンボジア派遣（PKO）は1992年。イ：G20首脳会議の初開催は2008年。ウ：パリ協定のCOP21採択は2015年。よって順序はア（1992年）→イ（2008年）→ウ（2015年）＝①です。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>国際平和を維持する仕組みについて、立場Aは勢力均衡、立場Bは集団安全保障の考え方をふまえたとき、最も適当なものを選べ。<span class="kq-src">[13本]</span><br>A 国家間の力関係を均衡させることで侵略を相互に抑制する。<br>B 武力の不行使を多数国間で約束し、違反した国に対してすべての国が共同で制裁を加える。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 第一次大戦前の欧州では、Aの立場に基づき多くの国が加わる同盟が複数形成された。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 核拡散防止条約では、Aの立場に基づき、各締約国が保有できる核戦力の上限を設定できる取決めがなされた。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ 国際連合（国連）憲章ではBの立場が採用されたため、ある加盟国が憲章に違反して武力を行使すれば、いかなる場合にも国連は制裁措置を発動する。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 日本の領域に対する武力攻撃が発生した場合、日米安全保障条約に従い、日本とアメリカはBの立場に基づく制裁措置を共同で発動する。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解: ①</strong><br>①正しい。第一次大戦前の欧州では三国協商と三国同盟という勢力均衡（A）に基づく同盟が複数形成されました。②誤り：NPTはAの立場ではなく核拡散防止が目的です。③誤り：「いかなる場合にも」が誤り。安保理の拒否権など機能しない場合があります。④誤り：日米安保条約の根底にあるのは集団的自衛権（個別的・集団的自衛権）であり、Bの集団安全保障とは異なります。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>国際慣習法（慣習国際法）についての記述として適当でないものを選べ。<span class="kq-src">[15本]</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① 国際慣習法とは、諸国の慣行の積み重ねにより形成された法である。</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② 国際慣習法において、輸入品に関税を課すことが禁じられている。</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ 国際慣習法は、条約の形に成文化されることがある。</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ 国際慣習法により、公海自由の原則が認められている。</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解: ②</strong><br>②が適当でない（誤り）。国際慣習法では各国が自主的に関税を決めることができるとされています（関税主権）。輸入品への課税を禁じるものではありません。①③④はすべて正しい記述です。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>条約について、国際法上の拘束力をもつ国家間の合意を条約と呼ぶとき、そのような条約の例として正しいものを選べ。<span class="kq-src">[19本]</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① ラッセル・アインシュタイン宣言</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 市民的及び政治的権利に関する国際規約の第２選択議定書</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 新国際経済秩序（NIEO）樹立宣言</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 核兵器による威嚇又はその使用の合法性に関する勧告的意見</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解: ②</strong><br>②正しい。選択議定書は条約の枠組みに入り、法的拘束力があります。①誤り：ラッセル・アインシュタイン宣言は科学者による宣言で条約ではありません。③誤り：宣言や決議には法的拘束力はありません。④誤り：勧告的意見は拘束力を持ちません。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>1989年の出来事として誤っているものを選べ。<span class="kq-src">[19本/改]</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① フランスがNATOの軍事機構に復帰した。</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② マルタで米ソ首脳会談が行われ、冷戦の終結が確認された。</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ ベルリンの壁が崩壊した。</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ 天安門事件が起きた。</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解: ①</strong><br>①誤り。フランスがNATOの軍事機構に完全復帰したのは2009年（サルコジ大統領）で、1989年の出来事ではありません。②マルタ会談（1989年）は正しい。③ベルリンの壁崩壊（1989年11月）は正しい。④天安門事件（1989年6月）は正しい。</div>
+  </div>
+
+  <div style="padding:16px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+    <button id="kq-score-btn" class="unit-btn check" style="display:none" onclick="scoreKakomon()">✔ 採点する</button>
+    <button class="unit-btn retry" onclick="resetKakomon()">↺ リセット</button>
+    <span id="kq-score-msg" class="unit-score" style="display:none;font-size:1em;"></span>
+  </div>
+
+</div>
+
+
+
+</div><!-- /main -->
+
+<script>
+// ── 語群チャレンジ ──────────────────────
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-0.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let ok=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');ok++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  document.getElementById(`ub-score-${u}`).textContent=`${ok}/${total}問正解`;
+  document.getElementById(`ub-score-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+
+// ── 確認問題 ────────────────────────────
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');else if(i===choice&&choice!==correct)b.classList.add('wrong');});
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+function judgeUnitQuiz(u,total){
+  const answered=document.querySelectorAll(`#uq-${u} .uqc.correct`).length;
+  document.getElementById(`uqs-${u}`).textContent=`${answered}/${total}問正解`;
+  document.getElementById(`uqs-${u}`).style.display='inline-block';
+  if(answered===total) launchConfetti();
+}
+function resetUnitQuiz(u,total){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('on'));
+  document.getElementById(`uqs-${u}`).style.display='none';
+}
+
+// ── 過去問 ──────────────────────────────
+const correctMap={1:2,2:0,3:0,4:1,5:1,6:0};
+const kqTotal=6; // このファイルの過去問総数
+let kqAnswered={}; // {qnum: boolean(正解かどうか)}
+
+function ansKakomon(qnum,selected,el){
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong')) return;
+  allBtns.forEach(b=>b.disabled=true);
+  const isOk=(selected===correct);
+  kqAnswered[qnum]=isOk;
+  if(isOk){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+  // 全問回答したら採点ボタンを有効化
+  if(Object.keys(kqAnswered).length===kqTotal){
+    document.getElementById('kq-score-btn').style.display='inline-block';
+  }
+}
+function scoreKakomon(){
+  const ok=Object.values(kqAnswered).filter(v=>v).length;
+  const total=kqTotal;
+  const msg=document.getElementById('kq-score-msg');
+  msg.style.display='block';
+  msg.innerHTML=`<span class="score-num">${ok}</span> / ${total} 問正解`;
+  if(ok===total) launchConfetti();
+}
+function resetKakomon(){
+  kqAnswered={};
+  for(let i=1;i<=kqTotal;i++){
+    const kr=document.getElementById('kr'+i);
+    const ke=document.getElementById('ke'+i);
+    if(kr) kr.innerHTML='';
+    if(ke) ke.classList.remove('on');
+    const card=ke?ke.closest('.kq-block'):null;
+    if(card) card.querySelectorAll('.kqc').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  }
+  document.getElementById('kq-score-btn').style.display='none';
+  document.getElementById('kq-score-msg').style.display='none';
+}
+
+// ── 花吹雪 ──────────────────────────────
+function launchConfetti(){
+  const colors=['#c8972a','#e63946','#2a9d8f','#e9c46a','#f4a261','#264653','#a8dadc','#457b9d'];
+  const canvas=document.createElement('canvas');
+  canvas.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999';
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  const pieces=Array.from({length:160},()=>({
+    x:Math.random()*canvas.width,
+    y:-20-Math.random()*canvas.height*0.5,
+    w:8+Math.random()*8,h:4+Math.random()*6,
+    r:Math.random()*Math.PI*2,
+    dr:( Math.random()-0.5)*0.2,
+    vx:(Math.random()-0.5)*3,
+    vy:2+Math.random()*4,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    alpha:1
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.r+=p.dr;
+      if(frame>120) p.alpha=Math.max(0,p.alpha-0.015);
+      ctx.save();
+      ctx.globalAlpha=p.alpha;
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    frame++;
+    if(frame<220) requestAnimationFrame(draw);
+    else canvas.remove();
+  }
+  draw();
+}
+
+// ── tipタッチ対応 ────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.tip').forEach(el=>{
+    el.addEventListener('touchstart',function(e){
+      e.stopPropagation();
+      const isOpen=this.classList.contains('tip-open');
+      document.querySelectorAll('.tip.tip-open').forEach(t=>t.classList.remove('tip-open'));
+      if(!isOpen) this.classList.add('tip-open');
+    });
+  });
+  document.addEventListener('touchstart',()=>{
+    document.querySelectorAll('.tip.tip-open').forEach(t=>t.classList.remove('tip-open'));
+  });
+});
+</script>
+</body>
+</html>
