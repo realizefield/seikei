@@ -2,404 +2,226 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>政治経済 GAMBA ─ 単元表</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GAMBA 政治経済 単元表</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  /* 色合いは元のまま */
-  --ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;
-  --gold:#c8972a;--gold2:#f0c040;--accent:#1a3a6b;
-  --red:#c0392b;--green:#1a6b3a;--orange:#e67e22;
-  --muted:#6b7a99;--border:#d8d3c8;
-  --A:#27ae60;--B:#2980b9;--C:#e67e22;
-  /* 参考indexのレイアウト変数 */
-  --radius:16px;--radius-lg:22px;
-  --shadow:0 4px 24px rgba(15,25,35,.08);
-  --shadow-hover:0 8px 32px rgba(15,25,35,.14);
-}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.8;min-height:100vh}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;background:#eefaf6;color:#10241f;min-height:100vh;font-size:15px}
 
-/* ══ NAV ══ */
-nav{
-  position:sticky;top:0;z-index:400;
-  background:rgba(255,255,255,.97);
-  border-bottom:1px solid var(--border);
-  padding:0 20px;height:58px;
-  display:flex;align-items:center;justify-content:space-between;
-  backdrop-filter:blur(8px);
-  box-shadow:0 2px 16px rgba(15,25,35,.1);
-}
-.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.nav-logo-mark{
-  width:38px;height:38px;
-  background:linear-gradient(135deg,var(--accent),#2c5eb0);
-  border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:15px;font-weight:900;color:#fff;
-  box-shadow:0 2px 8px rgba(26,58,107,.3);
-}
-.nav-logo-text{line-height:1.25}
-.nav-logo-name{font-size:.98em;font-weight:900;color:var(--ink);letter-spacing:.02em}
-.nav-logo-sub{font-size:.62em;color:var(--muted);letter-spacing:.12em}
-.streak-badge{
-  display:flex;align-items:center;gap:7px;
-  background:linear-gradient(135deg,#fff8e6,#fff3cd);
-  border:1px solid var(--gold);
-  border-radius:50px;padding:6px 16px;
-  box-shadow:0 2px 8px rgba(200,151,42,.15);
-}
-.streak-badge .flame{font-size:1.1em}
-.streak-badge .days{font-size:.78em;font-weight:700;color:var(--gold)}
+/* ══ ヘッダー ══ */
+.top-header{background:linear-gradient(135deg,#0d9488 0%,#0f766e 100%);color:#fff;padding:16px 16px 0;text-align:center}
+.top-header h1{font-size:1.15rem;font-weight:800;letter-spacing:.04em}
+.top-header p{font-size:.78rem;margin-top:3px;opacity:.85}
+.summary-bar{background:rgba(0,0,0,.22);margin-top:12px;padding:9px 14px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:#fff}
+.sum-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.sum-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sum-dot-a{background:#4ade80}.sum-dot-b{background:#fbbf24}.sum-dot-c{background:#f87171}.sum-dot-n{background:#94a3b8}
+.sum-count{font-weight:800;font-size:1rem;min-width:18px;text-align:center}
 
-/* ══ HERO / サマリー ══ */
-.hero{
-  background:linear-gradient(135deg,var(--accent) 0%,#2c5eb0 55%,#3a7bd5 100%);
-  padding:40px 24px 36px;
-  color:#fff;
-}
-.hero-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.hero-title-group{}
-.hero-label{font-size:.7em;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
-.hero-title{font-size:clamp(20px,3.5vw,30px);font-weight:900;line-height:1.3;margin-bottom:6px}
-.hero-title span{color:var(--gold2)}
-.hero-sub{font-size:.85em;opacity:.8;line-height:1.7}
+/* ══ ラップ ══ */
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 70px}
 
-.hero-stats{display:flex;gap:6px;flex-wrap:wrap}
-.hstat{
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.25);
-  border-radius:14px;padding:14px 20px;text-align:center;min-width:80px;
-}
-.hstat-num{font-size:1.6em;font-weight:900;color:var(--gold2);line-height:1}
-.hstat-lbl{font-size:.62em;opacity:.75;margin-top:4px;letter-spacing:.05em}
+/* ══ 進捗バー ══ */
+.progress-wrap{background:#fff;border-radius:14px;border:1px solid #b2f0e8;padding:13px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.progress-lbl{font-size:.8rem;font-weight:800;color:#0d9488;margin-bottom:8px}
+.progress-bar-bg{background:#ccfbf1;border-radius:20px;height:12px;overflow:hidden}
+.progress-bar-fill{background:linear-gradient(90deg,#0d9488,#2dd4bf);height:100%;border-radius:20px;transition:.6s}
+.progress-pct{font-size:.8rem;font-weight:700;color:#0d9488;margin-top:5px;text-align:right}
 
-/* プログレスバー */
-.progress-wrap{
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:14px;padding:14px 20px;min-width:200px;
-}
-.progress-lbl{font-size:.7em;opacity:.75;margin-bottom:8px;letter-spacing:.06em}
-.progress-bar-bg{background:rgba(255,255,255,.2);border-radius:20px;height:10px;overflow:hidden}
-.progress-bar-fill{background:linear-gradient(90deg,var(--gold),var(--gold2));height:100%;border-radius:20px;transition:.6s}
-.progress-pct{font-size:.8em;font-weight:700;color:var(--gold2);margin-top:5px;text-align:right}
-
-/* ══ タブナビ ══ */
-.tab-nav{
-  background:rgba(255,255,255,.97);
-  border-bottom:2px solid var(--border);
-  padding:8px 20px;
-  display:flex;gap:6px;flex-wrap:wrap;
-  position:sticky;top:58px;z-index:300;
-  backdrop-filter:blur(8px);
-  box-shadow:0 2px 8px rgba(15,25,35,.04);
-}
-.tnav{
-  font-family:'Noto Sans JP',sans-serif;
-  font-size:.78em;font-weight:700;
-  padding:7px 18px;border:2px solid var(--border);border-radius:50px;
-  background:#fff;color:var(--muted);cursor:pointer;transition:.14s;letter-spacing:.04em;
-}
-.tnav:hover{border-color:var(--accent);color:var(--accent)}
-.tnav.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* ══ メイン ══ */
-.main{max-width:920px;margin:0 auto;padding:28px 16px 100px}
+/* ══ タブ ══ */
+.tab-nav{background:rgba(255,255,255,.97);border-bottom:2px solid #b2f0e8;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:300;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tnav{font-family:inherit;font-size:.8em;font-weight:700;padding:7px 18px;border:2px solid #b2f0e8;border-radius:50px;background:#fff;color:#6b7a99;cursor:pointer;transition:.14s}
+.tnav:hover{border-color:#0d9488;color:#0d9488}
+.tnav.on{background:#0d9488;color:#fff;border-color:#0d9488}
 .tab-sec{display:none}.tab-sec.on{display:block}
 
-/* ══ セクション見出し ══ */
-.sec-hdr{
-  display:flex;align-items:center;gap:14px;
-  margin-bottom:20px;padding-bottom:12px;
-  border-bottom:2px solid var(--border);
-}
-.sec-label{font-size:.68em;font-weight:700;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-.sec-title{font-family:'Noto Serif JP',serif;font-size:1.08em;font-weight:700;letter-spacing:.04em;color:var(--ink)}
-.sec-note{
-  margin-left:auto;font-size:.73em;font-weight:700;
-  background:linear-gradient(135deg,#eef3ff,#e8f0fe);
-  color:var(--accent);
-  border:1px solid rgba(26,58,107,.18);
-  padding:4px 12px;border-radius:50px;
-}
-
-/* ══ バッジエリア ══ */
-.badge-sec{
-  background:#fff;border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px 22px;
-  margin-bottom:24px;box-shadow:var(--shadow);
-}
-.badge-sec-title{font-size:.72em;font-weight:700;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
-.badges{display:flex;flex-wrap:wrap;gap:10px}
-.badge{
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:12px 14px;border-radius:12px;border:2px solid var(--border);
-  background:var(--paper);min-width:76px;transition:.2s;
-}
-.badge.earned{
-  border-color:var(--gold);
-  background:linear-gradient(135deg,#fffbea,#fff8d0);
-  box-shadow:0 4px 12px rgba(200,151,42,.2);
-}
-.badge.locked{opacity:.3;filter:grayscale(1)}
-.badge-icon{font-size:1.6em}
-.badge-name{font-size:.64em;font-weight:700;color:var(--ink);text-align:center;line-height:1.3}
+/* ══ 章ブロック ══ */
+.unit{background:#fff;border-radius:14px;border:1px solid #b2f0e8;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:hidden}
+.unit-hd{padding:11px 16px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#0d9488,#2dd4bf);color:#fff}
+.unit-num{background:rgba(255,255,255,.2);border-radius:7px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.unit-title{font-size:1rem;font-weight:800;flex:1}
+.unit-badge{font-size:.72rem;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 9px;font-weight:700;white-space:nowrap}
+.unit-body{padding:12px 14px}
+.group-label{font-size:.75rem;font-weight:800;color:#64748b;margin:12px 0 8px;letter-spacing:.05em;padding-bottom:4px;border-bottom:1.5px dashed #b2f0e8;display:flex;align-items:center;gap:7px}
+.group-label:first-child{margin-top:0}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:4px}
 
 /* ══ 単元カード ══ */
-.unit-card{
-  background:#fff;border:1px solid var(--border);
-  border-radius:var(--radius);margin-bottom:14px;overflow:hidden;
-  box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;
-}
-.unit-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.sec-card{border-radius:10px;border:1.5px solid #b2f0e8;overflow:hidden;transition:.18s;background:#fff;display:flex;flex-direction:column}
+.sec-card:hover{box-shadow:0 3px 14px rgba(13,148,136,.15);transform:translateY(-1px)}
 
-.unit-top{display:flex;align-items:center;gap:14px;padding:16px 20px 12px}
+.sc-hd{background:#f0fdfa;border-bottom:2px solid #0d9488;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.sc-num{background:#0d9488;color:#fff;border-radius:7px;padding:3px 9px;font-size:.75rem;font-weight:800;flex-shrink:0}
+.sc-title{font-size:.88rem;font-weight:800;flex:1;color:#0f766e;line-height:1.3}
+.sc-status{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;white-space:nowrap;flex-shrink:0;background:#e2e8f0;color:#64748b;border:1px solid #cbd5e1}
+.sc-status.done{background:#dcfce7;color:#16a34a;border-color:#16a34a}
+.sc-status.partial{background:#fef3c7;color:#92400e;border-color:#fbbf24}
+.sc-status.studying{background:#dbeafe;color:#1d4ed8;border-color:#3b82f6}
 
-.unit-num{
-  width:36px;height:36px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,var(--accent),#2c5eb0);
-  color:#fff;display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:.84em;
-  box-shadow:0 2px 8px rgba(26,58,107,.25);
-}
+.sc-body{padding:8px 12px;background:#fff;flex:1}
+.sc-topics{list-style:none;margin:0;padding:0}
+.sc-topics li{font-size:.78rem;color:#475569;padding:2px 0;border-bottom:1px solid #f0fdfa;line-height:1.5}
+.sc-topics li:last-child{border-bottom:none}
+.sc-topics li::before{content:"・";color:#0d9488}
 
-.unit-title-wrap{flex:1;min-width:0}
-.unit-title{font-size:.97em;font-weight:700;line-height:1.4;color:var(--ink)}
-.unit-sub{font-size:.73em;color:var(--muted);margin-top:3px;line-height:1.5}
+/* 学習回数・最終日 */
+.sc-meta{display:flex;align-items:center;gap:12px;padding:4px 12px 6px;font-size:.72rem;color:#64748b;background:#f8fffe;border-top:1px dashed #b2f0e8}
+.sc-meta-item{display:flex;align-items:center;gap:3px}
+.sc-meta-val{font-weight:700;color:#0f766e}
 
-.unit-meta-col{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
-.unit-step-badge{
-  font-size:.65em;padding:4px 10px;border-radius:50px;font-weight:700;white-space:nowrap;
-  background:var(--paper);color:var(--muted);border:1px solid var(--border);
-}
-.unit-step-badge.done{background:#d4f5e2;color:var(--green);border-color:var(--green)}
-.unit-step-badge.partial{background:#fff3cd;color:#856404;border-color:#ffc107}
-.open-badge{
-  font-size:.62em;padding:3px 9px;border-radius:50px;font-weight:700;
-}
-.open-badge.open{background:#d4f5e2;color:var(--green);border:1px solid var(--green)}
-.open-badge.soon{background:var(--paper);color:var(--muted);border:1px solid var(--border)}
+/* ボタン行 */
+.sc-btn-row{display:flex;gap:5px;padding:8px 12px 0;flex-wrap:wrap}
+.sc-btn{flex:1;min-width:60px;text-align:center;padding:8px 4px;border-radius:8px;font-size:.78rem;font-weight:800;text-decoration:none;transition:.13s;border:none;cursor:pointer;display:block;color:#fff;font-family:inherit;background:#0d9488}
+.sc-btn:hover{background:#0f766e}
+.sc-btn-fc{background:#0891b2}
+.sc-btn-fc:hover{background:#0e7490}
+.sc-btn-soon{background:#cbd5e1;color:#fff;cursor:not-allowed;pointer-events:none}
 
-/* 理解度ボタン行 */
-.abc-row{
-  display:flex;gap:8px;padding:0 20px 12px;align-items:center;flex-wrap:wrap;
-}
-.abc-lbl{font-size:.68em;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-right:2px}
-.abc-btn{
-  height:32px;padding:0 14px;border:2px solid var(--border);border-radius:50px;
-  font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:.8em;
-  background:#fff;color:var(--muted);cursor:pointer;transition:.15s;letter-spacing:.04em;
-}
-.abc-btn:hover{border-color:var(--muted);transform:translateY(-1px)}
-.abc-btn.A{background:var(--A);color:#fff;border-color:var(--A);box-shadow:0 2px 8px rgba(39,174,96,.25)}
-.abc-btn.B{background:var(--B);color:#fff;border-color:var(--B);box-shadow:0 2px 8px rgba(41,128,185,.25)}
-.abc-btn.C{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 2px 8px rgba(230,126,34,.25)}
-.abc-hint{font-size:.67em;color:var(--muted);margin-left:4px}
+/* A/B/C自己評価 */
+.abc-row{display:flex;gap:5px;padding:8px 12px 10px}
+.abc-lbl{font-size:.68rem;color:#64748b;font-weight:700;align-self:center;margin-right:2px;white-space:nowrap}
+.abc-btn{flex:1;padding:7px 2px;border-radius:20px;font-size:.75rem;font-weight:800;font-family:inherit;cursor:pointer;transition:.13s;border:2px solid;text-align:center;background:#fff}
+.abc-a{border-color:#16a34a;color:#16a34a}.abc-a.sel{background:#16a34a;color:#fff}
+.abc-b{border-color:#d97706;color:#d97706}.abc-b.sel{background:#d97706;color:#fff}
+.abc-c{border-color:#dc2626;color:#dc2626}.abc-c.sel{background:#dc2626;color:#fff}
+.abc-btn:hover{opacity:.8}
 
-/* 統計行 */
-.stat-row{display:flex;gap:14px;padding:0 20px 12px;align-items:center;flex-wrap:wrap}
-.stat-item{display:flex;align-items:center;gap:4px;font-size:.72em;color:var(--muted)}
-.stat-val{font-weight:700;color:var(--ink)}
-.rdots{display:flex;gap:3px;align-items:center}
-.rdot{width:9px;height:9px;border-radius:50%;background:var(--border)}
-.rdot.done{background:var(--gold)}
-.rdot.done.perf{background:var(--green)}
-
-/* リンクボタン行 */
-.link-row{display:flex;gap:8px;padding:0 20px 16px;flex-wrap:wrap}
-.plink{
-  text-decoration:none;font-family:'Noto Sans JP',sans-serif;
-  font-size:.8em;font-weight:700;padding:9px 20px;border-radius:50px;
-  border:2px solid var(--border);color:var(--ink);background:#fff;
-  transition:.14s;display:inline-flex;align-items:center;gap:6px;
-}
-.plink:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,25,35,.12)}
-.plink.go{
-  background:linear-gradient(135deg,var(--accent),#2c5eb0);
-  color:#fff;border-color:transparent;
-  box-shadow:0 4px 14px rgba(26,58,107,.25);
-}
-.plink.go:hover{box-shadow:0 6px 20px rgba(26,58,107,.35)}
-.plink.fc{
-  background:linear-gradient(135deg,var(--green),#1a8a46);
-  color:#fff;border-color:transparent;
-  box-shadow:0 4px 14px rgba(26,107,58,.25);
-}
-.plink.fc:hover{box-shadow:0 6px 20px rgba(26,107,58,.35)}
+/* ステータス枠色 */
+.sec-card.s-a{border-color:#16a34a}.sec-card.s-a .sc-hd{background:#dcfce7!important;border-bottom-color:#16a34a!important}
+.sec-card.s-b{border-color:#d97706}.sec-card.s-b .sc-hd{background:#fef3c7!important;border-bottom-color:#d97706!important}
+.sec-card.s-c{border-color:#dc2626}.sec-card.s-c .sc-hd{background:#fee2e2!important;border-bottom-color:#dc2626!important}
 
 /* ══ 学習記録タブ ══ */
-.record-card{
-  background:#fff;border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px 22px;
-  margin-bottom:20px;box-shadow:var(--shadow);
-}
-.record-card-title{font-size:.72em;font-weight:700;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
-
-.prog-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.record-wrap{background:#fff;border-radius:14px;border:1px solid #b2f0e8;padding:14px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.record-title{font-size:.88rem;font-weight:800;color:#0d9488;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #ccfbf1}
+.prog-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0fdfa}
 .prog-row:last-child{border-bottom:none}
-.prog-num{
-  width:28px;height:28px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,var(--accent),#2c5eb0);
-  color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:.72em;font-weight:700;
-}
-.prog-title{flex:1;font-size:.88em;font-weight:700;color:var(--ink)}
-.prog-grade{
-  font-size:.73em;font-weight:700;padding:3px 10px;border-radius:50px;
-  background:var(--paper);color:var(--muted);border:1px solid var(--border);
-}
-.prog-grade.A{background:var(--A);color:#fff;border-color:var(--A)}
-.prog-grade.B{background:var(--B);color:#fff;border-color:var(--B)}
-.prog-grade.C{background:var(--C);color:#fff;border-color:var(--C)}
-.prog-meta{font-size:.68em;color:var(--muted);white-space:nowrap}
+.prog-num{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#0d9488,#2dd4bf);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700}
+.prog-title{flex:1;font-size:.85rem;font-weight:700}
+.prog-grade{font-size:.73em;font-weight:700;padding:3px 10px;border-radius:50px;background:#f0fdfa;color:#64748b;border:1px solid #b2f0e8}
+.prog-grade.a{background:#16a34a;color:#fff;border-color:#16a34a}
+.prog-grade.b{background:#d97706;color:#fff;border-color:#d97706}
+.prog-grade.c{background:#dc2626;color:#fff;border-color:#dc2626}
+.prog-meta{font-size:.68em;color:#64748b;white-space:nowrap}
 
 /* カレンダー */
 .cal-grid{display:flex;flex-wrap:wrap;gap:4px}
-.cal-day{width:15px;height:15px;border-radius:4px;background:var(--border)}
+.cal-day{width:15px;height:15px;border-radius:4px;background:#b2f0e8}
 .cal-day.s1{background:#c6e48b}.cal-day.s2{background:#7bc96f}
 .cal-day.s3{background:#239a3b}.cal-day.s4{background:#196127}
-.cal-lbl{display:flex;gap:5px;align-items:center;margin-top:10px;font-size:.68em;color:var(--muted)}
+.cal-lbl{display:flex;gap:5px;align-items:center;margin-top:10px;font-size:.68em;color:#64748b}
 .cld{width:11px;height:11px;border-radius:3px}
 
-/* ══ 達成モーダル ══ */
-.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:900;align-items:center;justify-content:center}
+/* モーダル */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center}
 .modal-ov.open{display:flex}
-.modal-box{
-  background:#fff;border-radius:var(--radius-lg);padding:36px 40px;
-  text-align:center;max-width:340px;width:90%;
-  box-shadow:0 16px 56px rgba(0,0,0,.25);
-  position:relative;overflow:hidden;
-}
-.modal-box::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:5px;
-  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
-}
+.modal-box{background:#fff;border-radius:18px;padding:34px 38px;text-align:center;max-width:340px;width:90%;box-shadow:0 16px 56px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0d9488,#2dd4bf,#0d9488)}
 .modal-emoji{font-size:3em;margin-bottom:12px}
-.modal-title{font-size:1.2em;font-weight:900;margin-bottom:8px;color:var(--ink)}
-.modal-sub{font-size:.87em;color:var(--muted);margin-bottom:22px;line-height:1.6}
-.modal-close{
-  font-family:'Noto Sans JP',sans-serif;font-size:.9em;font-weight:700;
-  background:linear-gradient(135deg,var(--accent),#2c5eb0);
-  color:#fff;border:none;border-radius:50px;padding:11px 32px;cursor:pointer;
-  box-shadow:0 4px 14px rgba(26,58,107,.25);transition:.15s;
-}
-.modal-close:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,58,107,.35)}
+.modal-title{font-size:1.2em;font-weight:900;margin-bottom:8px}
+.modal-sub{font-size:.87em;color:#64748b;margin-bottom:22px;line-height:1.6}
+.modal-close{font-family:inherit;font-size:.9em;font-weight:700;background:linear-gradient(135deg,#0d9488,#2dd4bf);color:#fff;border:none;border-radius:50px;padding:11px 32px;cursor:pointer}
 
-#cnv{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:none}
 
-/* ══ レスポンシブ ══ */
-@media(max-width:640px){
-  .hero-inner{flex-direction:column;gap:20px}
-  .hero-stats{gap:6px}
-  .hstat{padding:11px 14px;min-width:66px}
-  .hstat-num{font-size:1.35em}
-  .unit-top{padding:13px 14px 10px}
-  .abc-row,.stat-row,.link-row{padding-left:14px;padding-right:14px}
-  .abc-hint{display:none}
+@media(max-width:480px){
+  .unit-title{font-size:.9rem}
+  .sec-grid{grid-template-columns:1fr}
+  .sc-btn{font-size:.73rem;padding:7px 2px}
 }
 </style>
 </head>
 <body>
+<canvas id="cnf"></canvas>
 
-<canvas id="cnv"></canvas>
-
-<!-- ══ NAV ══ -->
-<nav>
-  <a class="nav-logo" href="#">
-    <div class="nav-logo-mark">政</div>
-    <div class="nav-logo-text">
-      <div class="nav-logo-name">政治経済 GAMBA</div>
-      <div class="nav-logo-sub">完全習得システム</div>
-    </div>
-  </a>
-  <div class="streak-badge">
-    <span class="flame">🔥</span>
-    <span class="days" id="streakDisp">0日連続</span>
-  </div>
-</nav>
-
-<!-- ══ HERO / サマリー ══ -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-title-group">
-      <div class="hero-label">政治経済 全22単元</div>
-      <div class="hero-title">頑張れ！<span>完全習得</span>への道</div>
-      <div class="hero-sub">単元ごとに理解度A・B・Cを記録して<br>弱点を着実につぶしていこう</div>
-    </div>
-
-    <div class="hero-stats">
-      <div class="hstat">
-        <div class="hstat-num" id="sumTotal">0</div>
-        <div class="hstat-lbl">総学習回数</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-num" style="color:#4be890" id="sumA">0</div>
-        <div class="hstat-lbl">理解A</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-num" style="color:#6bb5ff" id="sumB">0</div>
-        <div class="hstat-lbl">理解B</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-num" style="color:#ffb347" id="sumC">0</div>
-        <div class="hstat-lbl">理解C</div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-lbl">習熟度（公開済み単元）</div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progFill" style="width:0%"></div>
-        </div>
-        <div class="progress-pct" id="progPct">0%</div>
-      </div>
-    </div>
+<!-- ══ ヘッダー ══ -->
+<div class="top-header">
+  <h1>📘 GAMBA 政治経済 単元表</h1>
+  <p>高認・共通テスト対策 — 政治・憲法・経済・国際</p>
+  <div class="summary-bar">
+    <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A 完璧 <span class="sum-count" id="cnt-a">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-b"></span>B 良好 <span class="sum-count" id="cnt-b">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-c"></span>C 要復習 <span class="sum-count" id="cnt-c">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">22</span></div>
   </div>
 </div>
 
-<!-- ══ タブナビ ══ -->
+<!-- ══ タブ ══ -->
 <div class="tab-nav">
   <button class="tnav on" onclick="switchTab('tab-units',this)">📋 単元表</button>
   <button class="tnav"    onclick="switchTab('tab-record',this)">📅 学習記録</button>
 </div>
 
-<div class="main">
-
-<!-- 単元表タブ -->
+<div class="wrap">
 <div class="tab-sec on" id="tab-units">
 
-  <div class="badge-sec">
-    <div class="badge-sec-title">🏅 達成バッジ</div>
-    <div class="badges" id="badgeArea"></div>
+  <!-- 進捗バー -->
+  <div class="progress-wrap">
+    <div class="progress-lbl">📊 習熟度（公開済み単元）</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
+    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 22</span> 単元</div>
   </div>
 
-  <div class="sec-hdr">
-    <div>
-      <div class="sec-label">Unit List</div>
-      <div class="sec-title">政治経済　全22単元</div>
+  <!-- 第1章 政治 -->
+  <div class="unit">
+    <div class="unit-hd">
+      <span class="unit-num">第1章</span>
+      <span class="unit-title">政治・憲法・国家機構</span>
+      <span class="unit-badge">①〜⑫</span>
     </div>
-    <div class="sec-note" id="secNote"></div>
+    <div class="unit-body">
+      <div class="group-label">🏛 国家・法・人権の歴史</div>
+      <div class="sec-grid" id="grid-p1"></div>
+      <div class="group-label">📜 日本国憲法・基本的人権</div>
+      <div class="sec-grid" id="grid-p2"></div>
+      <div class="group-label">🏢 統治機構（国会・内閣）</div>
+      <div class="sec-grid" id="grid-p3"></div>
+    </div>
   </div>
 
-  <div id="cardsWrap"></div>
+  <!-- 第2章 司法・地方・選挙・国際 -->
+  <div class="unit">
+    <div class="unit-hd">
+      <span class="unit-num">第2章</span>
+      <span class="unit-title">司法・地方自治・選挙・国際社会</span>
+      <span class="unit-badge">⑬〜⑳</span>
+    </div>
+    <div class="unit-body">
+      <div class="group-label">⚖️ 裁判所・地方自治・選挙・政党</div>
+      <div class="sec-grid" id="grid-s1"></div>
+      <div class="group-label">🌏 国際社会・国際経済</div>
+      <div class="sec-grid" id="grid-s2"></div>
+    </div>
+  </div>
 
-</div>
+  <!-- 第3章 経済 -->
+  <div class="unit">
+    <div class="unit-hd">
+      <span class="unit-num">第3章</span>
+      <span class="unit-title">経済理論・企業・市場</span>
+      <span class="unit-badge">㉑〜㉒</span>
+    </div>
+    <div class="unit-body">
+      <div class="group-label">💹 経済の基礎</div>
+      <div class="sec-grid" id="grid-e1"></div>
+    </div>
+  </div>
+
+</div><!-- /tab-units -->
 
 <!-- 学習記録タブ -->
 <div class="tab-sec" id="tab-record">
-
-  <div class="record-card">
-    <div class="record-card-title">📊 単元別　理解度一覧</div>
+  <div class="record-wrap">
+    <div class="record-title">📊 単元別　理解度一覧</div>
     <div id="progList"></div>
   </div>
-
-  <div class="record-card">
-    <div class="record-card-title">📅 学習カレンダー（過去84日）</div>
+  <div class="record-wrap">
+    <div class="record-title">📅 学習カレンダー（過去84日）</div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="cal-lbl">
       <span>少</span>
-      <div class="cld" style="background:var(--border)"></div>
+      <div class="cld" style="background:#b2f0e8"></div>
       <div class="cld cal-day s1"></div>
       <div class="cld cal-day s2"></div>
       <div class="cld cal-day s3"></div>
@@ -407,10 +229,9 @@ nav{
       <span>多</span>
     </div>
   </div>
-
 </div>
 
-</div><!-- /main -->
+</div><!-- /wrap -->
 
 <!-- 達成モーダル -->
 <div class="modal-ov" id="achieveModal">
@@ -425,262 +246,187 @@ nav{
 <script>
 'use strict';
 
-/* ── 単元データ ── */
 const UNITS = [
-  {id:'sk01', num:'①', title:'国家と法(1)',            sub:'法の分類・国家の領域',            file:'seikei01.html'},
-  {id:'sk02', num:'②', title:'国家と法(2)',            sub:'国家の在り方・支配の類型',        file:'seikei02.html'},
-  {id:'sk03', num:'③', title:'国家と法(3)',            sub:'法の支配・社会契約説',            file:'seikei03.html'},
-  {id:'sk04', num:'④', title:'人権獲得の歴史',         sub:'市民革命・国際人権',              file:'seikei04.html'},
-  {id:'sk05', num:'⑤', title:'各国の政治制度',         sub:'議院内閣制・大統領制',            file:'seikei05.html'},
-  {id:'sk06', num:'⑥', title:'大日本帝国憲法と日本国憲法', sub:'欽定憲法・民定憲法・大正デモクラシー', file:'seikei06.html'},
-  {id:'sk07', num:'⑦', title:'基本的人権・平等権',     sub:'法の下の平等・違憲判決3件',        file:'seikei07.html'},
-  {id:'sk08', num:'⑧', title:'自由権',                 sub:'精神の自由・身体の自由・経済の自由', file:'seikei08.html'},
-  {id:'sk09', num:'⑨', title:'社会権・参政権・請求権', sub:'生存権・労働基本権・国民審査',      file:'seikei09.html'},
-  {id:'sk10', num:'⑩', title:'平和主義',               sub:'憲法9条・自衛隊・安全保障',         file:'seikei10.html'},
-  {id:'sk11', num:'⑪', title:'国会',                   sub:'国会の地位・二院制・両院の権限・立法手続',    file:'seikei11.html'},
-  {id:'sk12', num:'⑫', title:'内閣',                   sub:'議院内閣制・内閣の権限・組織',              file:'seikei12.html'},
-  {id:'sk13', num:'⑬', title:'裁判所(1)',              sub:'司法権の独立・司法制度・三審制',            file:'seikei13.html'},
-  {id:'sk14', num:'⑭', title:'裁判所(2)',              sub:'違憲審査制・国民の司法参加・司法改革・再審', file:'seikei14.html'},
-  {id:'sk15', num:'⑮', title:'地方自治',               sub:'本旨・直接請求・住民投票・三位一体改革・地方財政', file:'seikei15.html'},
-  {id:'sk16', num:'⑯', title:'選挙と政党(1)',          sub:'選挙制度・議員定数不均衡・選挙のルール・政治資金・政党', file:'seikei16.html'},
-  {id:'sk17', num:'⑰', title:'選挙と政党(2)',          sub:'政党政治の形態・圧力団体・55年体制・行政国家・行政改革', file:'seikei17.html'},
-  {id:'sk18', num:'⑱', title:'国際連合',               sub:'国際社会の成立・国際法・国連の機構・安保理・PKO・専門機関', file:'seikei18.html'},
-  {id:'sk19', num:'⑲', title:'国際政治',               sub:'冷戦・地域紛争・核軍縮・国際テロ・難民問題',               file:'seikei19.html'},
-  {id:'sk20', num:'⑳', title:'国際経済',               sub:'自由貿易・保護貿易・IMF・GATT・WTO・地域経済統合',         file:'seikei20.html'},
-  {id:'sk21', num:'㉑', title:'資本主義経済の歴史',     sub:'産業革命・アダム＝スミス・ケインズ・修正資本主義',           file:'seikei21.html'},
-  {id:'sk22', num:'㉒', title:'経済理論(1)',            sub:'経済主体・株式会社・企業の資金・コーポレートガバナンス',      file:'seikei22.html'},
+  {id:'sk01',num:'①', title:'国家と法(1)',               sub:['法の分類','国家の領域'],                              file:'seikei01.html',group:'p1'},
+  {id:'sk02',num:'②', title:'国家と法(2)',               sub:['国家の在り方','支配の類型'],                          file:'seikei02.html',group:'p1'},
+  {id:'sk03',num:'③', title:'国家と法(3)',               sub:['法の支配','社会契約説'],                              file:'seikei03.html',group:'p1'},
+  {id:'sk04',num:'④', title:'人権獲得の歴史',            sub:['市民革命','国際人権'],                                file:'seikei04.html',group:'p1'},
+  {id:'sk05',num:'⑤', title:'各国の政治制度',            sub:['議院内閣制','大統領制'],                              file:'seikei05.html',group:'p1'},
+  {id:'sk06',num:'⑥', title:'大日本帝国憲法と日本国憲法',sub:['欽定憲法・民定憲法','大正デモクラシー'],              file:'seikei06.html',group:'p2'},
+  {id:'sk07',num:'⑦', title:'基本的人権・平等権',        sub:['法の下の平等','違憲判決3件'],                         file:'seikei07.html',group:'p2'},
+  {id:'sk08',num:'⑧', title:'自由権',                   sub:['精神の自由','身体の自由・経済の自由'],                file:'seikei08.html',group:'p2'},
+  {id:'sk09',num:'⑨', title:'社会権・参政権・請求権',   sub:['生存権','労働基本権・国民審査'],                      file:'seikei09.html',group:'p2'},
+  {id:'sk10',num:'⑩', title:'平和主義',                 sub:['憲法9条・自衛隊','安全保障'],                         file:'seikei10.html',group:'p2'},
+  {id:'sk11',num:'⑪', title:'国会',                     sub:['二院制・両院の権限','立法手続'],                      file:'seikei11.html',group:'p3'},
+  {id:'sk12',num:'⑫', title:'内閣',                     sub:['議院内閣制','内閣の権限・組織'],                      file:'seikei12.html',group:'p3'},
+  {id:'sk13',num:'⑬', title:'裁判所(1)',                sub:['司法権の独立','司法制度・三審制'],                    file:'seikei13.html',group:'s1'},
+  {id:'sk14',num:'⑭', title:'裁判所(2)',                sub:['違憲審査制','国民の司法参加・再審'],                  file:'seikei14.html',group:'s1'},
+  {id:'sk15',num:'⑮', title:'地方自治',                 sub:['直接請求・住民投票','三位一体改革'],                  file:'seikei15.html',group:'s1'},
+  {id:'sk16',num:'⑯', title:'選挙と政党(1)',            sub:['選挙制度','議員定数不均衡・政治資金'],                file:'seikei16.html',group:'s1'},
+  {id:'sk17',num:'⑰', title:'選挙と政党(2)',            sub:['政党政治の形態','行政国家・行政改革'],                file:'seikei17.html',group:'s1'},
+  {id:'sk18',num:'⑱', title:'国際連合',                 sub:['国連の機構・安保理','PKO・専門機関'],                file:'seikei18.html',group:'s2'},
+  {id:'sk19',num:'⑲', title:'国際政治',                 sub:['冷戦・地域紛争','核軍縮・難民問題'],                 file:'seikei19.html',group:'s2'},
+  {id:'sk20',num:'⑳', title:'国際経済',                 sub:['自由貿易・保護貿易','IMF・WTO・地域統合'],           file:'seikei20.html',group:'s2'},
+  {id:'sk21',num:'㉑', title:'資本主義経済の歴史',       sub:['産業革命・アダム＝スミス','ケインズ・修正資本主義'],  file:'seikei21.html',group:'e1'},
+  {id:'sk22',num:'㉒', title:'経済理論(1)',              sub:['経済主体・株式会社','コーポレートガバナンス'],         file:'seikei22.html',group:'e1'},
 ];
 
-/* ── バッジ定義 ── */
-const BADGES = [
-  {id:'first',  icon:'🌱', name:'初回学習',   cond: d => UNITS.some(u => getCount(d,u.id) > 0)},
-  {id:'study3', icon:'📖', name:'3単元学習',  cond: d => UNITS.filter(u => getCount(d,u.id) > 0).length >= 3},
-  {id:'study14',icon:'📚', name:'全単元学習', cond: d => UNITS.every(u => getCount(d,u.id) > 0)},
-  {id:'c5',     icon:'✨', name:'C評価5単元', cond: d => UNITS.filter(u => getGrade(d,u.id)==='C').length >= 5},
-  {id:'b7',     icon:'⭐', name:'B評価7単元', cond: d => UNITS.filter(u => getGrade(d,u.id)==='B').length >= 7},
-  {id:'a5',     icon:'🥉', name:'A評価5単元', cond: d => UNITS.filter(u => getGrade(d,u.id)==='A').length >= 5},
-  {id:'a10',    icon:'🥇', name:'A評価10単元',cond: d => UNITS.filter(u => getGrade(d,u.id)==='A').length >= 10},
-  {id:'allA',   icon:'🏆', name:'全単元Ａ！', cond: d => UNITS.every(u => getGrade(d,u.id)==='A')},
-  {id:'str3',   icon:'🔥', name:'3日連続',    cond: _ => getStreak() >= 3},
-  {id:'str7',   icon:'💫', name:'7日連続',    cond: _ => getStreak() >= 7},
-  {id:'str14',  icon:'🌟', name:'14日連続',   cond: _ => getStreak() >= 14},
-];
+const DONE_FILES=['seikei01.html','seikei02.html','seikei03.html','seikei04.html','seikei05.html','seikei06.html','seikei07.html','seikei08.html','seikei09.html','seikei10.html','seikei11.html','seikei12.html','seikei13.html','seikei14.html','seikei15.html','seikei16.html','seikei17.html','seikei18.html','seikei19.html','seikei20.html','seikei21.html','seikei22.html'];
 
-/* ── LocalStorage ── */
-const LS_KEY   = 'seikei_gamba_v1';
-const LS_CAL   = 'seikei_cal_v1';
-const LS_BADGE = 'seikei_badges_v1';
-
-function loadData()      { try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return{}} }
-function saveData(d)     { try{localStorage.setItem(LS_KEY,JSON.stringify(d))}catch(e){} }
-function getGrade(d,id)  { return(d[id]||{}).grade||'' }
-function getCount(d,id)  { return(d[id]||{}).count||0 }
-function getLast(d,id)   { return(d[id]||{}).last||'' }
-
-function setGrade(btn) {
-  const id=btn.dataset.id, grade=btn.dataset.grade;
-  const d=loadData();
-  if(!d[id]) d[id]={};
-  d[id].grade = (d[id].grade===grade) ? '' : grade;
-  d[id].count = (d[id].count||0) + 1;
-  d[id].last  = new Date().toISOString().slice(0,10);
-  saveData(d);
-  recordCal();
-  render();
-  checkBadges(d);
-}
-
-function recordCal() {
-  try{
-    const cal=JSON.parse(localStorage.getItem(LS_CAL)||'{}');
-    const today=new Date().toISOString().slice(0,10);
-    cal[today]=(cal[today]||0)+1;
-    localStorage.setItem(LS_CAL,JSON.stringify(cal));
-  }catch(e){}
-}
-
-function getStreak() {
-  try{
-    const cal=JSON.parse(localStorage.getItem(LS_CAL)||'{}');
-    let s=0;
-    for(let i=0;i<365;i++){
-      const d=new Date(); d.setDate(d.getDate()-i);
-      const k=d.toISOString().slice(0,10);
-      if(cal[k]>0) s++; else if(i>0) break;
-    }
-    return s;
-  }catch(e){return 0}
-}
-
-/* ── 完成済み単元 ── */
-const DONE_FILES = ['seikei01.html','seikei02.html','seikei03.html','seikei04.html','seikei05.html','seikei06.html','seikei07.html','seikei08.html','seikei09.html','seikei10.html','seikei11.html','seikei12.html','seikei13.html','seikei14.html','seikei15.html','seikei16.html','seikei17.html','seikei18.html','seikei19.html','seikei20.html','seikei21.html','seikei22.html'];
+const LS_KEY='seikei_gamba_v1';
+const LS_CAL='seikei_cal_v1';
+let STATUS={};
+try{const s=localStorage.getItem(LS_KEY);if(s)STATUS=JSON.parse(s);}catch(e){}
+function saveStatus(){try{localStorage.setItem(LS_KEY,JSON.stringify(STATUS));}catch(e){}}
+function getGrade(id){return(STATUS[id]||{}).grade||''}
+function getCount(id){return(STATUS[id]||{}).count||0}
+function getLast(id){return(STATUS[id]||{}).last||''}
 
 /* ── カード生成 ── */
-function buildCards() {
-  const wrap = document.getElementById('cardsWrap');
-  wrap.innerHTML = UNITS.map(u => {
-    const done = DONE_FILES.includes(u.file);
-    return `
-  <div class="unit-card" id="uc-${u.id}">
-    <div class="unit-top">
-      <div class="unit-num">${u.num}</div>
-      <div class="unit-title-wrap">
-        <div class="unit-title">${u.title}</div>
-        <div class="unit-sub">${u.sub}</div>
-      </div>
-      <div class="unit-meta-col">
-        <div class="unit-step-badge" id="badge-${u.id}">未学習</div>
-        <span class="open-badge ${done?'open':'soon'}">${done?'✅ 公開中':'🔜 準備中'}</span>
-      </div>
-    </div>
-    <div class="abc-row">
-      <span class="abc-lbl">理解度</span>
-      <button class="abc-btn" data-id="${u.id}" data-grade="A" onclick="setGrade(this)" ${done?'':'disabled'}>A</button>
-      <button class="abc-btn" data-id="${u.id}" data-grade="B" onclick="setGrade(this)" ${done?'':'disabled'}>B</button>
-      <button class="abc-btn" data-id="${u.id}" data-grade="C" onclick="setGrade(this)" ${done?'':'disabled'}>C</button>
-      <span class="abc-hint">A=完璧　B=良好　C=要復習</span>
-    </div>
-    <div class="stat-row">
-      <div class="stat-item">学習回数：<span class="stat-val" id="cnt-${u.id}">0</span>回</div>
-      <div class="rdots" id="dots-${u.id}"></div>
-      <div class="stat-item">最終：<span class="stat-val" id="last-${u.id}">─</span></div>
-    </div>
-    <div class="link-row">
-      ${done
-        ? `<a class="plink go" href="${u.file}">📖 学習する</a>
-           <a class="plink fc" href="${u.file}">⚡ フラッシュカード</a>`
-        : `<span class="plink" style="opacity:.4;cursor:default;">📖 準備中</span>`
-      }
-    </div>
-  </div>`;
-  }).join('');
+function buildCards(){
+  ['p1','p2','p3','s1','s2','e1'].forEach(g=>{
+    const el=document.getElementById('grid-'+g);
+    if(!el)return;
+    el.innerHTML=UNITS.filter(u=>u.group===g).map(u=>{
+      const done=DONE_FILES.includes(u.file);
+      const topics=u.sub.map(s=>`<li>${s}</li>`).join('');
+      const grade=getGrade(u.id);
+      const cnt=getCount(u.id);
+      const last=getLast(u.id);
+
+      // ステータスバッジ
+      let statusCls='', statusTxt='未学習';
+      if(!done){statusTxt='🔜 準備中';}
+      else if(grade==='a'){statusCls='done';statusTxt='✅ 完璧';}
+      else if(grade==='b'){statusCls='partial';statusTxt='📘 良好';}
+      else if(grade==='c'){statusCls='partial';statusTxt='📌 要復習';}
+      else if(cnt>0){statusCls='studying';statusTxt='学習中';}
+
+      // ボタン
+      const btns=done
+        ?`<a class="sc-btn" href="${u.file}">📖 学習する</a>
+          <a class="sc-btn sc-btn-fc" href="${u.file}">⚡ フラッシュカード</a>`
+        :`<span class="sc-btn sc-btn-soon">📖 準備中</span>`;
+
+      const dis=done?'':'disabled';
+
+      return `<div class="sec-card${grade?' s-'+grade:''}" data-id="${u.id}">
+  <div class="sc-hd">
+    <span class="sc-num">${u.num}</span>
+    <span class="sc-title">${u.title}</span>
+    <span class="sc-status ${statusCls}" id="st-${u.id}">${statusTxt}</span>
+  </div>
+  <div class="sc-body"><ul class="sc-topics">${topics}</ul></div>
+  <div class="sc-meta">
+    <div class="sc-meta-item">📚 学習回数：<span class="sc-meta-val" id="cnt-${u.id}">${cnt}</span>回</div>
+    <div class="sc-meta-item">🗓 最終：<span class="sc-meta-val" id="last-${u.id}">${last||'─'}</span></div>
+  </div>
+  <div class="sc-btn-row">${btns}</div>
+  <div class="abc-row">
+    <span class="abc-lbl">理解度</span>
+    <button class="abc-btn abc-a${grade==='a'?' sel':''}" onclick="setABC('${u.id}','a',this)" ${dis}>A 完璧</button>
+    <button class="abc-btn abc-b${grade==='b'?' sel':''}" onclick="setABC('${u.id}','b',this)" ${dis}>B 良好</button>
+    <button class="abc-btn abc-c${grade==='c'?' sel':''}" onclick="setABC('${u.id}','c',this)" ${dis}>C 復習</button>
+  </div>
+</div>`;
+    }).join('');
+  });
 }
 
-/* ── ドット描画 ── */
-function renderDots(id,cnt,grade) {
-  const el=document.getElementById('dots-'+id);
-  if(!el) return;
-  const max=7;
-  let html='';
-  for(let i=0;i<max;i++){
-    const done=i<cnt;
-    const cls=done?(grade==='A'?'done perf':'done'):'';
-    html+=`<div class="rdot ${cls}"></div>`;
+/* ── ABC評価 ── */
+function setABC(id,grade,btn){
+  const card=document.querySelector(`[data-id="${id}"]`);
+  if(!card)return;
+  if(!STATUS[id])STATUS[id]={};
+  const prev=getGrade(id);
+  if(prev===grade){
+    STATUS[id].grade='';
+  } else {
+    STATUS[id].grade=grade;
+    STATUS[id].count=(STATUS[id].count||0)+1;
+    STATUS[id].last=new Date().toISOString().slice(0,10);
   }
-  if(cnt>max) html+=`<span style="font-size:.68em;color:var(--muted);margin-left:2px">+${cnt-max}</span>`;
-  el.innerHTML=html;
+  saveStatus(); recordCal(); render();
+  if(grade==='a' && prev!==grade) confetti();
 }
 
-/* ── メインレンダリング ── */
-function render() {
-  const d=loadData();
-  let cntA=0,cntB=0,cntC=0,total=0;
+function recordCal(){
+  try{const cal=JSON.parse(localStorage.getItem(LS_CAL)||'{}');const t=new Date().toISOString().slice(0,10);cal[t]=(cal[t]||0)+1;localStorage.setItem(LS_CAL,JSON.stringify(cal));}catch(e){}
+}
 
+/* ── レンダリング ── */
+function render(){
+  let ca=0,cb=0,cc=0,cn=0;
   UNITS.forEach(u=>{
-    const grade=getGrade(d,u.id);
-    const cnt  =getCount(d,u.id);
-    const last =getLast(d,u.id);
-    total+=cnt;
-    if(grade==='A') cntA++;
-    else if(grade==='B') cntB++;
-    else if(grade==='C') cntC++;
+    const g=getGrade(u.id);
+    const cnt=getCount(u.id);
+    const last=getLast(u.id);
+    const done=DONE_FILES.includes(u.file);
 
-    document.querySelectorAll(`[data-id="${u.id}"]`).forEach(btn=>{
-      btn.className='abc-btn'+(grade===btn.dataset.grade?' '+grade:'');
-    });
-
-    const ce=document.getElementById('cnt-'+u.id);  if(ce) ce.textContent=cnt;
-    const le=document.getElementById('last-'+u.id); if(le) le.textContent=last||'─';
-    renderDots(u.id,cnt,grade);
-
-    const card=document.getElementById('uc-'+u.id);
-    if(card) card.style.borderLeft=grade?`4px solid var(--${grade})`:grade===''?'':'';
-
-    const sb=document.getElementById('badge-'+u.id);
-    if(sb){
-      if(!grade&&cnt===0){ sb.textContent='未学習';    sb.className='unit-step-badge'; }
-      else if(grade==='A'){ sb.textContent='✅ 完璧';  sb.className='unit-step-badge done'; }
-      else if(grade==='B'){ sb.textContent='📘 良好';  sb.className='unit-step-badge partial'; }
-      else if(grade==='C'){ sb.textContent='📌 要復習';sb.className='unit-step-badge partial'; }
-      else if(cnt>0)       { sb.textContent='学習中';  sb.className='unit-step-badge partial'; }
+    // カード枠色
+    const card=document.querySelector(`[data-id="${u.id}"]`);
+    if(card){
+      card.classList.remove('s-a','s-b','s-c');
+      if(g) card.classList.add('s-'+g);
+      card.querySelectorAll('.abc-btn').forEach(b=>{
+        b.classList.remove('sel');
+        if(b.classList.contains('abc-'+g)) b.classList.add('sel');
+      });
     }
+
+    // メタ更新
+    const ce=document.getElementById('cnt-'+u.id); if(ce)ce.textContent=cnt;
+    const le=document.getElementById('last-'+u.id); if(le)le.textContent=last||'─';
+
+    // ステータスバッジ更新
+    const st=document.getElementById('st-'+u.id);
+    if(st&&done){
+      if(g==='a'){st.className='sc-status done';st.textContent='✅ 完璧';}
+      else if(g==='b'){st.className='sc-status partial';st.textContent='📘 良好';}
+      else if(g==='c'){st.className='sc-status partial';st.textContent='📌 要復習';}
+      else if(cnt>0){st.className='sc-status studying';st.textContent='学習中';}
+      else{st.className='sc-status';st.textContent='未学習';}
+    }
+
+    if(!done)return;
+    if(g==='a')ca++;else if(g==='b')cb++;else if(g==='c')cc++;else cn++;
   });
 
-  document.getElementById('sumTotal').textContent=total;
-  document.getElementById('sumA').textContent=cntA;
-  document.getElementById('sumB').textContent=cntB;
-  document.getElementById('sumC').textContent=cntC;
-
-  const doneUnits = UNITS.filter(u => DONE_FILES.includes(u.file));
-  const pct = doneUnits.length === 0 ? 0 : Math.round(
-    doneUnits.reduce((s,u)=>{
-      const g=getGrade(d,u.id);
-      return s+(g==='A'?100:g==='B'?60:g==='C'?30:0);
-    },0) / doneUnits.length
-  );
+  const total=DONE_FILES.length;
+  document.getElementById('cnt-a').textContent=ca;
+  document.getElementById('cnt-b').textContent=cb;
+  document.getElementById('cnt-c').textContent=cc;
+  document.getElementById('cnt-n').textContent=cn;
+  const pct=total===0?0:Math.round((ca*100+cb*60+cc*30)/total);
   document.getElementById('progFill').style.width=pct+'%';
-  document.getElementById('progPct').textContent=pct+'%';
-
-  const chk=doneUnits.filter(u=>getGrade(d,u.id)==='A').length;
-  document.getElementById('secNote').textContent=`A評価 ${chk} / ${doneUnits.length} 単元`;
-
-  document.getElementById('streakDisp').textContent=getStreak()+'日連続';
-
-  renderBadges(d);
+  document.getElementById('progPct').textContent=pct+'%　A評価 ';
+  document.getElementById('progNote').textContent=ca+' / '+total;
+  renderProgList();
   renderCalendar();
-  renderProgList(d);
 }
 
-/* ── 進捗一覧 ── */
-function renderProgList(d) {
+function renderProgList(){
   const list=document.getElementById('progList');
-  if(!list) return;
+  if(!list)return;
   list.innerHTML=UNITS.map(u=>{
-    const grade=getGrade(d,u.id);
-    const cnt  =getCount(d,u.id);
-    const last =getLast(d,u.id);
-    const done =DONE_FILES.includes(u.file);
-    return `
-    <div class="prog-row">
-      <div class="prog-num">${u.num}</div>
-      <div class="prog-title">${u.title}</div>
-      <span class="prog-grade ${grade}">${grade||'─'}</span>
-      <span class="prog-meta">${cnt}回　${last||'─'}</span>
-      ${done ? '' : '<span style="font-size:.65em;color:var(--muted);margin-left:4px">🔜</span>'}
-    </div>`;
+    const g=getGrade(u.id);
+    const done=DONE_FILES.includes(u.file);
+    return `<div class="prog-row">
+  <div class="prog-num">${u.num}</div>
+  <div class="prog-title">${u.title}</div>
+  <span class="prog-grade ${g}">${g.toUpperCase()||'─'}</span>
+  <span class="prog-meta">${getCount(u.id)}回　${getLast(u.id)||'─'}</span>
+  ${done?'':'<span style="font-size:.65em;color:#64748b;margin-left:4px">🔜</span>'}
+</div>`;
   }).join('');
 }
 
-/* ── バッジ ── */
-function renderBadges(d) {
-  const area=document.getElementById('badgeArea');
-  area.innerHTML=BADGES.map(b=>{
-    const earned=b.cond(d);
-    return `<div class="badge ${earned?'earned':'locked'}" title="${b.name}">
-      <div class="badge-icon">${b.icon}</div>
-      <div class="badge-name">${b.name}</div>
-    </div>`;
-  }).join('');
-}
-
-function checkBadges(d) {
-  const prev=JSON.parse(localStorage.getItem(LS_BADGE)||'[]');
-  BADGES.forEach(b=>{
-    if(!prev.includes(b.id)&&b.cond(d)){
-      prev.push(b.id);
-      localStorage.setItem(LS_BADGE,JSON.stringify(prev));
-      showAchieve(b.icon, b.name+' を獲得！', 'おめでとうございます！🎊');
-    }
-  });
-}
-
-/* ── カレンダー ── */
-function renderCalendar() {
+function renderCalendar(){
   const cal=JSON.parse(localStorage.getItem(LS_CAL)||'{}');
   const grid=document.getElementById('calGrid');
   let html='';
   for(let i=83;i>=0;i--){
-    const d=new Date(); d.setDate(d.getDate()-i);
+    const d=new Date();d.setDate(d.getDate()-i);
     const k=d.toISOString().slice(0,10);
     const v=cal[k]||0;
     const cls=v>=4?'s4':v>=3?'s3':v>=2?'s2':v>=1?'s1':'';
@@ -689,8 +435,7 @@ function renderCalendar() {
   grid.innerHTML=html;
 }
 
-/* ── タブ切替 ── */
-function switchTab(id,btn) {
+function switchTab(id,btn){
   document.querySelectorAll('.tab-sec').forEach(s=>s.classList.remove('on'));
   document.getElementById(id).classList.add('on');
   document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('on'));
@@ -698,54 +443,29 @@ function switchTab(id,btn) {
   window.scrollTo(0,0);
 }
 
-/* ── 達成モーダル ── */
-function showAchieve(emoji,title,sub) {
-  document.getElementById('achEmoji').textContent=emoji;
-  document.getElementById('achTitle').textContent=title;
-  document.getElementById('achSub').textContent=sub;
-  document.getElementById('achieveModal').classList.add('open');
-  startConf();
-  setTimeout(stopConf,4000);
-}
-function closeAchieve() {
-  document.getElementById('achieveModal').classList.remove('open');
-  stopConf();
+function closeAchieve(){document.getElementById('achieveModal').classList.remove('open');}
+
+function confetti(){
+  const cv=document.getElementById('cnf');
+  cv.width=innerWidth;cv.height=innerHeight;cv.style.display='block';
+  const ctx=cv.getContext('2d');
+  const cols=['#34d399','#2dd4bf','#60a5fa','#fbbf24','#f87171','#a78bfa','#f472b6'];
+  let ps=[];
+  function mk(x,y,vx,vy){return{x,y,vx,vy,s:Math.random()*8+5,c:cols[Math.floor(Math.random()*cols.length)],rot:Math.random()*6,vr:(Math.random()-.5)*.3,sw:Math.random()*6};}
+  for(let i=0;i<90;i++){ps.push(mk(0,cv.height,4+Math.random()*8,-(10+Math.random()*10)));ps.push(mk(cv.width,cv.height,-(4+Math.random()*8),-(10+Math.random()*10)));}
+  for(let i=0;i<120;i++){ps.push(mk(Math.random()*cv.width,-Math.random()*cv.height*.4,(Math.random()-.5)*2,1.5+Math.random()*2));}
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{p.vy+=.18;p.sw+=.06;p.x+=p.vx+Math.sin(p.sw)*1.5;p.y+=p.vy;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);ctx.restore();});
+    f++;
+    if(f<380)requestAnimationFrame(loop);
+    else{ctx.clearRect(0,0,cv.width,cv.height);cv.style.display='none';}
+  })();
 }
 
-/* ── 紙吹雪 ── */
-const cv=document.getElementById('cnv');
-const cx=cv.getContext('2d');
-let pts=[],raf=null;
-function startConf(){
-  cv.width=innerWidth;cv.height=innerHeight;pts=[];
-  for(let i=0;i<200;i++) pts.push({
-    x:Math.random()*cv.width,
-    y:Math.random()*cv.height-cv.height,
-    s:Math.random()*10+4,
-    c:`hsl(${Math.random()*360},70%,62%)`,
-    sp:Math.random()*3+2,
-    r:Math.random()*Math.PI*2,
-    dr:.05
-  });
-  af();
-}
-function af(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  pts.forEach(p=>{
-    p.y+=p.sp;p.r+=p.dr;
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
-    cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s);
-    cx.restore();
-    if(p.y>cv.height)p.y=-20;
-  });
-  raf=requestAnimationFrame(af);
-}
-function stopConf(){
-  if(raf){cancelAnimationFrame(raf);raf=null;}
-  cx.clearRect(0,0,cv.width,cv.height);pts=[];
-}
-
-/* ── 初期化 ── */
 buildCards();
 render();
 </script>
