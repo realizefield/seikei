@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉖ 財政のしくみと役割</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-radius:9px 9px 0 0}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.orange{background:var(--orange)}.pbadge.green{background:var(--green)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-tap-highlight-color:transparent}
+.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}
+.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}
+.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.gtbl td:first-child{font-weight:700;background:#f0f4ff;color:var(--blue)}
+.note-box{font-size:.78em;color:var(--muted);margin-top:9px;padding:7px 12px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.6}
+.important-box{font-size:.86em;margin:12px 0;padding:12px 16px;background:#fffbe6;border-radius:6px;border-left:4px solid var(--gold);line-height:1.85}
+.important-box strong{color:var(--red)}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}
+.unit-btn.hint{background:var(--purple);color:#fff}.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em;border-radius:9px 9px 0 0}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-src{font-size:.72em;color:var(--muted);margin-left:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+[data-tip]{cursor:help;border-bottom:1.5px dotted var(--gold);color:inherit;position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.75em;white-space:pre-wrap;max-width:260px;min-width:120px;padding:6px 10px;border-radius:6px;z-index:500;line-height:1.55;pointer-events:none;font-weight:400;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉖ 財政のしくみと役割</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ 単元1 ══ -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">財政の3大機能と財政政策</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">財政の3大機能</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>機能</th><th>内容</th><th>具体例</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="所得の再分配">所得の再分配</span>機能</td>
+              <td>市場の失敗による所得の不平等を是正する。</td>
+              <td><span class="blank show" data-ans="累進課税">累進課税</span>（高所得者ほど高い税率）・<span class="blank show" data-ans="社会保障費">社会保障費</span>（失業給付・生活保護）の支出。所得が高いほど高い税率を<span data-tip="所得が増えるにつれて税率が段階的に高くなる課税方式。日本の所得税に採用されており、所得格差の是正効果がある。">超過累進税率</span>という。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="資源配分の調整">資源配分の調整</span>機能</td>
+              <td>市場では供給されにくい<span data-tip="非排除性（対価を払わない人を排除できない）と非競合性（同時に多くの人が利用できる）をもつ財・サービス。警察・消防・道路など。">公共財</span>を政府が提供する。</td>
+              <td>警察・消防・一般道路・公園の提供。対価を払わない<span class="blank show" data-ans="フリーライダー">フリーライダー</span>が発生しやすく、市場に任せると採算が取れない。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="経済の安定化">経済の安定化</span>機能</td>
+              <td>景気変動を緩和し経済を安定させる。</td>
+              <td>財政政策の実施（次項参照）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">財政政策の種類</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>政策名</th><th>しくみ</th><th>例</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="裁量的財政政策">裁量的財政政策</span><br>（<span data-tip="政府が景気に応じて意図的に税率や公共支出を変える財政政策。フィスカル・ポリシーとも呼ばれる。">フィスカル・ポリシー</span>）</td>
+              <td>政府が意図的に増減税・公共投資の増減を行う。</td>
+              <td>不況時の減税・公共投資の増加。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="財政の自動安定装置">財政の自動安定装置</span><br>（<span data-tip="累進課税と社会保障給付が自動的に景気変動の波を緩やかにする仕組み。好況時は税収増・給付減で過熱を抑制、不況時は税収減・給付増で需要を下支えする。">ビルト・イン・スタビライザー</span>）</td>
+              <td><span class="blank show" data-ans="累進課税">累進課税</span>と<span class="blank show" data-ans="社会保障給付">社会保障給付</span>が、景気変動に応じて自動的に景気の波を緩やかにする。</td>
+              <td>好況時：税収↑→購買力の過熱を抑制。不況時：給付↑→需要を下支え。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="important-box">
+          <strong>ポリシー・ミックス</strong>：政府の<span class="blank show" data-ans="財政政策">財政政策</span>と日銀の<span class="blank show" data-ans="金融政策">金融政策</span>を組み合わせて行うことを<span data-tip="財政政策（政府）と金融政策（中央銀行）を組み合わせて景気調整を行うこと。どちらか一方だけでは効果が不十分な場合に用いられる。">ポリシー・ミックス</span>という。
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>累進課税と社会保障給付が自動的に景気変動を緩和する仕組みを何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,1)">① フィスカル・ポリシー</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,1)">② ビルト・イン・スタビライザー</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,1)">③ ポリシー・ミックス</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,1)">④ マネーサプライ操作</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解:②</strong><br>ビルト・イン・スタビライザー（財政の自動安定装置）は累進課税と社会保障給付が自動的に働く仕組み。①は政府の意図的な財政政策。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>財政の3大機能のうち、公共財の提供を通じて行う機能はどれか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,2)">① 所得の再分配機能</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,2)">② 経済の安定化機能</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,2)">③ 資源配分の調整機能</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,2)">④ 通貨供給機能</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解:③</strong><br>資源配分の調整機能は、市場では供給されにくい公共財（警察・消防・道路など）を政府が提供する機能。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 単元2 ══ -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">財政・財政投融資のしくみ</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">歳入・歳出と予算の種類</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>用語</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="歳入">歳入</span></td><td>政府の収入。主なものは国民・企業が納める税金。</td></tr>
+            <tr><td><span class="blank show" data-ans="歳出">歳出</span></td><td>政府の支出。社会保障・公共事業・教育・防衛などに使われる。</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px">予算は<span class="blank show" data-ans="内閣">内閣</span>が作成し、<span class="blank show" data-ans="国会">国会</span>の議決を受けて成立します。</p>
+        <table class="gtbl">
+          <thead><tr><th>予算の種類</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="一般会計予算">一般会計予算</span></td><td>国の基本的な活動を行うための予算。税金が主な財源。</td></tr>
+            <tr><td><span class="blank show" data-ans="特別会計予算">特別会計予算</span></td><td>年金・医療保険など特定の事業のために設けられた予算。保険料・国債などが財源。</td></tr>
+            <tr><td><span class="blank show" data-ans="政府関係機関予算">政府関係機関予算</span></td><td>独立行政法人や特殊法人（日本政策金融公庫など）の事業運営のための予算。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">財政投融資（第二の予算）</div>
+      <div class="pcont">
+        <p><span data-tip="国の政策上必要な公共性の高い事業に対し、長期・低利で資金を提供する活動。「第二の予算」とも呼ばれる。">財政投融資</span>とは、<span class="blank show" data-ans="財政投融資機関">財政投融資機関</span>が、国の政策上必要な公共性の高い事業に対し、長期かつ低利で資金を提供する活動のことです。<strong>「<span class="blank show" data-ans="第二の予算">第二の予算</span>」</strong>とも呼ばれます。</p>
+        <div style="background:#f0f4ff;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:.83em">
+          <div style="font-weight:700;color:var(--blue);margin-bottom:8px">📊 財政投融資の資金の流れ</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <div style="background:#fff;border:1.5px solid var(--border);padding:6px 10px;border-radius:6px;text-align:center">
+              市場<br><span style="font-size:.85em;color:var(--muted)">金融機関など</span>
+            </div>
+            <div style="color:var(--muted)">→ <span style="font-size:.8em">財投債購入</span> →</div>
+            <div style="background:var(--blue);color:#fff;padding:6px 10px;border-radius:6px;text-align:center">
+              <span class="blank show" data-ans="財政融資資金">財政融資資金</span><br><span style="font-size:.82em">（財投債で調達）</span>
+            </div>
+            <div style="color:var(--muted)">→ 融資 →</div>
+            <div style="background:#fff;border:1.5px solid var(--border);padding:6px 10px;border-radius:6px;text-align:center">
+              財政投融資機関<br><span style="font-size:.85em;color:var(--muted)">日本政策金融公庫など</span>
+            </div>
+          </div>
+        </div>
+        <div class="note-box">2001年の財政投融資改革で、郵便貯金・年金積立金の自動預託が廃止されました。それ以前は旧大蔵省の資金運用部に全額預託義務があり、財政投融資の規模が自動拡大する仕組みでした。</div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>財政投融資の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,2)">① 国民が直接税として納める予算のこと。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,2)">② 一般会計とは別の特別会計で管理される社会保障予算のこと。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,2)">③ 国の政策上必要な公共性の高い事業に長期・低利で資金を提供する活動。「第二の予算」とも呼ばれる。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,2)">④ 日本銀行が市中銀行に対して行う低利融資のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解:③</strong><br>財政投融資は財政投融資機関が公共性の高い事業に長期・低利融資を行う仕組みで「第二の予算」とも呼ばれる。財投債（財政投融資特別会計国債）で資金を調達する。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>予算の成立プロセスとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,1)">① 国会が作成し、内閣が議決する。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,1)">② 内閣が作成し、国会の議決を受けて成立する。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,1)">③ 財務省が作成し、内閣が議決する。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,1)">④ 日本銀行が作成し、内閣が承認する。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解:②</strong><br>予算は内閣が作成し、国会の議決を経て成立する。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 単元3 ══ -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">日本の税制と国民負担</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">国税と地方税・直接税と間接税</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th></th><th><span class="blank show" data-ans="直接税">直接税</span>（負担者＝納税者）</th><th><span class="blank show" data-ans="間接税">間接税</span>（負担者≠納税者）</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="国税">国税</span></td>
+              <td>所得税・法人税・相続税・贈与税</td>
+              <td>消費税（7.8%）・酒税・関税・揮発油税・たばこ税</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="地方税">地方税</span></td>
+              <td>道府県民税・市町村民税・固定資産税・事業税</td>
+              <td>地方消費税（2.2%）・自動車税・不動産取得税</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="important-box">
+          <strong>消費税の内訳：</strong>国税7.8% ＋ 地方消費税2.2% ＝ 合計10%<br>
+          <strong>固定資産税</strong>：土地・建物などの固定資産に課される地方税。<br>
+          <strong>住民税</strong>：都道府県・市町村が個人・法人の所得に課する税。
+        </div>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">税負担の公平性</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>概念</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="垂直的公平">垂直的公平</span></td>
+              <td>所得や資産の多い人はより多くの税を負担するという考え方。超過累進税率がこれを実現する。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="水平的公平">水平的公平</span></td>
+              <td>同じ所得・資産の人は同程度の税負担をするという考え方。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="important-box">
+          <strong>所得捕捉率の不平等（水平的公平の問題）：</strong><br>
+          <strong><span class="blank show" data-ans="クロヨン">クロヨン</span></strong>：サラリーマン9割・自営業6割・農家4割の所得捕捉率の差。<br>
+          <strong><span class="blank show" data-ans="トーゴーサン">トーゴーサン</span></strong>：サラリーマン10割・自営業5割・農家3割とする説。
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>消費税の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,2)">① 消費税は直接税で、消費者が直接国に納める。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,2)">② 消費税は国税のみで、税率は10%すべて国に入る。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ 消費税は間接税で、国税7.8%と地方消費税2.2%の合計10%。事業者が納税する。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,2)">④ 消費税は地方税のみで、地方公共団体が徴収する。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解:③</strong><br>消費税は間接税。国税7.8%＋地方消費税2.2%＝10%。消費者が負担するが、事業者（商店主など）がまとめて納税する。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>「クロヨン」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,0)">① サラリーマン・自営業・農家の所得捕捉率がそれぞれ9割・6割・4割と異なることを示す言葉。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,0)">② 所得が高いほど税率が高くなる超過累進税率の仕組み。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,0)">③ 国税・地方税・直接税・間接税の4種類の税を示す言葉。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,0)">④ 財政の3大機能を3字で表した言葉。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解:①</strong><br>クロヨン（9・6・4）は職種による所得捕捉率の差。源泉徴収のサラリーマンは9割把握されるが、申告制の自営業6割・農家4割にとどまり水平的公平が損なわれている。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 単元4 ══ -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">プライマリーバランスと財政の課題</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">プライマリーバランス（基礎的財政収支）</div>
+      <div class="pcont">
+        <p><span data-tip="国債費を除く歳出と、公債金を除く歳入の差額。その年の政策的経費を税収など本来の収入で賄えているかを示す指標。黒字なら財政健全、赤字なら借金依存。">プライマリーバランス</span>（PB）とは、現在の政策的経費を現在の税収等でどれだけ賄えているかを示す指標です。</p>
+        <div class="important-box">
+          <strong>【重要】計算式：</strong><br>
+          PB ＝（歳入総額 ー <span class="blank show" data-ans="公債金">公債金</span>）ー（歳出総額 ー <span class="blank show" data-ans="公債費">公債費</span>）<br><br>
+          <span style="font-size:.85em;color:var(--muted)">公債金＝その年に借りたお金（国債発行による収入）／ 公債費＝過去の借金を返すお金（元本償還＋利子）</span><br><br>
+          <strong>例）1990年度：</strong>歳入66兆・公債金6兆・歳出66兆・公債費14兆<br>
+          PB ＝（66－6）－（66－14）＝ 60－52 ＝ <span class="blank show" data-ans="＋8兆円（黒字）">＋8兆円（黒字）</span><br>
+          <strong>例）2020年度：</strong>歳入102兆・公債金33兆・歳出102兆・公債費23兆<br>
+          PB ＝（102－33）－（102－23）＝ 69－79 ＝ <span class="blank show" data-ans="－10兆円（赤字）">－10兆円（赤字）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">財政の課題</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>課題</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="財政の硬直化">財政の硬直化</span></td>
+              <td>国債費や社会保障費など義務的経費の膨張が、教育・公共事業など政策的経費を圧迫する状態。歳出の約6割が国債費＋社会保障費で占められる。</td>
+            </tr>
+            <tr>
+              <td>歳出の変化（60年間）</td>
+              <td>社会保障関係費：11.1%（1960年）→33.3%（2024年）に<strong>約3倍増</strong>。公共事業関係費：21.6%（1970年）→5.4%（2024年）に<strong>急減</strong>。国債費：1.5%（1960年）→24.5%（2024年）に<strong>急増</strong>。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="公債依存度">公債依存度</span></td>
+              <td>歳入総額に占める公債金（国債）の割合。リーマンショック後（2009年度）・コロナ禍（2020年度）に50%超の年度が発生。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>「財政の硬直化」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,2)">① 税収が増えて歳入が歳出を大きく上回る状態。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,2)">② 財政投融資が縮小し、政策事業への資金提供が不足する状態。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,2)">③ 国債費や社会保障費の膨張が、政策的に使える経費を圧迫する状態。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,2)">④ 地方税の比率が上昇し、国税収入が減少する状態。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解:③</strong><br>財政の硬直化は義務的経費（国債費・社会保障費）が増大し、削減が難しいため裁量的な政策（教育・公共事業等）に使える予算が圧迫される状態。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>プライマリーバランスが「黒字」になる条件として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① 国債費を除く歳出が、公債金を除く歳入を上回るとき。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② 公債金を除く歳入が、国債費を除く歳出を上回るとき。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ 歳出総額が歳入総額を上回るとき。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ 公債金が公債費を上回るとき。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>PB＝（歳入－公債金）－（歳出－公債費）。この値がプラス（黒字）になるのは、税収など本来の収入が政策的経費を上回るとき。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 過去問 ══ -->
+<div class="s-card">
+  <div class="s-head-k">📋 過去問チャレンジ</div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>次の表は日本における国の一般会計の歳出と歳入の推移（単位：兆円、当初予算）を示したものである。表から読み取れる内容として正しいものを①〜④から一つ選べ。<br>
+    <span style="font-size:.82em;display:block;margin:8px 0;background:#f8f8f8;padding:8px;border-radius:4px">
+    1980年度：歳出43・公債費5　歳入43・公債金14<br>
+    1990年度：歳出66・公債費14　歳入66・公債金6<br>
+    2000年度：歳出85・公債費22　歳入85・公債金33<br>
+    2010年度：歳出92・公債費21　歳入92・公債金44
+    </span>
+    <span class="kq-src">過去問 ①</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① 1980年度の公債依存度は20%以下である。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② 1990年度の基礎的財政収支（プライマリーバランス）は黒字である。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ 2000年度の基礎的財政収支（プライマリーバランス）は黒字である。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ 2010年度の公債依存度は20%以下である。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解: ②</strong><br>
+    ①1980年公債依存度＝14÷43×100≒32.5%→20%超で誤り。<br>
+    ②1990年PB＝(66-6)-(66-14)＝60-52＝+8兆円（黒字）→正しい。バブル景気で税収が豊かだった年。<br>
+    ③2000年PB＝(85-33)-(85-22)＝52-63＝-11兆円（赤字）→誤り。<br>
+    ④2010年公債依存度＝44÷92×100≒47.8%→20%超で誤り。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>次の図は日本における国の一般会計歳出の内訳（公共事業関係費・国債費・社会保障関係費・地方交付税交付金等・その他）を示している。図中のA〜Cに当てはまる歳出項目の組合せとして正しいものを①〜⑥から一つ選べ。（A：1960年11.1%→2010年22.4%と増加傾向。B：1960年1.5%→2010年18.9%と急増。C：1960年18.8%→2010年6.3%と急減。）<span class="kq-src">過去問 ②</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① A－公共事業関係費　B－国債費　C－社会保障関係費</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② A－公共事業関係費　B－社会保障関係費　C－国債費</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ A－国債費　B－公共事業関係費　C－社会保障関係費</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ A－国債費　B－社会保障関係費　C－公共事業関係費</button>
+      <button class="kqc" onclick="ansKakomon(2,4,this)">⑤ A－社会保障関係費　B－公共事業関係費　C－国債費</button>
+      <button class="kqc" onclick="ansKakomon(2,5,this)">⑥ A－社会保障関係費　B－国債費　C－公共事業関係費</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解: ⑥</strong><br>
+    A（11.1%→22.4%増加）＝社会保障関係費：少子高齢化で年々増大し最大項目へ。<br>
+    B（1.5%→18.9%急増）＝国債費：1975年赤字国債発行開始後に急増し現在も歳出の約1/4。<br>
+    C（18.8%→6.3%急減）＝公共事業関係費：高度経済成長期に大きかったが財政健全化で急減。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>財政状況に関連する記述として最も適切なものを①〜④から一つ選べ。<span class="kq-src">過去問 ③</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 2000年度以降、日本では国債が発行されなかった年度がある。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 2000年度以降、日本では国債依存度が50%を上回る年度はない。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ 国債費の膨張が社会保障や教育などに充てる経費を圧迫することを、財政の硬直化という。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 国債費を除いた歳出が国債発行収入を除いた歳入を上回ると、基礎的財政収支は黒字となる。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解: ③</strong><br>
+    ①誤り：1975年以降、国債が発行されなかった年度はない。<br>
+    ②誤り：リーマンショック後（2009年）・コロナ禍（2020年）などで50%超の年度がある。<br>
+    ③正しい：財政の硬直化は国債費・社会保障費の膨張で政策的経費が圧迫される状態。<br>
+    ④誤り：歳出が歳入を上回れば赤字。黒字になるのは歳入が歳出を上回るとき。</div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function launchConfetti(){
+  const colors=['#c8972a','#1a3a6b','#c0392b','#1a6b3a','#f0c040','#e67e22'];
+  for(let i=0;i<90;i++){
+    const p=document.createElement('div');
+    const size=Math.random()*9+5;
+    p.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}vw;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};z-index:9999;pointer-events:none;animation:cf ${1.4+Math.random()*1.6}s ease-in ${Math.random()*0.8}s forwards`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3500);
+  }
+}
+const cfStyle=document.createElement('style');
+cfStyle.textContent='@keyframes cf{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}';
+document.head.appendChild(cfStyle);
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-0.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let correct=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');correct++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  const s=document.getElementById(`ub-score-${u}`);
+  s.textContent=`${correct}/${total}問正解`;s.style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+  if(correct===total)launchConfetti();
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+// 過去問正解マップ（0始まり）問1:②→1, 問2:⑥→5, 問3:③→2
+const correctMap={1:1,2:5,3:2};
+function ansKakomon(qnum,selected,el){
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  }else{
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+</body>
+</html>

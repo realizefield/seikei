@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉔ 経済理論(3) 現代の市場とインフレ・デフレ</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-radius:9px 9px 0 0}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.orange{background:var(--orange)}.pbadge.green{background:var(--green)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-tap-highlight-color:transparent}
+.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}
+.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}
+.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.gtbl td:first-child{font-weight:700;background:#f0f4ff;color:var(--blue)}
+.note-box{font-size:.78em;color:var(--muted);margin-top:9px;padding:7px 12px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.6}
+.important-box{font-size:.86em;margin:12px 0;padding:12px 16px;background:#fffbe6;border-radius:6px;border-left:4px solid var(--gold);line-height:1.85}
+.important-box strong{color:var(--red)}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}
+.unit-btn.check{background:var(--green);color:#fff}
+.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}
+.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em;border-radius:9px 9px 0 0}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-src{font-size:.72em;color:var(--muted);margin-left:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉔ 経済理論(3) 現代の市場とインフレ・デフレ</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ 単元1 ══ -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">現代の市場―寡占と非価格競争</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">資本の集積と集中</div>
+      <div class="pcont">
+        <p>多くの産業では、大量生産するほど1つの製品あたりの生産費用が少なくてすみ、利潤が増大する<span class="blank show" data-ans="スケールメリット">スケールメリット</span>（規模の利益）が働きます。</p>
+        <p>企業が利潤を生産設備の拡大に投資して規模を拡大することを<span class="blank show" data-ans="資本の集積">資本の集積</span>といいます。企業を吸収・合併して規模を拡大することを<span class="blank show" data-ans="資本の集中">資本の集中</span>（企業の集中）といいます。</p>
+        <p>その結果、現代では少数の大企業が市場を支配する<span class="blank show" data-ans="寡占市場">寡占市場</span>が主な形態になっています。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">管理価格と価格の下方硬直性</div>
+      <div class="pcont">
+        <p>寡占状態では、有力企業が価格を設定する<span class="blank show" data-ans="プライスリーダー">プライスリーダー</span>となり、他社はその価格にあわせるという<span class="blank show" data-ans="管理価格">管理価格</span>が形成されます。</p>
+        <p>その結果、価格が下がりにくい<span class="blank show" data-ans="価格の下方硬直性">価格の下方硬直性</span>が見られるようになります。</p>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">非価格競争と消費者行動</div>
+      <div class="pcont">
+        <p>企業間の競争は、価格以外のデザイン・ブランド・広告・宣伝などで他社商品との違いを際立たせる<span class="blank show" data-ans="製品の差別化">製品の差別化</span>が中心となり、市場占有率（<span class="blank show" data-ans="マーケット＝シェア">マーケット＝シェア</span>）の拡大を目指します。</p>
+        <div class="important-box">
+          <strong>消費者行動の2つの効果：</strong><br>
+          ・<span class="blank show" data-ans="依存効果">依存効果</span>：消費者の購買行動が広告・宣伝に左右されてしまうこと。<br>
+          ・<span class="blank show" data-ans="デモンストレーション効果">デモンストレーション効果</span>：他の消費者の流行的な購買行動に影響を受けること。
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>寡占市場において有力企業が価格を設定し、他社がそれに追随する価格のことを何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 均衡価格</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② 統制価格</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ 管理価格</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ 公定価格</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>管理価格はプライスリーダーが設定し他社が追随する価格。均衡価格は需要と供給の交点で決まる価格。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>消費者の購買行動が広告・宣伝に左右されてしまう効果を何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,0)">① 依存効果</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,0)">② デモンストレーション効果</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,0)">③ 資産効果</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,0)">④ 乗数効果</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解:①</strong><br>依存効果は広告・宣伝への依存。デモンストレーション効果は他の消費者の購買行動への影響。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 単元2 ══ -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">独占の形態と規制</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">3つの独占形態</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>形態</th><th>漢字</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="カルテル">カルテル</span></td>
+              <td>企業連合</td>
+              <td>同じ業種の企業が、生産量や価格の<span class="blank show" data-ans="協定">協定</span>を結ぶ。独占禁止法により原則<strong>禁止</strong>。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="トラスト">トラスト</span></td>
+              <td>企業合同</td>
+              <td>同じ業種の企業が<span class="blank show" data-ans="合併">合併</span>して一つの大企業をつくる。自由競争を妨げる過度の合併は禁止。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="コンツェルン">コンツェルン</span></td>
+              <td>企業結合</td>
+              <td><span class="blank show" data-ans="持株会社">持株会社</span>（親会社）が様々な業種の多くの企業をピラミッド型に支配。戦前の日本の<span class="blank show" data-ans="財閥">財閥</span>はこの形態。1997年に持株会社は原則解禁。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">現代の巨大企業</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>名称</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="コングロマリット">コングロマリット</span></td>
+              <td>様々な産業・業種の企業がM&Aを繰り返し、多角的に事業を展開する巨大企業集団。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="多国籍企業">多国籍企業</span></td>
+              <td>自国だけでなく複数の国に子会社を置き、国境を超えて事業を展開する巨大企業。小国のGDPに匹敵する売上高を持つものもある。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">独占禁止法・公正取引委員会</div>
+      <div class="pcont">
+        <p>独占の行き過ぎを防止するため、<span class="blank show" data-ans="1947">1947</span>年に<span class="blank show" data-ans="独占禁止法">独占禁止法</span>が制定されました。行政委員会のひとつである<span class="blank show" data-ans="公正取引委員会">公正取引委員会</span>が運用・監視を行っています。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>同じ業種の企業が生産量や価格の協定を結ぶ独占形態を何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,1)">① トラスト（企業合同）</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,1)">② カルテル（企業連合）</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,1)">③ コンツェルン（企業結合）</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,1)">④ コングロマリット</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解:②</strong><br>カルテル（企業連合）は価格・生産量の協定を結ぶもので独禁法で原則禁止。トラストは合併、コンツェルンは持株会社による支配。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>複数の国に子会社を置き国境を超えて事業を展開する巨大企業を何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,3)">① コングロマリット</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,3)">② コンツェルン</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,3)">③ プライスリーダー</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,3)">④ 多国籍企業</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解:④</strong><br>多国籍企業は複数の国に子会社を置き国際的に事業展開する巨大企業。コングロマリットは多角的事業展開の国内巨大企業集団。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 単元3 ══ -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">物価指数</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">物価指数とは</div>
+      <div class="pcont">
+        <p>物価は価格そのものではなく、様々な財・サービスの価格を<span class="blank show" data-ans="基準年100">基準年100</span>として、それに対する他年度の物価水準を示した<span class="blank show" data-ans="物価指数">物価指数</span>で表します。</p>
+        <div class="important-box">
+          <strong>物価指数の計算式：</strong><br>
+          物価指数 ＝ 比較年の価格 ÷ 基準年の価格 × 100<br><br>
+          <strong>例）</strong>2018年に1000円だった商品Aが2019年に1200円になった場合<br>
+          → 1200 ÷ 1000 × 100 ＝ <span class="blank show" data-ans="120">120</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">2つの物価指数</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>名称</th><th>対象</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="消費者物価指数">消費者物価指数</span></td>
+              <td>全国の消費者が購入する食料・医療やサービス（交通費・医療費など）の価格を指数にしたもの。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="企業物価指数">企業物価指数</span></td>
+              <td>工業製品・農林水産物・鉱産物・電力・都市ガス・水道などを対象とする物価指数。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>全国の消費者が購入する食料・医療・サービスなどの価格を指数化したものを何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,0)">① 消費者物価指数</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,0)">② 企業物価指数</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,0)">③ 国内総生産デフレーター</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,0)">④ 生産者物価指数</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解:①</strong><br>消費者物価指数は消費者が購入する財・サービスの価格変動を示す。企業物価指数は工業製品・農産物など企業間取引の物価指数。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>2020年に1000円だった商品が2021年に1500円になった。物価指数はいくらか（基準年2020年＝100）。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,2)">① 110</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,2)">② 130</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,2)">③ 150</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,2)">④ 200</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解:③ 150</strong><br>1500 ÷ 1000 × 100 ＝ 150。基準年（2020年）の物価指数が100なので、2021年は150となる。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 単元4 ══ -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">インフレーション・デフレーションとその種類</div></div>
+  <div class="s-body">
+
+    <div class="person-row">
+      <div class="pbadge">インフレとデフレ</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>名称</th><th>内容</th><th>発生しやすい状況</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="インフレーション">インフレーション</span></td>
+              <td>価格水準が継続的に<strong>上昇</strong>していく物価変動。貨幣の価値は<span class="blank show" data-ans="減少">減少</span>。</td>
+              <td>好景気のとき</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="デフレーション">デフレーション</span></td>
+              <td>物価水準が継続的に<strong>下落</strong>していく物価変動。貨幣の価値は<span class="blank show" data-ans="増加">増加</span>。</td>
+              <td>不景気のとき</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="important-box">
+          <strong>デフレスパイラル：</strong>デフレが景気悪化を加速させる悪循環のこと。<br>
+          物価下落 → 企業収益↓ → 賃金・雇用↓ → 消費↓ → さらに物価下落…<br><br>
+          <strong>スタグフレーション：</strong>不況でありながら物価の上昇が起こっている状況。<br>
+          例）1970年代の<span class="blank show" data-ans="オイルショック">オイルショック</span>のとき
+        </div>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge red">インフレの程度による分類</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>名称</th><th>程度</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="クリーピング・インフレ">クリーピング・インフレ</span></td>
+              <td>年率2〜3％程度</td>
+              <td>徐々に忍び寄るインフレ。比較的穏やか。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="ギャロッピング・インフレ">ギャロッピング・インフレ</span></td>
+              <td>年率数十％</td>
+              <td>馬が駆け足するようなインフレ。高い物価上昇率が続く。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="ハイパー・インフレ">ハイパー・インフレ</span></td>
+              <td>極端・急激</td>
+              <td>短期間で急激なインフレ。例）ブラジルでは8年間で2兆7500億倍。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-row">
+      <div class="pbadge orange">インフレの原因による分類</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>名称</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="blank show" data-ans="ディマンド・プル・インフレ">ディマンド・プル・インフレ</span></td>
+              <td>ブームなどによって<strong>需要の増大</strong>が起きた場合に発生するインフレ。</td>
+            </tr>
+            <tr>
+              <td><span class="blank show" data-ans="コスト・プッシュ・インフレ">コスト・プッシュ・インフレ</span></td>
+              <td>賃金や原材料の価格高騰など<strong>生産コストの上昇</strong>によって起きるインフレ。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4"></div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>不況でありながら物価の上昇が同時に起こっている状態を何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,3)">① デフレスパイラル</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,3)">② ハイパー・インフレ</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,3)">③ クリーピング・インフレ</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,3)">④ スタグフレーション</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解:④</strong><br>スタグフレーションは「不況（stagnation）＋インフレ（inflation）」の造語。1970年代のオイルショック時に典型的に現れた。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>原材料費・賃金上昇などの生産コスト上昇によって起きるインフレを何というか。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① ディマンド・プル・インフレ</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② コスト・プッシュ・インフレ</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ ギャロッピング・インフレ</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ クリーピング・インフレ</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>コスト・プッシュ・インフレは生産コスト上昇が原因。ディマンド・プル・インフレは需要超過が原因。③④は程度による分類。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 過去問 ══ -->
+<div class="s-card">
+  <div class="s-head-k">📋 過去問チャレンジ</div>
+
+  <!-- 問1 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>独占禁止法に関する記述として正しいものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ①</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① カルテルは独占禁止法により禁止されていないため、企業は自由に価格協定を結ぶことができる。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② 独占禁止法の運用は内閣府が担当しており、内閣の指揮の下に置かれる。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ 独占禁止法は1947年に制定され、公正取引委員会がその運用を担っている。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ 持株会社は独占禁止法により現在も全面禁止されている。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解: ③</strong><br>独占禁止法は1947年制定、公正取引委員会が運用。①誤り：カルテルは原則禁止。②誤り：公正取引委員会が担当（行政委員会）。④誤り：持株会社は1997年に原則解禁。</div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>寡占市場の特徴として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ②</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① 多数の企業が自由競争を行うため、価格は均衡価格に収束しやすい。</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② プライスリーダーが価格を設定し、他社が追随する管理価格が形成されやすい。</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ 企業間の競争は主に価格競争で行われ、製品の差別化はほとんど見られない。</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ 価格は需要と供給のバランスによって常に変動し、下方硬直性は生じない。</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解: ②</strong><br>寡占市場ではプライスリーダーが管理価格を形成し価格の下方硬直性が生じる。競争は価格ではなく製品差別化（非価格競争）が中心。</div>
+  </div>
+
+  <!-- 問3 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>物価に関する記述として正しいものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ③</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 消費者物価指数は、工業製品・農産物など企業間取引で扱われる財の価格を対象とする。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② デフレーションは物価が継続的に上昇し、貨幣の価値が下がる状況のことである。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ スタグフレーションとは、不況と物価上昇が同時に起こる状況をいう。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ ディマンド・プル・インフレは、原材料費や賃金の上昇によって起こるインフレである。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解: ③</strong><br>スタグフレーションは不況＋インフレの同時発生（1970年代オイルショック時）。①は企業物価指数の説明。②はデフレでなくインフレの説明。④はコスト・プッシュ・インフレの説明。</div>
+  </div>
+
+  <!-- 問4 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>企業の集中形態に関する記述として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ④</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① トラストとは、同じ業種の企業が価格や生産量に関する協定を結ぶことである。</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② カルテルとは、同じ業種の企業が合併して一つの大企業をつくることである。</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ コンツェルンとは、持株会社が様々な業種の企業を株式所有を通じてピラミッド型に支配する形態である。</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ コングロマリットとは、複数の国に子会社を置いて国境を超えて事業を展開する企業のことである。</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解: ③</strong><br>コンツェルン（企業結合）は持株会社によるピラミッド型支配。①はカルテルの説明、②はトラストの説明。④は多国籍企業の説明（コングロマリットは多角的事業展開の巨大企業集団）。</div>
+  </div>
+
+  <!-- 問5 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>デフレスパイラルの説明として最も適当なものを、次の①〜④のうちから一つ選べ。<span class="kq-src">過去問 ⑤</span></div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① 物価の上昇が消費を刺激し、さらなる物価上昇を引き起こす好循環のこと。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 物価下落が景気悪化を招き、さらに物価が下落するという悪循環のこと。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 急激な物価上昇が短期間に起こり、貨幣が紙くずになるような状況のこと。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 不況でありながら物価上昇が同時に起こる状態のこと。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解: ②</strong><br>デフレスパイラルは物価下落→企業収益↓→賃金・雇用↓→消費↓→さらに物価下落という悪循環。①はインフレの好循環、③はハイパー・インフレ、④はスタグフレーション。</div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function launchConfetti(){
+  const colors=['#c8972a','#1a3a6b','#c0392b','#1a6b3a','#f0c040','#e67e22'];
+  for(let i=0;i<90;i++){
+    const p=document.createElement('div');
+    const size=Math.random()*9+5;
+    p.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}vw;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};z-index:9999;pointer-events:none;animation:cf ${1.4+Math.random()*1.6}s ease-in ${Math.random()*0.8}s forwards`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3500);
+  }
+}
+const cfStyle=document.createElement('style');
+cfStyle.textContent='@keyframes cf{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}';
+document.head.appendChild(cfStyle);
+
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-0.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let correct=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');correct++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  const s=document.getElementById(`ub-score-${u}`);
+  s.textContent=`${correct}/${total}問正解`;s.style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+  if(correct===total)launchConfetti();
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+const correctMap={1:2,2:1,3:2,4:2,5:1};
+function ansKakomon(qnum,selected,el){
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  }else{
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+</body>
+</html>

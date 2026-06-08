@@ -143,7 +143,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
     <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A 完璧 <span class="sum-count" id="cnt-a">0</span></div>
     <div class="sum-item"><span class="sum-dot sum-dot-b"></span>B 良好 <span class="sum-count" id="cnt-b">0</span></div>
     <div class="sum-item"><span class="sum-dot sum-dot-c"></span>C 要復習 <span class="sum-count" id="cnt-c">0</span></div>
-    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">22</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">27</span></div>
   </div>
 </div>
 
@@ -160,7 +160,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
   <div class="progress-wrap">
     <div class="progress-lbl">📊 習熟度（公開済み単元）</div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
-    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 22</span> 単元</div>
+    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 27</span> 単元</div>
   </div>
 
   <!-- 第1章 政治 -->
@@ -200,11 +200,13 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
     <div class="unit-hd">
       <span class="unit-num">第3章</span>
       <span class="unit-title">経済理論・企業・市場</span>
-      <span class="unit-badge">㉑〜㉒</span>
+      <span class="unit-badge">㉑〜㉗</span>
     </div>
     <div class="unit-body">
-      <div class="group-label">💹 経済の基礎</div>
+      <div class="group-label">💹 経済の基礎・企業と市場</div>
       <div class="sec-grid" id="grid-e1"></div>
+      <div class="group-label">🏦 金融・財政・国民所得</div>
+      <div class="sec-grid" id="grid-e2"></div>
     </div>
   </div>
 
@@ -269,9 +271,14 @@ const UNITS = [
   {id:'sk20',num:'⑳', title:'国際経済',                 sub:['自由貿易・保護貿易','IMF・WTO・地域統合'],           file:'seikei20.html',group:'s2'},
   {id:'sk21',num:'㉑', title:'資本主義経済の歴史',       sub:['産業革命・アダム＝スミス','ケインズ・修正資本主義'],  file:'seikei21.html',group:'e1'},
   {id:'sk22',num:'㉒', title:'経済理論(1)',              sub:['経済主体・株式会社','コーポレートガバナンス'],         file:'seikei22.html',group:'e1'},
+  {id:'sk23',num:'㉓', title:'需要供給曲線と市場',       sub:['需要・供給曲線','均衡価格・市場メカニズム'],           file:'seikei23.html',group:'e1'},
+  {id:'sk24',num:'㉔', title:'現代の市場とインフレ・デフレ', sub:['市場の失敗・寡占','インフレ・デフレ'],             file:'seikei24.html',group:'e2'},
+  {id:'sk25',num:'㉕', title:'通貨と日本銀行の金融政策', sub:['通貨の機能・信用創造','日銀・金融政策'],              file:'seikei25.html',group:'e2'},
+  {id:'sk26',num:'㉖', title:'財政のしくみと役割',       sub:['財政の機能・予算','公債・財政政策'],                  file:'seikei26.html',group:'e2'},
+  {id:'sk27',num:'㉗', title:'国富・国民所得',           sub:['ストック・フロー・国富','GDP・GNI・三面等価'],        file:'seikei27.html',group:'e2'},
 ];
 
-const DONE_FILES=['seikei01.html','seikei02.html','seikei03.html','seikei04.html','seikei05.html','seikei06.html','seikei07.html','seikei08.html','seikei09.html','seikei10.html','seikei11.html','seikei12.html','seikei13.html','seikei14.html','seikei15.html','seikei16.html','seikei17.html','seikei18.html','seikei19.html','seikei20.html','seikei21.html','seikei22.html'];
+const DONE_FILES=['seikei01.html','seikei02.html','seikei03.html','seikei04.html','seikei05.html','seikei06.html','seikei07.html','seikei08.html','seikei09.html','seikei10.html','seikei11.html','seikei12.html','seikei13.html','seikei14.html','seikei15.html','seikei16.html','seikei17.html','seikei18.html','seikei19.html','seikei20.html','seikei21.html','seikei22.html','seikei23.html','seikei24.html','seikei25.html','seikei26.html','seikei27.html'];
 
 const LS_KEY='seikei_gamba_v1';
 const LS_CAL='seikei_cal_v1';
@@ -284,7 +291,7 @@ function getLast(id){return(STATUS[id]||{}).last||''}
 
 /* ── カード生成 ── */
 function buildCards(){
-  ['p1','p2','p3','s1','s2','e1'].forEach(g=>{
+  ['p1','p2','p3','s1','s2','e1','e2'].forEach(g=>{
     const el=document.getElementById('grid-'+g);
     if(!el)return;
     el.innerHTML=UNITS.filter(u=>u.group===g).map(u=>{

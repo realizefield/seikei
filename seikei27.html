@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉗ 国富・国民所得</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont p:last-child{margin-bottom:0}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.note-box{font-size:.83em;color:var(--muted);margin-top:9px;padding:8px 13px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.7}
+.formula-box{background:var(--drop);border:2px solid var(--gold);border-radius:6px;padding:10px 16px;margin:10px 0;font-weight:700;font-size:.93em;line-height:2}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉗ 国富・国民所得</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== 単元1: ストックとフロー ===== -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">ストックとフロー</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">基本概念</div>
+      <div class="pcont">
+        <p><strong>ストック</strong>（Stock）は過去から現在までの<span class="blank show" data-ans="資産の蓄積">資産の蓄積</span>がどの程度あるかを示す指標です。<strong>国富</strong>・国民資産がこれに当たります。</p>
+        <p><strong>フロー</strong>（Flow／付加価値）は、ある<span class="blank show" data-ans="一定期間">一定期間</span>にその国の国民が新たにいくら所得を生み出したかを示す指標です。GDPやGNPがこれに当たります。</p>
+        <p><strong>付加価値</strong>は「総生産額」から「<span class="blank show" data-ans="中間生産費">中間生産費</span>」を差し引いて計算されます。二重計算を避けるために中間生産物を引きます。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">指標の比較</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>指標</th><th>種類</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><strong>国富</strong></td><td>ストック</td><td>非金融資産（実物資産）＋ 対外純資産</td></tr>
+            <tr><td><strong>国民資産</strong></td><td>ストック</td><td>非金融資産 ＋ 金融資産（株式・債券）</td></tr>
+            <tr><td><strong>GDP</strong></td><td>フロー</td><td>国内で1年間に生み出した付加価値の合計</td></tr>
+            <tr><td><strong>GNP・GNI</strong></td><td>フロー</td><td>国民が1年間に生み出した付加価値の合計</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1">
+        <button class="chip" onclick="selChip(this,'u1')">資産の蓄積</button>
+        <button class="chip" onclick="selChip(this,'u1')">一定期間</button>
+        <button class="chip" onclick="selChip(this,'u1')">中間生産費</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>ストックとフローについての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,1)">① 国内総生産（GDP）は、ストックの指標である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,1)">② 国民総生産（GNP）は、フローの指標である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,1)">③ 国富は、一定期間に新たに生み出された付加価値の合計である。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,1)">④ 付加価値は、総生産額から固定資本減耗を差し引いて計算される。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解：②</strong><br>GNPは一定期間に国民が生み出した付加価値の合計でフローの指標。①誤り：GDPもフロー。③誤り：国富はストックの指標（蓄積量）。④誤り：付加価値＝総生産額－中間生産費。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>次のうちストックの指標を二つ選べ。<br>ア．2008年の住宅着工戸数　　イ．2008年末の自動車保有台数<br>ウ．2008年の海外旅行者数　　エ．2008年末の国債発行残高</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,3)">① アとウ</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,3)">② アとエ</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,3)">③ ウとエ</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,3)">④ イとエ</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解：④（イとエ）</strong><br>「保有台数」「残高」は一時点の蓄積量＝ストック。「着工戸数」「旅行者数」は期間中の流れ＝フロー。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u1',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u1',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u1" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元2: 国富の内訳 ===== -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">国富の内訳と社会資本</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">構成要素</div>
+      <div class="pcont">
+        <p>国富の内訳は①<strong>実物資産</strong>（非金融資産）と②<strong><span class="blank show" data-ans="対外純資産">対外純資産</span></strong>の2つです。</p>
+        <p><strong>実物資産</strong>は土地・住宅・森林・漁場・工場・港湾・地下資源など、モノとして保有する資産です。国富の多くは<span class="blank show" data-ans="地価">地価</span>が占めています。</p>
+        <p><strong>対外純資産</strong>は日本の政府・企業・個人が外国に保有する資産から、外国の政府・企業・個人が日本に保有する資産を引いたものです。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">国富に入らないもの</div>
+      <div class="pcont">
+        <p>①貯金などの<strong><span class="blank show" data-ans="国内金融資産">国内金融資産</span></strong>：銀行から見ると預金は返済すべき<span class="blank show" data-ans="借金（負債）">借金（負債）</span>であり、国全体で合計するとプラスマイナスゼロになるため。</p>
+        <p>②会社の<strong>株式</strong>：株主にとって資産でも、会社にとっては負債となるため。</p>
+        <p>③家庭内の<strong>現金</strong>：日銀にとっては負債となるため。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">社会資本</div>
+      <div class="pcont">
+        <p>道路・港湾などの公共物は国民の保有資産なので国富に入ります。これらを<strong>社会資本</strong>といいます。</p>
+        <p>道路・港湾・鉄道・電力などの社会資本を「<span class="blank show" data-ans="産業関連">産業関連</span>社会資本」、学校・公園・図書館・上下水道などの社会資本を「<span class="blank show" data-ans="生活関連">生活関連</span>社会資本」といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2">
+        <button class="chip" onclick="selChip(this,'u2')">対外純資産</button>
+        <button class="chip" onclick="selChip(this,'u2')">地価</button>
+        <button class="chip" onclick="selChip(this,'u2')">国内金融資産</button>
+        <button class="chip" onclick="selChip(this,'u2')">借金（負債）</button>
+        <button class="chip" onclick="selChip(this,'u2')">産業関連</button>
+        <button class="chip" onclick="selChip(this,'u2')">生活関連</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>国富に含まれるものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,2)">① 個人の銀行預金</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,2)">② 会社の株式</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,2)">③ 道路・港湾などの社会資本</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,2)">④ 家庭内の現金</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解：③</strong><br>道路・港湾は国民の保有する実物資産（社会資本）として国富に含まれる。①銀行預金・②株式・④現金はいずれも国内金融資産であり国富に含まれない。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>国富についての記述として誤っているものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,1)">① 国富は実物資産（非金融資産）と対外純資産で構成される。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,1)">② 国富のうち、土地や建物・工場などの国内保有資産を対外純資産という。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,1)">③ 道路・港湾などの公共物は、国民の保有資産として国富に含まれる。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,1)">④ 対外純資産は、日本が外国に持つ資産から外国が日本に持つ資産を引いたものである。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解：②</strong><br>②誤り。土地や建物などの国内保有資産は「実物資産（非金融資産）」といい、「対外純資産」とは海外との資産差額のこと。①③④はすべて正しい。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u2',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u2',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u2" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元3: 国民所得の諸指標 ===== -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">国民所得の諸指標</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">GDP・GNI</div>
+      <div class="pcont">
+        <p><strong>GDP</strong>（国内総生産 Gross Domestic Product）は、<span class="blank show" data-ans="国内">国内</span>で1年間に生産された財・サービスの付加価値の合計です（外国人の生産を含む・海外の日本人は含まない）。</p>
+        <p><strong>GNI</strong>（国民総所得）＝ <strong>GNP</strong>（国民総生産）は、日本<span class="blank show" data-ans="国民">国民</span>が1年間に生み出した付加価値の合計です（海外の日本人を含む・国内の外国人は含まない）。</p>
+        <div class="formula-box">GNI（国民総所得）＝ GDP ＋ <span class="blank show" data-ans="海外からの純所得">海外からの純所得</span></div>
+        <p>GNPは2000年にGNIに名称変更されました。所得の意味が強調されたためです。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">NNP・NI</div>
+      <div class="pcont">
+        <p><strong>NNP</strong>（国民純生産）はGNPから機械・設備の<span class="blank show" data-ans="固定資本減耗">固定資本減耗</span>（減価償却費）を差し引いた純粋な生産額です。</p>
+        <div class="formula-box">NNP（国民純生産）＝ GNP(GNI) ー 固定資本減耗</div>
+        <p><strong>NI</strong>（国民所得 National Income）はNNPから<span class="blank show" data-ans="間接税">間接税</span>を引き、<span class="blank show" data-ans="補助金">補助金</span>を加えたものです。市場価格に含まれる税と補助金を調整した本来の価値です。</p>
+        <div class="formula-box">NI（国民所得）＝ NNP ー 間接税 ＋ 補助金</div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">GDP・GNP比較</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th></th><th>国内で外国人が作ったもの</th><th>国外で日本人が作ったもの</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GNP（国民総生産）</strong></td><td>含まない</td><td>含む</td></tr>
+            <tr><td><strong>GDP（国内総生産）</strong></td><td>含む</td><td>含まない</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box">国内の景気を見るにはGDPが適切。GNPは海外活動を含むため国内景気の指標としては適さない。</div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3">
+        <button class="chip" onclick="selChip(this,'u3')">国内</button>
+        <button class="chip" onclick="selChip(this,'u3')">国民</button>
+        <button class="chip" onclick="selChip(this,'u3')">海外からの純所得</button>
+        <button class="chip" onclick="selChip(this,'u3')">固定資本減耗</button>
+        <button class="chip" onclick="selChip(this,'u3')">間接税</button>
+        <button class="chip" onclick="selChip(this,'u3')">補助金</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>GDPとGNP（GNI）についての記述として誤っているものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,2)">① 現在ではGNPよりGDPのほうが広く使われている。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,2)">② GNPは日本の国民が生み出した付加価値をさし、GDPは日本の国内で生み出された付加価値をさす。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ 日本の国内の景気状況を判断するには、国外の影響が除かれたGNPで考えるほうが適切である。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,2)">④ 国民総生産（GNP）から海外からの純所得を差し引いたものが、国内総生産（GDP）である。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解：③</strong><br>③誤り。国内の景気を判断するには国内の生産活動を示すGDPが適切。GNPは海外活動を含むため国内景気の指標として適さない。①②④はすべて正しい。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>国民所得（NI）の計算式として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,2)">① NI ＝ GNP ー 固定資本減耗</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,2)">② NI ＝ GDP ＋ 海外からの純所得</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,2)">③ NI ＝ NNP ー 間接税 ＋ 補助金</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,2)">④ NI ＝ GNP ー 中間生産物</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解：③</strong><br>NI（国民所得）＝ NNP ー 間接税 ＋ 補助金。①はNNPの計算式。②はGNIの計算式。④はGDPの計算式に相当。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>海外での日本人が得た所得について正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q2',0,1)">① GDPに含まれ、GNPには含まれない。</button>
+          <button class="uqc" onclick="ansUQ('u3q2',1,1)">② GDPには含まれず、GNPに含まれる。</button>
+          <button class="uqc" onclick="ansUQ('u3q2',2,1)">③ GDPにもGNPにも含まれる。</button>
+          <button class="uqc" onclick="ansUQ('u3q2',3,1)">④ GDPにもGNPにも含まれない。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q2"><strong>正解：②</strong><br>GDPは「国内」が基準なので海外での日本人の所得は含まない。GNP（GNI）は「国民」が基準なので海外の日本人を含む。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u3',3)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u3',3)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u3" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元4: 三面等価・NNW ===== -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">三面等価の原則・豊かさの指標</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">三面等価</div>
+      <div class="pcont">
+        <p>国民所得（NI）は3つの面から集計しても同じ金額になります。これを<strong><span class="blank show" data-ans="三面等価の原則">三面等価の原則</span></strong>といいます。</p>
+        <table class="gtbl">
+          <thead><tr><th>面</th><th>視点</th><th>代表項目</th></tr></thead>
+          <tbody>
+            <tr><td><strong>生産</strong>国民所得</td><td>どの産業で生み出されたか</td><td>農業・工業・サービス業の付加価値</td></tr>
+            <tr><td><strong>分配</strong>国民所得</td><td>どのように分配されたか</td><td><span class="blank show" data-ans="雇用者報酬">雇用者報酬</span>（最大）・財産所得・企業所得</td></tr>
+            <tr><td><strong>支出</strong>国民所得</td><td>どのように使われたか</td><td>消費・投資・政府支出</td></tr>
+          </tbody>
+        </table>
+        <div class="formula-box">生産国民所得 ＝ 分配国民所得 ＝ 支出国民所得</div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">豊かさの指標</div>
+      <div class="pcont">
+        <p><strong>NNW</strong>（<span class="blank show" data-ans="国民純福祉">国民純福祉</span> Net National Welfare）は、公害・混雑などをマイナス、余暇・家事労働などをプラスとしてGDPを修正した「生活の豊かさ」指標です。</p>
+        <p><strong>グリーンGDP</strong>（EDP）は、GDPから<span class="blank show" data-ans="環境破壊">環境破壊</span>などの経済的損失を差し引いた指標です。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4">
+        <button class="chip" onclick="selChip(this,'u4')">三面等価の原則</button>
+        <button class="chip" onclick="selChip(this,'u4')">雇用者報酬</button>
+        <button class="chip" onclick="selChip(this,'u4')">国民純福祉</button>
+        <button class="chip" onclick="selChip(this,'u4')">環境破壊</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>三面等価の原則についての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,0)">① GDPを生産・分配・支出の3面から集計すると、それぞれの金額が等しくなる。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,0)">② 分配国民所得のうち最も小さな割合を占めるのが雇用者報酬である。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,0)">③ 三面等価の原則は、経済成長期にのみ成立する。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,0)">④ 生産国民所得は支出国民所得の3倍になる。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解：①</strong><br>三面等価の原則は、国民所得を生産・分配・支出の3面から集計しても同額になるという原則。②誤り：雇用者報酬は最大。③④は誤り。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>NNW（国民純福祉）についての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① GDPから環境破壊の経済的損失のみを差し引いた指標。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② 公害をマイナス、余暇・家事労働をプラスとしてGDPを修正した豊かさの指標。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ NNPに間接税を引き補助金を加えた指標。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ GNPから固定資本減耗を引いた指標。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解：②</strong><br>NNW（国民純福祉）は公害・混雑をマイナス、余暇・家事労働をプラスとしてGDPを修正した「生活の豊かさ」指標。①はグリーンGDPの説明。③④は別の指標。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u4',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u4',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u4" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元5: 帰属計算 ===== -->
+<div class="s-card" data-unit="u5">
+  <div class="s-head-e"><div class="s-icon">5</div><div class="s-ht">帰属計算・国民所得に算入されるもの</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge green">算入される（帰属計算）</div>
+      <div class="pcont">
+        <p>GDPは原則として市場取引された付加価値のみ計上しますが、次のものは例外的に含まれます（帰属計算）。</p>
+        <p>①<strong>持ち家の帰属家賃</strong>：持ち家に住む人が自分に家賃を払ったとみなして計上。</p>
+        <p>②<strong><span class="blank show" data-ans="農家の自家消費">農家の自家消費</span></strong>：自分で作り自分で食べた農産物の市場価格相当分。</p>
+        <p>③<strong>政府の公共サービス</strong>：<span class="blank show" data-ans="警察・消防・教育">警察・消防・教育</span>などの費用で評価。</p>
+        <p>④<strong>企業の現物支給</strong>：食事・通勤定期券など現物で支給されるサービス。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">算入されない</div>
+      <div class="pcont">
+        <p><strong>生産されたといえないもの</strong>：年金・生活保護給付などの<span class="blank show" data-ans="社会保障給付">社会保障給付</span>、相続、お小遣い、土地・株の値上がり（キャピタルゲイン）。</p>
+        <p><strong>市場で取引されないもの</strong>：<span class="blank show" data-ans="家事労働">家事労働</span>・ボランティア・個人間の物品売買。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u5">
+        <button class="chip" onclick="selChip(this,'u5')">農家の自家消費</button>
+        <button class="chip" onclick="selChip(this,'u5')">警察・消防・教育</button>
+        <button class="chip" onclick="selChip(this,'u5')">社会保障給付</button>
+        <button class="chip" onclick="selChip(this,'u5')">家事労働</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u5')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u5')" style="display:none" id="ub-check-u5">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u5')" style="display:none" id="ub-hint-u5">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u5')" style="display:none" id="ub-retry-u5">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u5')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u5" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="unit-quiz" id="uq-u5">
+      <div class="unit-quiz-title">📝 単元5 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>次の中でGDP（国内総生産）に算入されるものをすべて選んだ組合せを選べ。<br>ア．持ち家の帰属家賃　　イ．農家の自家消費分　　ウ．年金給付<br>エ．ボランティア活動　　オ．医師の診察</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q0',0,4)">① ア・イ</button>
+          <button class="uqc" onclick="ansUQ('u5q0',1,4)">② ア・イ・オ</button>
+          <button class="uqc" onclick="ansUQ('u5q0',2,4)">③ ア・ウ・オ</button>
+          <button class="uqc" onclick="ansUQ('u5q0',3,4)">④ ア・イ・ウ</button>
+          <button class="uqc" onclick="ansUQ('u5q0',4,4)">⑤ ア・イ・オ（帰属計算2つ＋市場取引1つ）</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q0"><strong>正解：⑤（ア・イ・オ）</strong><br>ア（持ち家の帰属家賃）・イ（農家の自家消費）は帰属計算で算入。オ（医師の診察）は市場取引されたサービスとして算入。ウ（年金）は移転所得で算入されない。エ（ボランティア）は市場取引がないため算入されない。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u5',1)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u5',1)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u5" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 過去問セクション ===== -->
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習 — 国富・国民所得</div>
+
+  <!-- 問1 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>「国富」の説明として最も適切なものはどれか。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① ある期間内に国内で新たに生み出された付加価値の合計である。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② 非金融資産（実物資産）と対外純資産の合計である。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ GDPに海外からの純所得を加えたものである。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ 国民純生産から間接税を引き補助金を加えたものである。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解：②</strong><br>国富は実物資産（非金融資産）と対外純資産からなるストックの指標。①はGDP（フロー）の説明。③はGNIの計算式。④はNI（国民所得）の計算式。</div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>「国富と国民所得」について、空欄（1）〜（6）に入る語の組合せとして正しいものを選べ。<br>国富は実物資産（有形資産）と（1）資産からなる。著作権や（2）権などの無形資産は入らない。また（3）資産も国富に含まれない。社会資本は道路・鉄道などの（4）社会資本と、学校・公園などの（5）社会資本に分けられる。１国の経済活動で１年間に生み出された（6）価値の合計が広義の国民所得である。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① (1)金融　(2)所有　(3)対外純　(4)生活関連　(5)産業関連　(6)市場</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② (1)対外純　(2)特許　(3)国内金融　(4)産業関連　(5)生活関連　(6)付加</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ (1)対外純　(2)特許　(3)実物　(4)産業関連　(5)生活関連　(6)生産</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ (1)実物　(2)著作　(3)国内金融　(4)生活関連　(5)産業関連　(6)付加</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解：②</strong><br>(1)対外純資産が国富を構成。(2)特許権は無形資産で国富に入らない。(3)国内金融資産は含まれない（±ゼロになるため）。(4)産業関連・(5)生活関連社会資本。(6)付加価値の合計が広義の国民所得。</div>
+  </div>
+
+  <!-- 問3 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>国民総生産（GNP）を表した次の式の空欄に入る語句として正しいものを選べ。<br>国民総生産（GNP）＝ 総生産額 ー ［　　　　　　］の額</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 固定資本減耗</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 中間生産物</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ 間接税</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 補助金</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解：②　中間生産物</strong><br>総生産額から中間生産物（原材料費）を差し引いたものがGNP。二重計算を避けるために差し引く。①は NNP の計算で使う。③④は NI の計算で使う。</div>
+  </div>
+
+  <!-- 問4 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>国民純生産（NNP）を表した次の式の空欄に入る語句として正しいものを選べ。<br>国民純生産（NNP）＝ 国民総生産（GNP）ー ［　　　　　　　　　　　　　　　　　　　　　］</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① 間接税</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② 補助金</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ 固定資本減耗（減価償却費）</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ 中間生産物</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解：③　固定資本減耗（減価償却費）</strong><br>GNPには機械・設備の減価償却費（固定資本減耗）が含まれる。これを差し引いたものがNNP（純粋な付加価値）。①③はNIの計算で使う。④はGNPの計算で使う。</div>
+  </div>
+
+  <!-- 問5 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>国内総生産（GDP）に関連して述べた文の中で、<strong>誤っているもの</strong>を一つ選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① 現在では、GNPよりGDPのほうが広く使われている。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② GNPは日本の国民が生み出した付加価値をさし、GDPは日本の国内で生み出された付加価値をさす。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 日本の国内の景気状況を判断するには、国外の影響が除かれたGNPで考えるほうが適切である。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 国民総生産（GNP）から海外からの純所得を差し引いたものが、国内総生産（GDP）である。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解：③</strong><br>③誤り。国内の景気を判断するにはGDPが適切。GNPは海外活動を含むため国内景気の判断には向かない。①②④はすべて正しい。</div>
+  </div>
+
+  <!-- 問6 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>次のうち国民所得（NI）に<strong>算入される</strong>ものを三つ選べ。<br>ア．ボランティア活動　　イ．親からもらった小遣い　　ウ．友人との個人的売買<br>エ．年金給付　　　　　　オ．持ち家の家賃相当分　　　カ．相続で得た財産<br>キ．農家の自家消費分　　ク．土地や株の値上がり益　　ケ．生活保護による給付<br>コ．家事労働　　　　　　サ．医師の診察</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① ア・エ・コ</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② イ・ウ・ク</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ エ・カ・ケ</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ オ・キ・サ</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解：④（オ・キ・サ）</strong><br>「サ（医師の診察）」は市場で取引されたサービスとして算入される。「オ（持ち家の帰属家賃）」「キ（農家の自家消費）」は帰属計算の対象として例外的に算入される。その他はすべて生産を伴わない移転所得・市場外取引のため算入されない。</div>
+  </div>
+
+  <!-- 問7 -->
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>三面等価の原則・国民所得の各種指標についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)">① 国民総生産（GNP）を支出面から見たものを国内総支出（GDE）という。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)">② 国内総生産（GDP）を支出面から見たものを国内総支出（GDE）という。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)">③ 2000年から政府統計では、国民総生産（GNP）の名称は国民純生産（NNP）に変わった。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)">④ 分配国民所得を構成する項目のうち最も大きいのは、企業所得である。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解：②</strong><br>GDP（国内総生産）を支出面から見たものをGDE（国内総支出）、GNPを支出面から見たものをGNE（国民総支出）という。①誤り（GNP支出面→GNE）。③誤り（GNP→GNI に変更）。④誤り（最大は雇用者報酬）。</div>
+  </div>
+
+</div><!-- /過去問セクション -->
+
+</div><!-- /main -->
+
+<script>
+// ── 語群チャレンジ ──────────────────────────────
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{
+    b.classList.remove('show','ok','ng');
+    b.textContent='';
+  });
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-0.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';
+    c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;
+      b.classList.add('show');
+      chip.classList.remove('sel');
+      chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+
+// ── 旧システムとの互換のため selChip も残す ──
+function selChip(chip,u){ selectChip(chip,u); }
+
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let correct=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');correct++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  document.getElementById(`ub-score-${u}`).textContent=`${correct}/${total}問正解`;
+  document.getElementById(`ub-score-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+}
+
+function hintUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+
+function retryUnit(u){startUnitChallenge(u);}
+
+function openUnitQuiz(u){
+  document.getElementById(`uq-${u}`).classList.toggle('on');
+}
+
+// ── 確認問題採点 ────────────────────────────────
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+
+function judgeUnitQuiz(u,total){
+  const answered=document.querySelectorAll(`#uq-${u} .uqc.correct`).length;
+  document.getElementById(`uqs-${u}`).textContent=`${answered}/${total}問正解`;
+  document.getElementById(`uqs-${u}`).style.display='inline-block';
+}
+
+function resetUnitQuiz(u,total){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('on'));
+  document.getElementById(`uqs-${u}`).style.display='none';
+}
+
+// ── 過去問採点(0始まりインデックス) ──────────────
+function ansKakomon(qnum,selected,el){
+  const correctMap={
+    1:1,  // 問1正解②(idx1)
+    2:1,  // 問2正解②(idx1)
+    3:1,  // 問3正解②(idx1)
+    4:2,  // 問4正解③(idx2)
+    5:2,  // 問5正解③(idx2)
+    6:3,  // 問6正解④(idx3)
+    7:1   // 問7正解②(idx1)
+  };
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+
+</body>
+</html>
