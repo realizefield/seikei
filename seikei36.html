@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㊱ 国際経済体制</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.05em}
+.hdr-nav{margin-left:auto;display:flex;gap:6px}
+.hdr-nav button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 10px;border-radius:5px;font-size:.75em;cursor:pointer;font-family:inherit}
+.hdr-nav button:hover{background:rgba(255,255,255,.25)}
+.view{display:none;padding:16px 12px 40px;max-width:760px;margin:0 auto}
+.view.active{display:block}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:18px;overflow:visible}
+.s-head-e{background:var(--blue);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-head-k{background:var(--red);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-body{padding:14px 14px 8px}
+.s-body p{margin-bottom:.6em}
+.blank{display:inline-block;min-width:5em;border-bottom:2px solid var(--gold);padding:0 4px;color:var(--gold);font-weight:700;cursor:pointer;transition:background .15s;vertical-align:middle;border-radius:3px 3px 0 0;font-size:.95em}
+.blank.filled{background:var(--drop);color:var(--ink);border-bottom-color:var(--green)}
+.blank.wrong{background:#fde8e8;color:var(--red);border-bottom-color:var(--red)}
+.blank.correct{background:#e8fde8;color:var(--green);border-bottom-color:var(--green)}
+.chip-area{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-top:1px dashed var(--border);background:#fafaf7;border-radius:0 0 9px 9px}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:3px 11px;font-size:.82em;cursor:pointer;transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--gold);background:var(--drop)}
+.chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}
+.chip.selected{background:var(--gold2);border-color:var(--gold);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 12px}
+.btn-s{border:none;border-radius:7px;padding:6px 14px;font-size:.82em;font-family:inherit;cursor:pointer;font-weight:700;transition:opacity .15s}
+.btn-s:hover{opacity:.8}
+.btn-start{background:var(--blue);color:#fff}
+.btn-check{background:var(--green);color:#fff}
+.btn-hint{background:var(--gold);color:#fff}
+.btn-retry{background:var(--muted);color:#fff}
+.challenge-msg{font-size:.85em;padding:4px 14px 8px;min-height:1.5em;color:var(--green);font-weight:700}
+.tip{position:relative;display:inline-block;border-bottom:1.5px dotted var(--blue);color:var(--blue);cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1a2a4a;color:#fff;font-size:.75em;padding:5px 9px;border-radius:6px;white-space:pre-wrap;max-width:240px;min-width:120px;line-height:1.5;z-index:10000;opacity:0;pointer-events:none;transition:opacity .18s;text-align:left}
+.tip:hover::after{opacity:1}
+.unit-quiz{margin:10px 14px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fafaf7}
+.unit-quiz-title{background:#e8eef8;padding:7px 12px;font-weight:700;font-size:.85em;border-radius:7px 7px 0 0;color:var(--blue)}
+.unit-quiz-q{padding:10px 12px 4px}
+.unit-quiz-qt{font-size:.88em;margin-bottom:6px;font-weight:700}
+.unit-quiz-num{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:.82em;margin-right:5px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.uqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.uqc:hover:not(:disabled){border-color:var(--blue);background:#eef2fa}
+.uqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.uqc.ng{background:#fde8e8;border-color:var(--red)}
+.uqc:disabled{cursor:default}
+.uqc-explain{font-size:.82em;color:var(--ink);background:#f0f4ff;border-left:3px solid var(--blue);padding:6px 10px;margin:2px 0 6px;border-radius:0 5px 5px 0;display:none}
+.uqc-explain.show{display:block}
+.unit-quiz-ctrl{padding:6px 12px 10px;display:flex;gap:6px}
+.btn-uq{border:none;border-radius:6px;padding:5px 13px;font-size:.8em;font-family:inherit;cursor:pointer;font-weight:700}
+.btn-uq-judge{background:var(--blue);color:#fff}
+.btn-uq-reset{background:var(--muted);color:#fff}
+.uq-result{font-size:.85em;padding:2px 12px 8px;font-weight:700;min-height:1.4em}
+.kq-block{margin-bottom:14px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.kq-head{padding:6px 12px;font-size:.82em;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border)}
+.kq-q{padding:10px 12px 6px;font-size:.88em;font-weight:700}
+.kq-choices{display:flex;flex-direction:column;gap:4px;padding:0 12px 10px}
+.kqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.kqc:hover:not(:disabled){border-color:var(--red);background:#fef5f5}
+.kqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.kqc.ng{background:#fde8e8;border-color:var(--red)}
+.kqc:disabled{cursor:default}
+.kq-explain{font-size:.82em;color:var(--ink);background:#fff8f8;border-left:3px solid var(--red);padding:6px 10px;margin:0 12px 8px;border-radius:0 5px 5px 0;display:none}
+.kq-explain.show{display:block}
+.gtbl{width:100%;border-collapse:collapse;font-size:.85em;margin:.5em 0}
+.gtbl th{background:var(--blue);color:#fff;padding:5px 8px;text-align:center;font-weight:700}
+.gtbl td{border:1px solid var(--border);padding:5px 8px;vertical-align:top}
+.gtbl tr:nth-child(even) td{background:#f5f5f0}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.section-title{font-weight:700;font-size:1.05em;margin:14px 0 6px;color:var(--blue);border-left:4px solid var(--blue);padding-left:8px}
+.memo{background:#fffbe6;border:1px solid #e6d97a;border-radius:7px;padding:8px 12px;font-size:.85em;margin:.6em 0}
+.timeline{margin:.6em 0}
+.tl-item{display:flex;gap:10px;margin-bottom:6px;font-size:.87em;align-items:flex-start}
+.tl-year{min-width:3.8em;font-weight:700;color:var(--blue);text-align:right;padding-top:2px}
+.tl-line{display:flex;flex-direction:column;align-items:center;gap:0}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px}
+.tl-bar{width:2px;flex:1;background:#c8d4e8;min-height:14px}
+.tl-text{flex:1;padding-top:1px}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="hdr">
+  <div class="hdr-info">
+    <span class="hdr-sub">政治経済 GAMBA</span>
+    <span class="hdr-title">㊱ 国際経済体制</span>
+  </div>
+  <div class="hdr-nav">
+    <button onclick="showView('vRead')">📖 説明</button>
+    <button onclick="showView('vKakomon')">📝 過去問</button>
+  </div>
+</div>
+
+<div id="vRead" class="view active">
+
+<!-- ① IMF＝GATT体制の成立 -->
+<div class="s-card">
+  <div class="s-head-e">① IMF＝GATT体制の成立</div>
+  <div class="s-body" id="body-u1">
+    <p>1929年の世界恐慌後、各国は自国を守るため為替レートの切り下げや、本国と植民地だけで貿易圏をつくる<span class="blank show" data-ans="ブロック経済" onclick="fillBlank(this)">ブロック経済</span>を行いました。これが経済対立を招き、第二次世界大戦の一因となりました。</p>
+    <p>戦後、こうした対立を防ぐため2つの国際機関が設立されました。</p>
+    <table class="gtbl">
+      <tr><th>機関</th><th>設立</th><th>目的</th></tr>
+      <tr><td><span class="blank show" data-ans="IMF" onclick="fillBlank(this)">IMF</span><br>国際通貨基金</td><td>1946年</td><td>為替の安定・短期融資。為替制限の禁止。</td></tr>
+      <tr><td><span class="blank show" data-ans="GATT" onclick="fillBlank(this)">GATT</span><br>関税と貿易に関する一般協定</td><td>1947年</td><td>自由貿易の拡大。関税・非関税障壁の撤廃。</td></tr>
+      <tr><td><span class="blank show" data-ans="IBRD" onclick="fillBlank(this)">IBRD</span><br>国際復興開発銀行（世界銀行）</td><td>1946年</td><td>戦後復興・途上国への長期融資。</td></tr>
+    </table>
+    <p>IMFとGATTの協力体制を<span class="blank show" data-ans="IMF＝GATT体制" onclick="fillBlank(this)">IMF＝GATT体制</span>といいます。</p>
+    <p class="section-title">ブレトンウッズ体制</p>
+    <p>1944年、アメリカのブレトンウッズで連合国44か国が<span class="blank show" data-ans="ブレトンウッズ協定" onclick="fillBlank(this)">ブレトンウッズ協定</span>を締結。この体制の特徴は：</p>
+    <p>①<span class="blank show" data-ans="金ドル本位制" onclick="fillBlank(this)">金ドル本位制</span>……金1オンス＝<strong>35ドル</strong>でドルだけが金と交換できる。</p>
+    <p>②<span class="blank show" data-ans="固定相場制" onclick="fillBlank(this)">固定相場制</span>……1ドル＝<strong>360円</strong>に固定。各国は変動を1%以内に抑える義務。</p>
+    <p>③ドルを<span class="blank show" data-ans="基軸通貨" onclick="fillBlank(this)">基軸通貨</span>（国際取引の中心通貨）とする。</p>
+    <div class="memo">💡 IMF・IBRDはどちらも<strong>国連の経済社会理事会の専門機関</strong>です。</div>
+  </div>
+  <div class="chip-area" id="chips-u1">
+    <span class="chip" onclick="selectChip(this,'u1')">ブロック経済</span>
+    <span class="chip" onclick="selectChip(this,'u1')">IMF</span>
+    <span class="chip" onclick="selectChip(this,'u1')">GATT</span>
+    <span class="chip" onclick="selectChip(this,'u1')">IBRD</span>
+    <span class="chip" onclick="selectChip(this,'u1')">IMF＝GATT体制</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ブレトンウッズ協定</span>
+    <span class="chip" onclick="selectChip(this,'u1')">金ドル本位制</span>
+    <span class="chip" onclick="selectChip(this,'u1')">固定相場制</span>
+    <span class="chip" onclick="selectChip(this,'u1')">基軸通貨</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u1')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u1')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u1')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u1')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u1"></div>
+  <div class="unit-quiz" id="uq-u1">
+    <div class="unit-quiz-title">📝 確認問題（単元①IMF＝GATT体制）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>1944年のブレトンウッズ協定で定められた、戦後の国際通貨体制の特徴として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q0',0,2)">①ドルを基軸通貨とする変動相場制</button>
+        <button class="uqc" onclick="ansUQ('u1q0',1,2)">②金本位制に基づく各国独自の相場制</button>
+        <button class="uqc" onclick="ansUQ('u1q0',2,2)">③金ドル本位制に基づく固定相場制</button>
+        <button class="uqc" onclick="ansUQ('u1q0',3,2)">④SDRを基軸通貨とする固定相場制</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>ブレトンウッズ協定では金1オンス＝35ドルと固定し（金ドル本位制）、各国通貨をドルに対して固定する固定相場制が採用されました。1ドル＝360円でした。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>ブレトンウッズ協定によって設立された2つの機関の組み合わせとして正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q1',0,1)">①IMFとWTO</button>
+        <button class="uqc" onclick="ansUQ('u1q1',1,1)">②IMFとIBRD</button>
+        <button class="uqc" onclick="ansUQ('u1q1',2,1)">③GATTとIBRD</button>
+        <button class="uqc" onclick="ansUQ('u1q1',3,1)">④WTOとIBRD</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>ブレトンウッズ協定によってIMF（国際通貨基金）とIBRD（国際復興開発銀行＝世界銀行）が設立されました。GATTは別途1947年に設立された協定です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>戦後に各国がとったブロック経済についての説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q2',0,2)">①関税を撤廃して全世界と自由に貿易する政策</button>
+        <button class="uqc" onclick="ansUQ('u1q2',1,2)">②本国と植民地間の貿易を優遇し、外部には高関税をかける保護主義的政策</button>
+        <button class="uqc" onclick="ansUQ('u1q2',2,2)">③IMFの管理のもとで為替レートを安定させる政策</button>
+        <button class="uqc" onclick="ansUQ('u1q2',3,2)">④WTOの多国間交渉で関税を引き下げる政策</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q2"><strong>正解:②</strong><br>ブロック経済とは、本国と植民地などで閉鎖的な経済圏（ブロック）を形成し、圏外には高関税をかける保護貿易的政策です。世界恐慌後にイギリス・フランスなどが行い、経済対立を招きました。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u1',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u1')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u1"></div>
+  </div>
+</div>
+
+<!-- ② ブレトンウッズ体制の崩壊と変動相場制 -->
+<div class="s-card">
+  <div class="s-head-e">② ブレトンウッズ体制の崩壊と変動相場制</div>
+  <div class="s-body" id="body-u2">
+    <p>1950年代末からアメリカの国際収支が赤字を続け、ドルへの信頼が低下しました。これを<span class="blank show" data-ans="ドル危機" onclick="fillBlank(this)">ドル危機</span>といいます。「ドルが出回ると危機が進み、ドルが出回らないと世界経済が止まる」というジレンマを<span class="blank show" data-ans="流動性ジレンマ" onclick="fillBlank(this)">流動性ジレンマ</span>といいます。</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1970年</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-text"><span class="blank show" data-ans="SDR" onclick="fillBlank(this)">SDR</span>（特別引出権）創設。IMFが金・ドルとは別の「第三の通貨」として各国に配分。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1971年</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-text"><span class="blank show" data-ans="ニクソンショック" onclick="fillBlank(this)">ニクソンショック</span>（ドルショック）……<span class="tip" data-tip="アメリカ第37代大統領。1971年に金とドルの交換停止を宣言。">ニクソン大統領</span>が金とドルの交換停止を宣言。ブレトンウッズ体制崩壊。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1971年</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-text"><span class="blank show" data-ans="スミソニアン協定" onclick="fillBlank(this)">スミソニアン協定</span>……固定相場制の維持を試みる。金1オンス＝<strong>38ドル</strong>、1ドル＝<strong>308円</strong>に変更。しかし失敗。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1973年</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-text">主要国が<span class="blank show" data-ans="変動相場制" onclick="fillBlank(this)">変動相場制</span>に移行。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1976年</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-text"><span class="blank show" data-ans="キングストン合意" onclick="fillBlank(this)">キングストン合意</span>……IMFが変動相場制を正式承認。「金の廃貨」（金の公定価格廃止）決定。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1985年</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-text"><span class="blank show" data-ans="プラザ合意" onclick="fillBlank(this)">プラザ合意</span>……G5（米英日仏西独）がドル安・円高誘導に合意。ニューヨークのプラザホテルで開催。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1987年</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-text"><span class="blank show" data-ans="ルーブル合意" onclick="fillBlank(this)">ルーブル合意</span>……G7（G5＋伊・加）が急激なドル安に歯止めをかけることに合意。パリのルーブル宮殿で開催。</div>
+      </div>
+    </div>
+  </div>
+  <div class="chip-area" id="chips-u2">
+    <span class="chip" onclick="selectChip(this,'u2')">ドル危機</span>
+    <span class="chip" onclick="selectChip(this,'u2')">流動性ジレンマ</span>
+    <span class="chip" onclick="selectChip(this,'u2')">SDR</span>
+    <span class="chip" onclick="selectChip(this,'u2')">ニクソンショック</span>
+    <span class="chip" onclick="selectChip(this,'u2')">スミソニアン協定</span>
+    <span class="chip" onclick="selectChip(this,'u2')">変動相場制</span>
+    <span class="chip" onclick="selectChip(this,'u2')">キングストン合意</span>
+    <span class="chip" onclick="selectChip(this,'u2')">プラザ合意</span>
+    <span class="chip" onclick="selectChip(this,'u2')">ルーブル合意</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u2')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u2')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u2')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u2')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u2"></div>
+  <div class="unit-quiz" id="uq-u2">
+    <div class="unit-quiz-title">📝 確認問題（単元②ブレトンウッズ体制の崩壊）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>1971年にニクソン大統領が行った、ブレトンウッズ体制崩壊の直接の原因となった宣言はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q0',0,2)">①スミソニアン協定の締結</button>
+        <button class="uqc" onclick="ansUQ('u2q0',1,2)">②プラザ合意への署名</button>
+        <button class="uqc" onclick="ansUQ('u2q0',2,2)">③金とドルの交換停止の宣言</button>
+        <button class="uqc" onclick="ansUQ('u2q0',3,2)">④変動相場制への移行宣言</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q0"><strong>正解:③</strong><br>1971年にニクソン大統領が金とドルの交換停止を宣言したこと（ニクソンショック）が、金ドル本位制の崩壊、ひいてはブレトンウッズ体制崩壊の直接原因です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>1985年のプラザ合意の内容として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q1',0,1)">①G7がドル高・円安に誘導することに合意した</button>
+        <button class="uqc" onclick="ansUQ('u2q1',1,1)">②G5がドル安・円高に誘導することに合意した</button>
+        <button class="uqc" onclick="ansUQ('u2q1',2,1)">③G7が急激なドル安に歯止めをかけることに合意した</button>
+        <button class="uqc" onclick="ansUQ('u2q1',3,1)">④G5が固定相場制に戻ることに合意した</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q1"><strong>正解:②</strong><br>1985年のプラザ合意はG5（米英日仏西独）がドル売り・円買いの協調介入によりドル安・円高に誘導することに合意したものです。G7がドル安に歯止めをかけたのは翌1987年のルーブル合意です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>SDR（特別引出権）についての説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q2',0,2)">①金との交換が保証された通貨</button>
+        <button class="uqc" onclick="ansUQ('u2q2',1,2)">②各国が独自に発行できる外貨準備資産</button>
+        <button class="uqc" onclick="ansUQ('u2q2',2,2)">③IMFが金・ドルの不足を補うために1970年から配分した第三の通貨</button>
+        <button class="uqc" onclick="ansUQ('u2q2',3,2)">④WTOが貿易赤字国に融資するための制度</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q2"><strong>正解:③</strong><br>SDR（特別引出権）はIMFが1970年から創設した、金・ドルとは別の「第三の通貨」です。外貨不足の国が相手国にSDRを渡すことで外貨を引き出せる仕組みです。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u2',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u2')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u2"></div>
+  </div>
+</div>
+
+<!-- ③ GATTの3原則と多国間交渉 -->
+<div class="s-card">
+  <div class="s-head-e">③ GATTの3原則と多国間交渉（ラウンド）</div>
+  <div class="s-body" id="body-u3">
+    <p class="section-title">GATTの3原則</p>
+    <table class="gtbl">
+      <tr><th>原則</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="自由" onclick="fillBlank(this)">自由</span></td><td>関税障壁・非関税障壁を撤廃し、自由貿易を促進する</td></tr>
+      <tr><td><span class="blank show" data-ans="無差別" onclick="fillBlank(this)">無差別</span></td><td><span class="blank show" data-ans="最恵国待遇" onclick="fillBlank(this)">最恵国待遇</span>（ある国に有利な条件を与えたら他の国にも同じ条件を）、<span class="blank show" data-ans="内国民待遇" onclick="fillBlank(this)">内国民待遇</span>（外国製品を国内製品と同様に扱う）</td></tr>
+      <tr><td><span class="blank show" data-ans="多角" onclick="fillBlank(this)">多角</span></td><td>2国間でなく多国間の交渉（ラウンド）で解決する</td></tr>
+    </table>
+    <p class="section-title">GATTの例外</p>
+    <p><span class="blank show" data-ans="特恵関税" onclick="fillBlank(this)">特恵関税</span>……発展途上国の輸出品を先進国が低関税（または無税）で優遇する制度。</p>
+    <p><span class="blank show" data-ans="セーフガード" onclick="fillBlank(this)">セーフガード</span>（緊急輸入制限）……輸入急増で国内産業に損害が生じるおそれがある場合、一時的に輸入制限する措置。</p>
+    <p class="section-title">主な多国間交渉（ラウンド）</p>
+    <table class="gtbl">
+      <tr><th>ラウンド</th><th>期間</th><th>主な内容</th></tr>
+      <tr><td><span class="blank show" data-ans="ケネディラウンド" onclick="fillBlank(this)">ケネディラウンド</span></td><td>1964〜67年</td><td>工業製品の関税を約35%一括引き下げ</td></tr>
+      <tr><td><span class="blank show" data-ans="東京ラウンド" onclick="fillBlank(this)">東京ラウンド</span></td><td>1973〜79年</td><td>工業製品約33%・農産物約41%引き下げ。非関税障壁も交渉対象に</td></tr>
+      <tr><td><span class="blank show" data-ans="ウルグアイラウンド" onclick="fillBlank(this)">ウルグアイラウンド</span></td><td>1986〜93年</td><td>農業「例外なき関税化」・サービス貿易・<span class="tip" data-tip="著作権・特許権・商標権など知的な創造物に関する財産権。">知的財産権</span>も交渉対象に。WTO設立合意。</td></tr>
+    </table>
+  </div>
+  <div class="chip-area" id="chips-u3">
+    <span class="chip" onclick="selectChip(this,'u3')">自由</span>
+    <span class="chip" onclick="selectChip(this,'u3')">無差別</span>
+    <span class="chip" onclick="selectChip(this,'u3')">最恵国待遇</span>
+    <span class="chip" onclick="selectChip(this,'u3')">内国民待遇</span>
+    <span class="chip" onclick="selectChip(this,'u3')">多角</span>
+    <span class="chip" onclick="selectChip(this,'u3')">特恵関税</span>
+    <span class="chip" onclick="selectChip(this,'u3')">セーフガード</span>
+    <span class="chip" onclick="selectChip(this,'u3')">ケネディラウンド</span>
+    <span class="chip" onclick="selectChip(this,'u3')">東京ラウンド</span>
+    <span class="chip" onclick="selectChip(this,'u3')">ウルグアイラウンド</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u3')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u3')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u3')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u3')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u3"></div>
+  <div class="unit-quiz" id="uq-u3">
+    <div class="unit-quiz-title">📝 確認問題（単元③GATTの原則とラウンド）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>GATTの「最恵国待遇」の原則の説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q0',0,2)">①発展途上国の輸入品を低関税で優遇する原則</button>
+        <button class="uqc" onclick="ansUQ('u3q0',1,2)">②外国製品を国内製品と同様に扱う原則</button>
+        <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ある国に有利な条件を与えたら他のすべての国にも同じ条件を与える原則</button>
+        <button class="uqc" onclick="ansUQ('u3q0',3,2)">④輸入急増時に一時的に輸入を制限できる原則</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q0"><strong>正解:③</strong><br>最恵国待遇とは、ある国に貿易上の優遇条件を与えたら、他のすべての加盟国にも同じ条件を与えるという無差別原則の柱です。①は特恵関税、②は内国民待遇、④はセーフガードの説明です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>農業・サービス貿易・知的財産権が初めて交渉対象に含まれたラウンドはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q1',0,2)">①ケネディラウンド</button>
+        <button class="uqc" onclick="ansUQ('u3q1',1,2)">②東京ラウンド</button>
+        <button class="uqc" onclick="ansUQ('u3q1',2,2)">③ウルグアイラウンド</button>
+        <button class="uqc" onclick="ansUQ('u3q1',3,2)">④ドーハラウンド</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q1"><strong>正解:③</strong><br>ウルグアイラウンド（1986〜93年）では農業の「例外なき関税化」、サービス貿易・知的財産権が初めて交渉対象に加わりました。この合意がWTOの設立につながりました。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>セーフガード（緊急輸入制限）の説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q2',0,1)">①発展途上国に対して無税で輸入を認める措置</button>
+        <button class="uqc" onclick="ansUQ('u3q2',1,1)">②特定商品の輸入急増で国内産業に損害が生じるおそれがある場合に一時的に輸入制限する措置</button>
+        <button class="uqc" onclick="ansUQ('u3q2',2,1)">③2国間で関税を撤廃する自由貿易協定</button>
+        <button class="uqc" onclick="ansUQ('u3q2',3,1)">④外国製品に国内製品と同じ基準を適用する原則</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q2"><strong>正解:②</strong><br>セーフガードはGATTの例外措置で、輸入が急増し国内産業に重大な損害が生じるおそれがある場合に一時的に輸入を制限できます。日本は中国産ネギ・生シイタケ・畳表に発動した例があります。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u3',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u3')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u3"></div>
+  </div>
+</div>
+
+<!-- ④ WTOと地域統合 -->
+<div class="s-card">
+  <div class="s-head-e">④ WTOと地域経済統合</div>
+  <div class="s-body" id="body-u4">
+    <p>1995年、ウルグアイラウンドの合意を受けてGATTを発展・強化した<span class="blank show" data-ans="WTO" onclick="fillBlank(this)">WTO</span>（世界貿易機関）が発足しました。GATTとの主な違いは：</p>
+    <table class="gtbl">
+      <tr><th></th><th>GATT</th><th>WTO</th></tr>
+      <tr><td>性格</td><td>条約・協定</td><td>国際機関（常設）</td></tr>
+      <tr><td>対象</td><td>主にモノの貿易</td><td>モノ＋サービス＋<span class="blank show" data-ans="知的財産権" onclick="fillBlank(this)">知的財産権</span></td></tr>
+      <tr><td>紛争解決</td><td>拘束力が弱い</td><td>拘束力ある裁定が可能</td></tr>
+    </table>
+    <p>2001年から<span class="blank show" data-ans="ドーハラウンド" onclick="fillBlank(this)">ドーハラウンド</span>（ドーハ開発アジェンダ）が開始されましたが、先進国と途上国の対立により交渉は難航しています。</p>
+    <p class="section-title">地域経済統合</p>
+    <p>WTOの多国間交渉が難航する中、2か国・地域間で関税を撤廃する<span class="blank show" data-ans="FTA" onclick="fillBlank(this)">FTA</span>（自由貿易協定）や、関税撤廃に加えて投資・人の移動なども含めた<span class="blank show" data-ans="EPA" onclick="fillBlank(this)">EPA</span>（経済連携協定）が各地で結ばれています。</p>
+    <p>アジア太平洋地域の多国間FTAとして<span class="blank show" data-ans="TPP" onclick="fillBlank(this)">TPP</span>（環太平洋パートナーシップ協定）があります。</p>
+    <div class="memo">💡 <strong>中国のWTO加盟は2001年</strong>（2000年代初め）。加盟にあたり輸入関税率の引き下げ・非関税障壁の撤廃などの措置をとることになりました。</div>
+  </div>
+  <div class="chip-area" id="chips-u4">
+    <span class="chip" onclick="selectChip(this,'u4')">WTO</span>
+    <span class="chip" onclick="selectChip(this,'u4')">知的財産権</span>
+    <span class="chip" onclick="selectChip(this,'u4')">ドーハラウンド</span>
+    <span class="chip" onclick="selectChip(this,'u4')">FTA</span>
+    <span class="chip" onclick="selectChip(this,'u4')">EPA</span>
+    <span class="chip" onclick="selectChip(this,'u4')">TPP</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u4')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u4')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u4')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u4')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u4"></div>
+  <div class="unit-quiz" id="uq-u4">
+    <div class="unit-quiz-title">📝 確認問題（単元④WTOと地域統合）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>WTO（世界貿易機関）についての説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q0',0,2)">①1947年にGATTとは別に設立された国際機関</button>
+        <button class="uqc" onclick="ansUQ('u4q0',1,2)">②為替の安定と短期融資を目的とする機関</button>
+        <button class="uqc" onclick="ansUQ('u4q0',2,2)">③ウルグアイラウンドの合意を受け1995年にGATTを発展させて設立された国際機関</button>
+        <button class="uqc" onclick="ansUQ('u4q0',3,2)">④先進国のみが加盟できる貿易機関</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q0"><strong>正解:③</strong><br>WTO（世界貿易機関）は1995年、ウルグアイラウンドの合意を受けてGATTを発展・強化して設立されました。モノだけでなくサービス貿易・知的財産権も対象とし、拘束力ある紛争解決機能を持ちます。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>FTAとEPAの違いとして正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q1',0,1)">①FTAは多国間協定、EPAは2国間協定である</button>
+        <button class="uqc" onclick="ansUQ('u4q1',1,1)">②FTAは関税撤廃が中心、EPAは関税撤廃に加え投資・人の移動なども含む広い協定</button>
+        <button class="uqc" onclick="ansUQ('u4q1',2,1)">③EPAはWTOの枠組みの中で認められない協定</button>
+        <button class="uqc" onclick="ansUQ('u4q1',3,1)">④FTAは発展途上国のみを対象とした特恵制度</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>FTA（自由貿易協定）は主に関税撤廃・削減が中心。EPA（経済連携協定）はFTAの内容に加え、投資ルール・人の移動・知的財産など幅広い経済連携を含む、より包括的な協定です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>GATT体制の下でのラウンドに関する記述として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q2',0,3)">①ケネディラウンドでは農業・サービス貿易・知的財産権が交渉対象となった</button>
+        <button class="uqc" onclick="ansUQ('u4q2',1,3)">②東京ラウンドでWTOの設立が合意された</button>
+        <button class="uqc" onclick="ansUQ('u4q2',2,3)">③ウルグアイラウンドでは工業製品の関税を約35%一括引き下げた</button>
+        <button class="uqc" onclick="ansUQ('u4q2',3,3)">④WTOはウルグアイラウンドの合意を受けて設立された国際機関である</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q2"><strong>正解:④</strong><br>①はウルグアイラウンドの内容。②WTO設立合意はウルグアイラウンド。③工業製品35%引き下げはケネディラウンドの内容。④正解。WTOはウルグアイラウンドの合意を受けて1995年に設立されました。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u4',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u4')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u4"></div>
+  </div>
+</div>
+
+</div><!-- end vRead -->
+
+<!-- ========== 過去問 ========== -->
+<div id="vKakomon" class="view">
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習（国際経済体制）</div>
+  <div class="s-body">
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ①</div>
+      <div class="kq-q">問1．第二次大戦後の国際通貨・貿易体制に関連する記述として正しいものを選べ。</div>
+      <div class="kq-choices" id="kr1">
+        <button class="kqc" onclick="ansKakomon(1,0)">①ブレトンウッズ協定に基づいて、戦後ドルを基軸通貨とする変動為替相場制が採られた</button>
+        <button class="kqc" onclick="ansKakomon(1,1)">②関税の引き下げや貿易制限の撤廃を目的としIMFが発足した</button>
+        <button class="kqc" onclick="ansKakomon(1,2)">③2000年代初めに、中国はWTOに加盟し、輸入関税率の引き下げ、非関税障壁の撤廃などの措置をとることになった</button>
+        <button class="kqc" onclick="ansKakomon(1,3)">④GATTは、為替の自由化と為替相場の安定のために設立された</button>
+      </div>
+      <div class="kq-explain" id="ke1">③正解。中国は2001年にWTOに加盟しました。①ブレトンウッズ協定は変動相場制ではなく固定相場制です。②IMFの目的は為替安定・短期融資であり、関税引き下げはGATTの目的です。④GATTは貿易自由化のための協定で、為替は対象外です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ②</div>
+      <div class="kq-q">問2．自由貿易をめぐる政策についての説明として最も適当なものを選べ。</div>
+      <div class="kq-choices" id="kr2">
+        <button class="kqc" onclick="ansKakomon(2,0)">①GATTの基本原則とは、自由貿易主義・無差別最恵国待遇主義・二国間主義の三原則をいう</button>
+        <button class="kqc" onclick="ansKakomon(2,1)">②ケネディラウンドでは、農業やサービス貿易、知的財産権にも交渉対象が拡大された</button>
+        <button class="kqc" onclick="ansKakomon(2,2)">③東京ラウンドでは、工業製品の関税を一括して引き下げる方式が初めて提案された</button>
+        <button class="kqc" onclick="ansKakomon(2,3)">④WTOは、ウルグアイラウンドでの合意を受け、GATTを発展させて設立された国際機関である</button>
+      </div>
+      <div class="kq-explain" id="ke2">④正解。①GATTの三原則は「自由・無差別・多角」であり、二国間主義でなく多角主義です。②農業・サービス貿易・知的財産権はウルグアイラウンドの対象です。③工業製品の関税一括引き下げ方式が初めて採用されたのはケネディラウンドです。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ③</div>
+      <div class="kq-q">問3．戦後国際経済体制に関連する次の出来事を年代順に並べたとき、正しいものはどれか。<br>ア：ニクソン大統領が金とドルの交換停止を宣言した<br>イ：プラザ合意でG5がドル安誘導に合意した<br>ウ：ブレトンウッズ協定が締結された<br>エ：各国が変動相場制に移行した</div>
+      <div class="kq-choices" id="kr3">
+        <button class="kqc" onclick="ansKakomon(3,0)">①ア→ウ→エ→イ</button>
+        <button class="kqc" onclick="ansKakomon(3,1)">②ウ→ア→エ→イ</button>
+        <button class="kqc" onclick="ansKakomon(3,2)">③ウ→イ→ア→エ</button>
+        <button class="kqc" onclick="ansKakomon(3,3)">④ア→エ→ウ→イ</button>
+      </div>
+      <div class="kq-explain" id="ke3">②正解。ウ：ブレトンウッズ協定（1944年）→ア：ニクソンショック（1971年）→エ：変動相場制移行（1973年）→イ：プラザ合意（1985年）の順です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ④</div>
+      <div class="kq-q">問4．GATTの原則の例外として認められている「セーフガード（緊急輸入制限）」の説明として正しいものはどれか。</div>
+      <div class="kq-choices" id="kr4">
+        <button class="kqc" onclick="ansKakomon(4,0)">①発展途上国の輸出品を先進国が低関税で優遇する制度</button>
+        <button class="kqc" onclick="ansKakomon(4,1)">②特定商品の輸入が急増し、国内産業に重大な損害が生じるおそれがある場合、一時的に輸入制限すること</button>
+        <button class="kqc" onclick="ansKakomon(4,2)">③外国製品に国内製品と同様の税負担を課すこと</button>
+        <button class="kqc" onclick="ansKakomon(4,3)">④2か国間で関税を撤廃する二国間協定のこと</button>
+      </div>
+      <div class="kq-explain" id="ke4">②正解。セーフガードは輸入急増による国内産業保護のための一時的輸入制限措置です。①は特恵関税、③は内国民待遇、④はFTAの説明です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑤</div>
+      <div class="kq-q">問5．IMFとその関連する仕組みについての記述として正しいものはどれか。</div>
+      <div class="kq-choices" id="kr5">
+        <button class="kqc" onclick="ansKakomon(5,0)">①IMFは関税引き下げを目的として1947年に設立された</button>
+        <button class="kqc" onclick="ansKakomon(5,1)">②IMFは国際収支赤字国に対して長期融資を行う機関である</button>
+        <button class="kqc" onclick="ansKakomon(5,2)">③IMFは国際収支赤字国への短期融資と為替制限の禁止を定めた</button>
+        <button class="kqc" onclick="ansKakomon(5,3)">④IMFは発展途上国への社会資本整備を目的として設立された</button>
+      </div>
+      <div class="kq-explain" id="ke5">③正解。IMFは為替制限を禁止し、外貨不足に陥った国際収支赤字国に短期融資を行います。①関税引き下げはGATTの目的です。②長期融資はIBRD（世界銀行）の役割です。④社会資本整備はIBRDの機能です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑥</div>
+      <div class="kq-q">問6．1971年のニクソンショック（ドルショック）について正しいものはどれか。</div>
+      <div class="kq-choices" id="kr6">
+        <button class="kqc" onclick="ansKakomon(6,0)">①ニクソン大統領がドルの変動相場制移行を宣言した</button>
+        <button class="kqc" onclick="ansKakomon(6,1)">②ニクソン大統領が金とドルの交換停止を宣言し、ブレトンウッズ体制が崩壊した</button>
+        <button class="kqc" onclick="ansKakomon(6,2)">③ニクソン大統領がSDRをドルに代わる基軸通貨とすることを宣言した</button>
+        <button class="kqc" onclick="ansKakomon(6,3)">④ニクソン大統領がスミソニアン協定に署名し固定相場制を維持した</button>
+      </div>
+      <div class="kq-explain" id="ke6">②正解。ニクソンショック（1971年）はニクソン大統領が金とドルの交換停止を宣言したことで、金ドル本位制に基づくブレトンウッズ体制が崩壊しました。スミソニアン協定はその後固定相場制の維持を試みた協定ですが失敗しました。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑦</div>
+      <div class="kq-q">問7．GATTからWTOへの発展に関する記述として正しいものはどれか。</div>
+      <div class="kq-choices" id="kr7">
+        <button class="kqc" onclick="ansKakomon(7,0)">①GATTは常設の国際機関であったが、WTOは条約にとどまっている</button>
+        <button class="kqc" onclick="ansKakomon(7,1)">②WTOはケネディラウンドの合意を受けて設立された</button>
+        <button class="kqc" onclick="ansKakomon(7,2)">③WTOはモノの貿易のみを対象としており、サービス貿易は対象外である</button>
+        <button class="kqc" onclick="ansKakomon(7,3)">④WTOはウルグアイラウンドの合意を受けて1995年に設立され、サービス貿易・知的財産権も対象となった</button>
+      </div>
+      <div class="kq-explain" id="ke7">④正解。WTO（1995年設立）はウルグアイラウンドの合意を受け、GATTを発展させた常設の国際機関です。モノの貿易に加えサービス貿易・知的財産権も対象とし、拘束力ある紛争解決機能を持ちます。</div>
+    </div>
+
+  </div>
+</div>
+</div><!-- end vKakomon -->
+
+<script>
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+var _selChip=null,_selUnit=null;
+function startUnitChallenge(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{b.classList.remove('show','filled','wrong','correct');b.textContent='　　　　';});
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>c.classList.remove('used','selected'));
+  _selChip=null;_selUnit=null;
+  document.getElementById('msg-'+u).textContent='語群からチップを選んでください。';
+}
+function selectChip(el,u){
+  if(el.classList.contains('used')) return;
+  if(_selChip) _selChip.classList.remove('selected');
+  _selChip=el;_selUnit=u;el.classList.add('selected');
+}
+function fillBlank(el){
+  if(!_selChip||_selUnit!==getUnit(el)) return;
+  el.textContent=_selChip.textContent;
+  el.classList.add('filled');el.classList.remove('show');
+  _selChip.classList.add('used');_selChip.classList.remove('selected');
+  _selChip=null;_selUnit=null;
+}
+function getUnit(el){
+  let p=el.closest('[id^="body-"]');
+  return p?p.id.replace('body-',''):null;
+}
+function checkUnit(u){
+  const body=document.getElementById('body-'+u);
+  let ok=0,ng=0;
+  body.querySelectorAll('.blank').forEach(b=>{
+    const ans=b.dataset.ans;
+    if(b.classList.contains('show')){ng++;}
+    else{
+      if(b.textContent.trim()===ans){b.classList.add('correct');b.classList.remove('wrong','filled');ok++;}
+      else{b.classList.add('wrong');b.classList.remove('correct','filled');ng++;}
+    }
+  });
+  const msg=document.getElementById('msg-'+u);
+  if(ng===0){msg.textContent='🎉 全問正解！素晴らしい！';msg.style.color='var(--green)';launchConfetti();}
+  else{msg.textContent=`${ok+ng}問中 ${ok}問正解 / ${ng}問不正解`;msg.style.color='var(--red)';}
+}
+function hintUnit(u){
+  const body=document.getElementById('body-'+u);
+  let shown=false;
+  body.querySelectorAll('.blank').forEach(b=>{
+    if(!shown&&!b.classList.contains('correct')){
+      if(b.classList.contains('show')){b.classList.remove('show');b.classList.add('filled');}
+      b.textContent=b.dataset.ans[0]+'…';shown=true;
+    }
+  });
+}
+function retryUnit(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{
+    b.textContent=b.dataset.ans;b.classList.add('show');b.classList.remove('filled','wrong','correct');
+  });
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>c.classList.remove('used','selected'));
+  _selChip=null;_selUnit=null;
+  document.getElementById('msg-'+u).textContent='';
+}
+function ansUQ(qid,chosen,correct){
+  document.querySelectorAll(`[onclick*="'${qid}'"]`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  const ex=document.getElementById('uqex-'+qid);
+  if(ex) ex.classList.add('show');
+}
+function judgeUnitQuiz(u,total){
+  let answered=new Set();
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{
+    if(b.classList.contains('ok')||b.classList.contains('ng')){
+      const m=b.getAttribute('onclick').match(/'([^']+)',\d+,\d+/);
+      if(m) answered.add(m[1]);
+    }
+  });
+  let correct=0;
+  answered.forEach(qid=>{
+    const okBtn=document.querySelector(`[onclick*="'${qid}'"].ok`);
+    if(okBtn){const m=okBtn.getAttribute('onclick').match(/'[^']+',(\d+),(\d+)/);if(m&&m[1]===m[2]) correct++;}
+  });
+  document.getElementById('uqr-'+u).textContent=`${total}問中 ${correct}問正解`;
+}
+function resetUnitQuiz(u){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.classList.remove('ok','ng');b.disabled=false;});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('show'));
+  document.getElementById('uqr-'+u).textContent='';
+}
+const correctMap={1:2,2:3,3:1,4:1,5:2,6:1,7:3};
+function ansKakomon(n,chosen){
+  const correct=correctMap[n];
+  document.querySelectorAll(`#kr${n} .kqc`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  document.getElementById('ke'+n).classList.add('show');
+}
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const pieces=Array.from({length:120},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,
+    r:Math.random()*6+3,c:`hsl(${Math.random()*360},90%,60%)`,
+    vx:(Math.random()-.5)*3,vy:Math.random()*4+2,rot:Math.random()*360,vr:(Math.random()-.5)*6
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+      ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    });
+    if(++frame<220) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>

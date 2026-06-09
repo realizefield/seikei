@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉘ 景気変動と戦後日本の経済</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont p:last-child{margin-bottom:0}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.note-box{font-size:.83em;color:var(--muted);margin-top:9px;padding:8px 13px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.7}
+.formula-box{background:var(--drop);border:2px solid var(--gold);border-radius:6px;padding:10px 16px;margin:10px 0;font-weight:700;font-size:.93em;line-height:2;text-align:center}
+/* 計算練習ボックス */
+.calc-box{background:#f8f9ff;border:2px solid var(--blue);border-radius:8px;padding:14px 16px;margin:14px 0}
+.calc-box-title{font-size:.82em;font-weight:700;color:var(--blue);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.calc-table{width:100%;border-collapse:collapse;font-size:.84em;margin:8px 0 12px}
+.calc-table th{background:var(--blue);color:#fff;padding:6px 10px;text-align:center}
+.calc-table td{border:1px solid var(--border);padding:6px 10px;text-align:center}
+.calc-answer{background:#fffbe6;border:1px dashed var(--gold);border-radius:6px;padding:8px 12px;font-size:.85em;margin-top:8px}
+.calc-answer.hidden{display:none}
+.btn-calc-show{font-family:inherit;font-size:.8em;font-weight:700;background:var(--orange);color:#fff;border:none;border-radius:6px;padding:6px 16px;cursor:pointer;margin-top:8px}
+.btn-calc-show:hover{opacity:.85}
+/* 年表タイムライン */
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tl-item{background:#e8f4fd;border:2px solid var(--blue);border-radius:8px;padding:6px 12px;font-size:.82em;font-weight:700;text-align:center;min-width:90px}
+.tl-item .tl-year{font-size:.75em;color:var(--muted);font-weight:400}
+/* unit-wb */
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉘ 景気変動と戦後日本の経済</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== 単元1: 景気変動の4局面・4つの波 ===== -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">景気変動の局面と周期</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">4局面</div>
+      <div class="pcont">
+        <p>資本主義経済には好景気・不景気などの<strong>景気変動</strong>が繰り返し起こります。</p>
+        <p><strong>好況</strong> → <span class="blank show" data-ans="後退">後退</span> → <span class="blank show" data-ans="不況">不況</span> → <span class="blank show" data-ans="回復">回復</span> の4つの局面を繰り返します。</p>
+        <p>特に急激な不況を<span class="blank show" data-ans="恐慌">恐慌</span>といいます。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">4つの波</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>名前</th><th>周期</th><th>要因</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="キチン">キチン</span>の波</td><td>3〜4年</td><td>モデルチェンジに伴う<span class="blank show" data-ans="在庫">在庫</span>投資の増減</td></tr>
+            <tr><td><span class="blank show" data-ans="ジュグラー">ジュグラー</span>の波</td><td>8〜10年</td><td>工場の機械の買い替えなど<span class="blank show" data-ans="設備">設備</span>投資の増減</td></tr>
+            <tr><td><span class="blank show" data-ans="クズネッツ">クズネッツ</span>の波</td><td>15〜25年</td><td>住宅の建て替えなど建設投資の増減</td></tr>
+            <tr><td><span class="blank show" data-ans="コンドラチェフ">コンドラチェフ</span>の波</td><td>50〜60年</td><td>新しい技術革新や戦争</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box">【暗記法】景気変動に　気　しゅく　こと　→　キチン・ジュグラー・コンドラチェフ</div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">ペティーの法則</div>
+      <div class="pcont">
+        <p>経済発展とともに就業人口が第一次→第二次→第三次産業へと移行していくことを「<strong>産業構造の<span class="blank show" data-ans="高度化">高度化</span></strong>」、<span class="blank show" data-ans="ペティークラーク">ペティークラーク</span>の法則といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1">
+        <button class="chip" onclick="selChip(this,'u1')">後退</button>
+        <button class="chip" onclick="selChip(this,'u1')">不況</button>
+        <button class="chip" onclick="selChip(this,'u1')">回復</button>
+        <button class="chip" onclick="selChip(this,'u1')">恐慌</button>
+        <button class="chip" onclick="selChip(this,'u1')">キチン</button>
+        <button class="chip" onclick="selChip(this,'u1')">在庫</button>
+        <button class="chip" onclick="selChip(this,'u1')">ジュグラー</button>
+        <button class="chip" onclick="selChip(this,'u1')">設備</button>
+        <button class="chip" onclick="selChip(this,'u1')">クズネッツ</button>
+        <button class="chip" onclick="selChip(this,'u1')">コンドラチェフ</button>
+        <button class="chip" onclick="selChip(this,'u1')">高度化</button>
+        <button class="chip" onclick="selChip(this,'u1')">ペティークラーク</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>景気変動の4局面を正しい順に並べたものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,1)">① 好況→不況→後退→回復</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,1)">② 好況→後退→不況→回復</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,1)">③ 好況→回復→不況→後退</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,1)">④ 好況→不況→回復→後退</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解：②</strong><br>景気変動は「好況→後退→不況→回復」の4局面を繰り返す。特に急激な不況を恐慌という。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>周期50〜60年で技術革新が要因とされる景気の波を選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,3)">① キチンの波</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,3)">② ジュグラーの波</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,3)">③ クズネッツの波</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,3)">④ コンドラチェフの波</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解：④</strong><br>コンドラチェフの波は50〜60年周期で技術革新や戦争が要因。キチン3〜4年（在庫）、ジュグラー8〜10年（設備）、クズネッツ15〜25年（建設）。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>ペティークラークの法則の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q2',0,1)">① 経済成長に伴い物価が上昇するという法則。</button>
+          <button class="uqc" onclick="ansUQ('u1q2',1,1)">② 経済発展とともに就業人口が第一次から第二次、第三次産業へ移行するという法則。</button>
+          <button class="uqc" onclick="ansUQ('u1q2',2,1)">③ 景気変動は一定の周期で繰り返されるという法則。</button>
+          <button class="uqc" onclick="ansUQ('u1q2',3,1)">④ 財政支出を増やすと消費が増加するという法則。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q2"><strong>正解：②</strong><br>ペティークラークの法則（産業構造の高度化）は、経済発展とともに就業人口が第一次→第二次→第三次産業へ移行することを示す。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u1',3)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u1',3)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u1" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元2: 名目・実質経済成長率 ===== -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">名目経済成長率と実質経済成長率</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">2つの成長率</div>
+      <div class="pcont">
+        <p>①<strong><span class="blank show" data-ans="名目">名目</span>経済成長率</strong>……物価の変動を<strong>考慮しない</strong>経済成長率</p>
+        <div class="formula-box">名目成長率（%）＝ <u>今年のGDP − 昨年のGDP</u> × 100<br><span style="padding-left:6em">昨年のGDP</span></div>
+        <p>②<strong><span class="blank show" data-ans="実質">実質</span>経済成長率</strong>……物価の変動を<strong>考慮する</strong>経済成長率</p>
+        <div class="formula-box">実質成長率（%）＝ <u>今年の実質GDP − 昨年の実質GDP</u> × 100<br><span style="padding-left:6em">昨年の実質GDP</span></div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">GDPデフレーター</div>
+      <div class="pcont">
+        <p>実質GDPは「名目GDP ÷ <span class="blank show" data-ans="GDPデフレーター">GDPデフレーター</span> × 100」で求めます。</p>
+        <p><strong>GDPデフレーター</strong>とは、前年の物価を100として今年の物価を百分率で表したものです。</p>
+        <div class="note-box">物価が上昇した場合（デフレーター＞100）→ 実質GDP ＜ 名目GDP<br>物価が下落した場合（デフレーター＜100）→ 実質GDP ＞ 名目GDP</div>
+      </div>
+    </div>
+
+    <!-- 例題 -->
+    <div class="person-row">
+      <div class="pbadge orange">例題</div>
+      <div class="pcont">
+        <p>昨年度のGDP <strong>120兆円</strong>、今年のGDPが <strong>160兆円</strong>。物価上昇率が <strong>15%</strong> のとき、名目経済成長率・実質経済成長率をそれぞれ求めよ。</p>
+        <div class="calc-answer">
+          <strong>【解答】</strong><br>
+          名目成長率 ＝ (160−120)÷120×100 ＝ <strong>33.3%</strong><br>
+          GDPデフレーター＝115（前年100に対して15%上昇）<br>
+          今年の実質GDP ＝ 160 × (100÷115) ≒ <strong>139兆円</strong><br>
+          実質成長率 ＝ (139−120)÷120×100 ≒ <strong>15.8%</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算練習3問 -->
+    <div class="person-row">
+      <div class="pbadge green">練習①</div>
+      <div class="pcont">
+        <p>次の場合の名目・実質経済成長率を求めよ。</p>
+        <table class="calc-table">
+          <tr><th></th><th>名目GDP</th><th>GDPデフレーター</th></tr>
+          <tr><td>前年</td><td>7500億ドル</td><td>100</td></tr>
+          <tr><td>今年</td><td>8400億ドル</td><td>105</td></tr>
+        </table>
+        <button class="btn-calc-show" onclick="toggleCalc('calc1')">解答を表示</button>
+        <div class="calc-answer hidden" id="calc1">
+          名目成長率 ＝ (8400−7500)÷7500×100 ＝ <strong>12.0%</strong><br>
+          今年の実質GDP ＝ 8400×(100÷105) ≒ 8000億ドル<br>
+          前年の実質GDP ＝ 7500×(100÷100) ＝ 7500億ドル<br>
+          実質成長率 ＝ (8000−7500)÷7500×100 ≒ <strong>6.7%</strong>
+        </div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">練習②</div>
+      <div class="pcont">
+        <p>次の場合の名目・実質経済成長率を求めよ。</p>
+        <table class="calc-table">
+          <tr><th></th><th>名目GDP</th><th>GDPデフレーター</th></tr>
+          <tr><td>前年</td><td>400兆円</td><td>100</td></tr>
+          <tr><td>今年</td><td>420兆円</td><td>110</td></tr>
+        </table>
+        <button class="btn-calc-show" onclick="toggleCalc('calc2')">解答を表示</button>
+        <div class="calc-answer hidden" id="calc2">
+          名目成長率 ＝ (420−400)÷400×100 ＝ <strong>5.0%</strong><br>
+          今年の実質GDP ＝ 420×(100÷110) ≒ 381.8兆円<br>
+          前年の実質GDP ＝ 400×(100÷100) ＝ 400兆円<br>
+          実質成長率 ＝ (381.8−400)÷400×100 ≒ <strong>−4.5%</strong>（マイナス成長）<br>
+          <span style="font-size:.85em;color:var(--red)">▶ 名目成長率はプラスでも物価が大きく上昇すると実質成長率はマイナスになる場合がある。</span>
+        </div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">練習③</div>
+      <div class="pcont">
+        <p>次の場合の名目・実質経済成長率を求めよ。</p>
+        <table class="calc-table">
+          <tr><th></th><th>名目GDP</th><th>GDPデフレーター</th></tr>
+          <tr><td>前年</td><td>500兆円</td><td>100</td></tr>
+          <tr><td>今年</td><td>500兆円</td><td>95</td></tr>
+        </table>
+        <button class="btn-calc-show" onclick="toggleCalc('calc3')">解答を表示</button>
+        <div class="calc-answer hidden" id="calc3">
+          名目成長率 ＝ (500−500)÷500×100 ＝ <strong>0%</strong><br>
+          今年の実質GDP ＝ 500×(100÷95) ≒ 526.3兆円<br>
+          前年の実質GDP ＝ 500兆円<br>
+          実質成長率 ＝ (526.3−500)÷500×100 ≒ <strong>5.3%</strong><br>
+          <span style="font-size:.85em;color:var(--blue)">▶ 名目成長率がゼロでも物価が下落（デフレ）すると実質成長率はプラスになる。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2">
+        <button class="chip" onclick="selChip(this,'u2')">名目</button>
+        <button class="chip" onclick="selChip(this,'u2')">実質</button>
+        <button class="chip" onclick="selChip(this,'u2')">GDPデフレーター</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>名目GDPが前年比10%増加し、GDPデフレーターが110（前年100）のとき、実質経済成長率として正しいものを選べ。<br>（前年の名目GDP：200兆円、今年の名目GDP：220兆円）</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,0)">① 0%</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,0)">② 約2.3%</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,0)">③ 10%</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,0)">④ 約−3.5%</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解：①（0%）</strong><br>今年の実質GDP＝220×(100÷110)＝200兆円。前年の実質GDP＝200兆円。実質成長率＝(200−200)÷200×100＝0%。名目10%増でも物価が10%上昇した場合、実質成長率はゼロになる。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>GDPデフレーターについての説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,1)">① 今年の物価を100として前年の物価を百分率で表したもの。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,1)">② 前年の物価を100として今年の物価を百分率で表したもの。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,1)">③ 名目GDPから実質GDPを差し引いたもの。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,1)">④ 消費者物価指数と同じもの。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解：②</strong><br>GDPデフレーターは前年の物価を100として今年の物価を百分率で表す指数。実質GDP＝名目GDP÷GDPデフレーター×100 で計算する。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>前年GDP 300兆円、今年GDP 330兆円、GDPデフレーター 100（変化なし）のとき、名目・実質成長率として正しい組み合わせを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q2',0,2)">① 名目10%、実質0%</button>
+          <button class="uqc" onclick="ansUQ('u2q2',1,2)">② 名目10%、実質5%</button>
+          <button class="uqc" onclick="ansUQ('u2q2',2,2)">③ 名目10%、実質10%</button>
+          <button class="uqc" onclick="ansUQ('u2q2',3,2)">④ 名目0%、実質10%</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q2"><strong>正解：③</strong><br>名目成長率＝(330−300)÷300×100＝10%。デフレーターが100（物価変化なし）なので実質GDP＝名目GDPと同じ。実質成長率も同様に10%。物価変化がないとき名目＝実質成長率になる。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u2',3)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u2',3)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u2" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元3: 戦後復興期 ===== -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">戦後復興期（1945〜54年）</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">三大経済民主化</div>
+      <div class="pcont">
+        <p><span class="blank show" data-ans="GHQ">GHQ</span>（連合国軍総司令部）により三大経済民主化政策が実施されました。</p>
+        <table class="gtbl">
+          <thead><tr><th>柱</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>①<span class="blank show" data-ans="労働組合">労働組合</span>の育成</td><td>労働組合法・労働関係調整法・労働基準法の制定</td></tr>
+            <tr><td>②<span class="blank show" data-ans="財閥解体">財閥解体</span></td><td><span class="blank show" data-ans="持株会社整理委員会">持株会社整理委員会</span>設立／1947年<span class="blank show" data-ans="独占禁止法">独占禁止法</span>で持株会社を禁止（1997年解禁）</td></tr>
+            <tr><td>③<span class="blank show" data-ans="農地改革">農地改革</span></td><td>1946年<span class="blank show" data-ans="自作農創設特別措置法">自作農創設特別措置法</span>で<span class="blank show" data-ans="寄生地主">寄生地主</span>制を解体</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge orange">傾斜生産方式</div>
+      <div class="pcont">
+        <p>石炭・鉄鋼・電力などの基幹産業に資金を重点融資する<span class="blank show" data-ans="傾斜生産方式">傾斜生産方式</span>を採用。<span class="blank show" data-ans="復興金融金庫">復興金融金庫</span>（1947年設立）が債券を発行し日本銀行に購入させた資金で融資。急速な復興の一方でインフレが進行。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">ドッジライン</div>
+      <div class="pcont">
+        <p>インフレ抑制のため1948年<strong>経済安定九原則</strong>が指示され、1949年銀行家<span class="blank show" data-ans="ドッジ">ドッジ</span>が来日し実施した政策：</p>
+        <p>①<span class="blank show" data-ans="復興金融金庫">復興金融金庫</span>の廃止　②<span class="blank show" data-ans="赤字">赤字</span>国債発行の禁止　③単一為替レート <strong>1ドル＝<span class="blank show" data-ans="360">360</span>円</strong></p>
+        <p>→インフレは収束したがデフレ不況（<span class="blank show" data-ans="ドッジ安定恐慌">ドッジ安定恐慌</span>）が発生。</p>
+        <p>同時に財務学者<span class="blank show" data-ans="シャウプ">シャウプ</span>勧告により<span class="blank show" data-ans="直接">直接</span>税中心の税制が確立。</p>
+        <p>1950年<strong>朝鮮戦争</strong>により軍需物資を日本が調達→<span class="blank show" data-ans="特需景気">特需景気</span>で戦前の生産水準を回復。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3">
+        <button class="chip" onclick="selChip(this,'u3')">GHQ</button>
+        <button class="chip" onclick="selChip(this,'u3')">労働組合</button>
+        <button class="chip" onclick="selChip(this,'u3')">財閥解体</button>
+        <button class="chip" onclick="selChip(this,'u3')">持株会社整理委員会</button>
+        <button class="chip" onclick="selChip(this,'u3')">独占禁止法</button>
+        <button class="chip" onclick="selChip(this,'u3')">農地改革</button>
+        <button class="chip" onclick="selChip(this,'u3')">自作農創設特別措置法</button>
+        <button class="chip" onclick="selChip(this,'u3')">寄生地主</button>
+        <button class="chip" onclick="selChip(this,'u3')">傾斜生産方式</button>
+        <button class="chip" onclick="selChip(this,'u3')">復興金融金庫</button>
+        <button class="chip" onclick="selChip(this,'u3')">ドッジ</button>
+        <button class="chip" onclick="selChip(this,'u3')">復興金融金庫</button>
+        <button class="chip" onclick="selChip(this,'u3')">赤字</button>
+        <button class="chip" onclick="selChip(this,'u3')">360</button>
+        <button class="chip" onclick="selChip(this,'u3')">ドッジ安定恐慌</button>
+        <button class="chip" onclick="selChip(this,'u3')">シャウプ</button>
+        <button class="chip" onclick="selChip(this,'u3')">直接</button>
+        <button class="chip" onclick="selChip(this,'u3')">特需景気</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>GHQが行った三大経済民主化政策の組み合わせとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,2)">① 傾斜生産方式・財閥解体・農地改革</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,2)">② 労働組合の育成・財閥解体・ドッジライン</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ 労働組合の育成・財閥解体・農地改革</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,2)">④ 財閥解体・農地改革・傾斜生産方式</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解：③</strong><br>三大経済民主化政策は「①労働組合の育成②財閥解体③農地改革」。傾斜生産方式は日本政府の政策、ドッジラインは別の政策。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>ドッジラインの内容として誤っているものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,0)">① 復興金融金庫の廃止</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,0)">② 赤字国債発行の禁止</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,0)">③ 傾斜生産方式の拡大</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,0)">④ 単一為替レート1ドル＝360円の設定</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解：③</strong><br>③が誤り。ドッジラインは復興金融金庫の廃止・赤字国債禁止・360円固定相場など。傾斜生産方式はドッジライン以前に実施され、ドッジラインで縮小・廃止された。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u3',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u3',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u3" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元4: 高度経済成長期 ===== -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">高度経済成長期（1955〜1973年）</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">神武景気</div>
+      <div class="pcont">
+        <p><strong>神武景気</strong>（1954〜57年）：経済白書に「もはや<span class="blank show" data-ans="戦後ではない">戦後ではない</span>」と記されました。</p>
+        <p><span class="blank show" data-ans="三種の神器">三種の神器</span>（冷蔵庫・洗濯機・白黒テレビ）と呼ばれる<span class="blank show" data-ans="耐久消費財">耐久消費財</span>ブームが起こりました。</p>
+        <p>→ <strong>なべ底不況</strong>（1957〜58年）：国際収支悪化・設備過剰で急冷。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">岩戸景気</div>
+      <div class="pcont">
+        <p><strong>岩戸景気</strong>（1958〜61年）：公定歩合の引き下げで融資活発化。経済白書に「投資が<span class="blank show" data-ans="投資を呼ぶ">投資を呼ぶ</span>」と表現されました。</p>
+        <p>スーパーマーケットなど大型店舗の出現による<span class="blank show" data-ans="流通革命">流通革命</span>が起きました。</p>
+        <p>池田勇人首相による<span class="blank show" data-ans="所得倍増計画">所得倍増計画</span>で経済発展。しかし輸入急増→<strong>国際収支の天井</strong>で景気後退。</p>
+        <p>→ <strong>37年不況</strong>（1962年）：内需依存型の好景気が国際収支悪化を招く構造。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">オリンピック景気</div>
+      <div class="pcont">
+        <p><strong>オリンピック景気</strong>（1962〜64年）：<span class="blank show" data-ans="東京オリンピック">東京オリンピック</span>に向けた東海道新幹線・首都高速などのインフラ整備と建設需要拡大。</p>
+        <p>→ <strong>証券不況</strong>：建設需要終了で企業倒産。金融政策だけでは改善せず、1965年戦後初の<span class="blank show" data-ans="建設">建設</span>国債を発行。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">いざなぎ景気</div>
+      <div class="pcont">
+        <p><strong>いざなぎ景気</strong>（1965〜70年）：1965年の国債発行後に景気回復。日本のGNPは<strong>世界2位</strong>に。</p>
+        <p><span class="blank show" data-ans="3C">3C</span>（新三種の神器）と呼ばれたクーラー・車・カラーテレビが普及しました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4">
+        <button class="chip" onclick="selChip(this,'u4')">戦後ではない</button>
+        <button class="chip" onclick="selChip(this,'u4')">三種の神器</button>
+        <button class="chip" onclick="selChip(this,'u4')">耐久消費財</button>
+        <button class="chip" onclick="selChip(this,'u4')">投資を呼ぶ</button>
+        <button class="chip" onclick="selChip(this,'u4')">流通革命</button>
+        <button class="chip" onclick="selChip(this,'u4')">所得倍増計画</button>
+        <button class="chip" onclick="selChip(this,'u4')">東京オリンピック</button>
+        <button class="chip" onclick="selChip(this,'u4')">建設</button>
+        <button class="chip" onclick="selChip(this,'u4')">3C</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>神武景気について正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,2)">① 経済白書に「投資が投資を呼ぶ」と記された。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,2)">② 東京オリンピックの建設需要が景気を牽引した。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,2)">③ 冷蔵庫・洗濯機・白黒テレビの三種の神器が普及した。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,2)">④ クーラー・車・カラーテレビの3Cが普及した。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解：③</strong><br>神武景気（1954〜57年）では三種の神器（冷蔵庫・洗濯機・白黒テレビ）の耐久消費財ブームが起こり、経済白書に「もはや戦後ではない」と記された。①は岩戸景気、②はオリンピック景気、④はいざなぎ景気。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>「国際収支の天井」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,1)">① 貿易黒字が拡大しすぎて外国から批判を受ける状況。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,1)">② 内需主導の好景気が輸入増加→国際収支悪化→景気後退を招くパターン。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,1)">③ 外貨準備高が増えすぎて円高が進む状況。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,1)">④ 国際収支が黒字になると景気が冷え込むこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解：②</strong><br>内需依存型の好景気により原材料の輸入が急増→国際収支が悪化→外貨不足→日銀が金融引き締め→景気後退、というパターンを「国際収支の天井」という。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u4',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u4',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u4" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元5: 石油危機 ===== -->
+<div class="s-card" data-unit="u5">
+  <div class="s-head-e"><div class="s-icon">5</div><div class="s-ht">石油危機とスタグフレーション（1974〜79年）</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">背景</div>
+      <div class="pcont">
+        <p>1960年代に燃料が石炭から石油・天然ガスへ変化する<span class="blank show" data-ans="エネルギー革命">エネルギー革命</span>が起こり石油需要が高まりました。</p>
+        <p>1960年産油国の利益を守るため<span class="blank show" data-ans="OPEC">OPEC</span>（石油輸出国機構）がイラン・イラク・クウェート・サウジアラビア・ベネズエラの5カ国で設立されました。</p>
+        <p>1968年アラブ系産油国のみで<span class="blank show" data-ans="OAPEC">OAPEC</span>（アラブ石油輸出国機構）が結成されました。</p>
+        <p>1971年<span class="blank show" data-ans="ニクソン">ニクソン</span>大統領がドルと金の交換停止を宣言（<span class="blank show" data-ans="ドルショック">ドルショック</span>／ニクソンショック）。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">第一次オイルショック</div>
+      <div class="pcont">
+        <p><span class="blank show" data-ans="1973">1973</span>年、<span class="blank show" data-ans="第4次中東戦争">第4次中東戦争</span>を機にOPECが<span class="blank show" data-ans="資源ナショナリズム">資源ナショナリズム</span>を掲げ原油価格を大幅引き上げ。日本では物価が急上昇し<span class="blank show" data-ans="狂乱物価">狂乱物価</span>と呼ばれました。高度経済成長が終焉しました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">第二次オイルショック</div>
+      <div class="pcont">
+        <p>1979年<span class="blank show" data-ans="イラン">イラン</span>革命によるホメイニ政権誕生で石油供給が停止。OPECが原油価格を引き上げ第二次オイルショックが発生。日本は備蓄と省エネ電化製品の開発で大きな混乱を回避。</p>
+        <p>1970年代の先進国経済は不況にもかかわらず物価高が続く<span class="blank show" data-ans="スタグフレーション">スタグフレーション</span>に陥りました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u5">
+        <button class="chip" onclick="selChip(this,'u5')">エネルギー革命</button>
+        <button class="chip" onclick="selChip(this,'u5')">OPEC</button>
+        <button class="chip" onclick="selChip(this,'u5')">OAPEC</button>
+        <button class="chip" onclick="selChip(this,'u5')">ニクソン</button>
+        <button class="chip" onclick="selChip(this,'u5')">ドルショック</button>
+        <button class="chip" onclick="selChip(this,'u5')">1973</button>
+        <button class="chip" onclick="selChip(this,'u5')">第4次中東戦争</button>
+        <button class="chip" onclick="selChip(this,'u5')">資源ナショナリズム</button>
+        <button class="chip" onclick="selChip(this,'u5')">狂乱物価</button>
+        <button class="chip" onclick="selChip(this,'u5')">イラン</button>
+        <button class="chip" onclick="selChip(this,'u5')">スタグフレーション</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u5')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u5')" style="display:none" id="ub-check-u5">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u5')" style="display:none" id="ub-hint-u5">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u5')" style="display:none" id="ub-retry-u5">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u5')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u5" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u5">
+      <div class="unit-quiz-title">📝 単元5 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>第一次オイルショックについての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q0',0,2)">① 1979年のイラン革命が引き金となった。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',1,2)">② 日本では備蓄と省エネ化により大きな混乱は起きなかった。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',2,2)">③ 1973年の第4次中東戦争を機にOPECが原油価格を大幅に引き上げた。</button>
+          <button class="uqc" onclick="ansUQ('u5q0',3,2)">④ ドルと金の交換停止が直接の原因となった。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q0"><strong>正解：③</strong><br>第一次オイルショックは1973年第4次中東戦争を機にOPECが資源ナショナリズムを掲げ原油価格を大幅引き上げたことで発生。①②は第二次オイルショックの説明。④はドルショック（1971年）。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>スタグフレーションの説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u5q1',0,2)">① 好況にもかかわらず物価が下がり続ける状態。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',1,2)">② 物価安定を保ちながら高い経済成長が続く状態。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',2,2)">③ 不況（景気停滞）にもかかわらず物価高が続く状態。</button>
+          <button class="uqc" onclick="ansUQ('u5q1',3,2)">④ 急激なデフレと失業率の低下が同時に起きる状態。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u5q1"><strong>正解：③</strong><br>スタグフレーション（Stagflation）はStagnation（景気停滞）＋Inflation（インフレ）の造語。不況なのに物価が上がり続けるというオイルショック後の先進国で見られた現象。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u5',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u5',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u5" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 過去問 ===== -->
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習 — 景気変動と戦後日本の経済</div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>景気変動に関する記述として誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① 景気変動は好況・後退・不況・回復の4局面を繰り返す。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② キチンの波は在庫投資の増減が原因で、周期は3〜4年とされる。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ ジュグラーの波は住宅建設投資の増減が原因で、周期は8〜10年とされる。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ コンドラチェフの波は技術革新が要因で、周期は50〜60年とされる。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解：③</strong><br>③誤り。ジュグラーの波（8〜10年）の要因は工場の機械買い替えなど設備投資の増減。住宅建設投資の増減が原因なのはクズネッツの波（15〜25年）。①②④はすべて正しい。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>好況期に一般的に起こる現象として誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① 設備投資の拡大</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② 資金需要の増大と金利上昇</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ 在庫の増大</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ 雇用拡大と賃金上昇</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解：③</strong><br>③誤り。好況期は商品がどんどん売れるため在庫は減少する。在庫が増大するのは不況期の特徴。①②④はいずれも好況期の典型的な現象。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>前年のGDPが400兆円、今年のGDPが440兆円、GDPデフレーターが110（前年100）のとき、実質経済成長率として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 約0%</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 約5%</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ 10%</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 約15%</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解：①（約0%）</strong><br>今年の実質GDP＝440×(100÷110)＝400兆円。前年の実質GDP＝400兆円。実質成長率＝(400−400)÷400×100＝0%。名目成長率10%でも物価が10%上昇すると実質成長率はゼロになる。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>戦後の三大経済民主化政策に関する記述として誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① 農地改革では自作農創設特別措置法により、寄生地主制が解体された。</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② 財閥解体のため持株会社整理委員会が設置され、1947年独占禁止法が制定された。</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ 傾斜生産方式により復興金融金庫が設立され、基幹産業に重点融資された。</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ 労働組合法・労働関係調整法・労働基準法が制定された。</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解：③</strong><br>③誤り。傾斜生産方式と復興金融金庫は三大経済民主化政策ではなく、日本政府が独自に行った復興政策。三大経済民主化は「労働組合の育成・財閥解体・農地改革」。①②④はすべて正しい。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>ドッジラインに関する記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① 赤字国債の発行を奨励し、財政支出を拡大した。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 単一為替レートを1ドル＝250円に設定した。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 復興金融金庫を廃止し、赤字国債発行を禁止して超均衡予算を実施した。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ シャウプ勧告と同時に、間接税中心の税制を確立した。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解：③</strong><br>③正しい。ドッジラインは復興金融金庫の廃止・赤字国債禁止・超均衡予算が柱。①誤り（赤字国債禁止）。②誤り（1ドル＝360円）。④誤り（シャウプ勧告は直接税中心）。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>高度経済成長期の景気と出来事の組み合わせとして誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① 神武景気 — 経済白書「もはや戦後ではない」・三種の神器ブーム</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② 岩戸景気 — 「投資が投資を呼ぶ」・所得倍増計画・国際収支の天井</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ オリンピック景気 — 東海道新幹線開業・1965年初の赤字国債発行</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ いざなぎ景気 — 3C普及・GNP世界2位・建設国債発行開始</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解：④</strong><br>④誤り。建設国債の発行（1965年）はいざなぎ景気の前（証券不況時）の出来事。いざなぎ景気（1965〜70年）は建設国債発行後に始まった景気回復期で、3C普及・GNP世界2位が特徴。①②③はすべて正しい組み合わせ。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>第一次オイルショックと第二次オイルショックを比較した記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)">① 第一次は1979年のイラン革命、第二次は1973年の中東戦争が引き金となった。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)">② どちらのショックも日本では深刻な混乱が生じた。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)">③ 第一次のとき日本では狂乱物価が起き高度経済成長が終わったが、第二次では省エネ対策で混乱を抑えた。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)">④ オイルショック後の先進国経済は不況と物価下落が同時に起きるデフレーションとなった。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解：③</strong><br>③正しい。第一次（1973年）は狂乱物価・高度成長終焉。第二次（1979年）は日本が備蓄と省エネ化で乗り切った。①誤り（年と原因が逆）。②誤り（第二次では大きな混乱なし）。④誤り（スタグフレーション＝不況＋インフレ）。</div>
+  </div>
+
+</div><!-- /過去問 -->
+
+</div><!-- /main -->
+
+<script>
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function selChip(chip,u){selectChip(chip,u);}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let ok=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');ok++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  document.getElementById(`ub-score-${u}`).textContent=`${ok}/${total}問正解`;
+  document.getElementById(`ub-score-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+function judgeUnitQuiz(u,total){
+  const answered=document.querySelectorAll(`#uq-${u} .uqc.correct`).length;
+  document.getElementById(`uqs-${u}`).textContent=`${answered}/${total}問正解`;
+  document.getElementById(`uqs-${u}`).style.display='inline-block';
+}
+function resetUnitQuiz(u,total){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('on'));
+  document.getElementById(`uqs-${u}`).style.display='none';
+}
+function ansKakomon(qnum,selected,el){
+  const correctMap={1:2,2:2,3:0,4:2,5:2,6:3,7:2};
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+function toggleCalc(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>

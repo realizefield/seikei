@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉝ 社会保障制度</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.05em}
+.hdr-nav{margin-left:auto;display:flex;gap:6px}
+.hdr-nav button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 10px;border-radius:5px;font-size:.75em;cursor:pointer;font-family:inherit}
+.hdr-nav button:hover{background:rgba(255,255,255,.25)}
+.view{display:none;padding:16px 12px 40px;max-width:760px;margin:0 auto}
+.view.active{display:block}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:18px;overflow:visible}
+.s-head-e{background:var(--blue);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-head-k{background:var(--red);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-body{padding:14px 14px 8px}
+.s-body p{margin-bottom:.6em}
+.blank{display:inline-block;min-width:5em;border-bottom:2px solid var(--gold);padding:0 4px;color:var(--gold);font-weight:700;cursor:pointer;transition:background .15s;vertical-align:middle;border-radius:3px 3px 0 0;font-size:.95em}
+.blank.filled{background:var(--drop);color:var(--ink);border-bottom-color:var(--green)}
+.blank.wrong{background:#fde8e8;color:var(--red);border-bottom-color:var(--red)}
+.blank.correct{background:#e8fde8;color:var(--green);border-bottom-color:var(--green)}
+.chip-area{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-top:1px dashed var(--border);background:#fafaf7;border-radius:0 0 9px 9px}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:3px 11px;font-size:.82em;cursor:pointer;transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--gold);background:var(--drop)}
+.chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}
+.chip.selected{background:var(--gold2);border-color:var(--gold);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 12px}
+.btn-s{border:none;border-radius:7px;padding:6px 14px;font-size:.82em;font-family:inherit;cursor:pointer;font-weight:700;transition:opacity .15s}
+.btn-s:hover{opacity:.8}
+.btn-start{background:var(--blue);color:#fff}
+.btn-check{background:var(--green);color:#fff}
+.btn-hint{background:var(--gold);color:#fff}
+.btn-retry{background:var(--muted);color:#fff}
+.challenge-msg{font-size:.85em;padding:4px 14px 8px;min-height:1.5em;color:var(--green);font-weight:700}
+.tip{position:relative;display:inline-block;border-bottom:1.5px dotted var(--blue);color:var(--blue);cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1a2a4a;color:#fff;font-size:.75em;padding:5px 9px;border-radius:6px;white-space:pre-wrap;max-width:220px;min-width:120px;line-height:1.5;z-index:10000;opacity:0;pointer-events:none;transition:opacity .18s;text-align:left}
+.tip:hover::after{opacity:1}
+.unit-quiz{margin:10px 14px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fafaf7}
+.unit-quiz-title{background:#e8eef8;padding:7px 12px;font-weight:700;font-size:.85em;border-radius:7px 7px 0 0;color:var(--blue)}
+.unit-quiz-q{padding:10px 12px 4px}
+.unit-quiz-qt{font-size:.88em;margin-bottom:6px;font-weight:700}
+.unit-quiz-num{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:.82em;margin-right:5px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.uqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.uqc:hover:not(:disabled){border-color:var(--blue);background:#eef2fa}
+.uqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.uqc.ng{background:#fde8e8;border-color:var(--red)}
+.uqc:disabled{cursor:default}
+.uqc-explain{font-size:.82em;color:var(--ink);background:#f0f4ff;border-left:3px solid var(--blue);padding:6px 10px;margin:2px 0 6px;border-radius:0 5px 5px 0;display:none}
+.uqc-explain.show{display:block}
+.unit-quiz-ctrl{padding:6px 12px 10px;display:flex;gap:6px}
+.btn-uq{border:none;border-radius:6px;padding:5px 13px;font-size:.8em;font-family:inherit;cursor:pointer;font-weight:700}
+.btn-uq-judge{background:var(--blue);color:#fff}
+.btn-uq-reset{background:var(--muted);color:#fff}
+.uq-result{font-size:.85em;padding:2px 12px 8px;font-weight:700;min-height:1.4em}
+.kq-block{margin-bottom:14px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.kq-head{padding:6px 12px;font-size:.82em;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border)}
+.kq-q{padding:10px 12px 6px;font-size:.88em;font-weight:700}
+.kq-choices{display:flex;flex-direction:column;gap:4px;padding:0 12px 10px}
+.kqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.kqc:hover:not(:disabled){border-color:var(--red);background:#fef5f5}
+.kqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.kqc.ng{background:#fde8e8;border-color:var(--red)}
+.kqc:disabled{cursor:default}
+.kq-explain{font-size:.82em;color:var(--ink);background:#fff8f8;border-left:3px solid var(--red);padding:6px 10px;margin:0 12px 8px;border-radius:0 5px 5px 0;display:none}
+.kq-explain.show{display:block}
+.gtbl{width:100%;border-collapse:collapse;font-size:.85em;margin:.5em 0}
+.gtbl th{background:var(--blue);color:#fff;padding:5px 8px;text-align:center;font-weight:700}
+.gtbl td{border:1px solid var(--border);padding:5px 8px;vertical-align:top}
+.gtbl tr:nth-child(even) td{background:#f5f5f0}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.section-title{font-weight:700;font-size:1.05em;margin:14px 0 6px;color:var(--blue);border-left:4px solid var(--blue);padding-left:8px}
+.memo{background:#fffbe6;border:1px solid #e6d97a;border-radius:7px;padding:8px 12px;font-size:.85em;margin:.6em 0}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="hdr">
+  <div class="hdr-info">
+    <span class="hdr-sub">政治経済 GAMBA</span>
+    <span class="hdr-title">㉝ 社会保障制度</span>
+  </div>
+  <div class="hdr-nav">
+    <button onclick="showView('vRead')">📖 説明</button>
+    <button onclick="showView('vKakomon')">📝 過去問</button>
+  </div>
+</div>
+
+<!-- ========== 説明ビュー ========== -->
+<div id="vRead" class="view active">
+
+<!-- ① 世界の社会保障のあゆみ -->
+<div class="s-card">
+  <div class="s-head-e">① 世界の社会保障のあゆみ</div>
+  <div class="s-body" id="body-u1">
+    <p>1601年、イギリスの絶対王政のもと<span class="blank show" data-ans="エリザベス救貧法" onclick="fillBlank(this)">エリザベス救貧法</span>が制定されました。キリスト教的慈善心による貧民救済を制度化したもので、社会福祉の起源といわれています。</p>
+    <p>1880年代、ドイツの首相<span class="tip" data-tip="ドイツ統一を成し遂げた鉄血宰相。アメとムチの政策で知られる。">ビスマルク</span>は、社会主義者を弾圧する一方で、世界初の医療保険法・災害保険法・養老保険法などの<span class="blank show" data-ans="社会保障制度" onclick="fillBlank(this)">社会保障制度</span>を作りました。</p>
+    <p>1935年、アメリカの<span class="blank show" data-ans="ローズベルト大統領" onclick="fillBlank(this)">ローズベルト大統領</span>は、世界恐慌後の<span class="blank show" data-ans="ニューディール政策" onclick="fillBlank(this)">ニューディール政策</span>の一環として<span class="blank show" data-ans="連邦社会保障法" onclick="fillBlank(this)">連邦社会保障法</span>を成立させ、高齢者・失業者・遺族などに公的保険制度を適用しました。</p>
+    <p>1942年、イギリスの経済学者<span class="tip" data-tip="イギリスの経済学者。「ゆりかごから墓場まで」の福祉国家の理念を提唱。">ベバリッジ</span>が「社会保険および関連事業に関する報告書」（<span class="blank show" data-ans="ベバリッジ報告" onclick="fillBlank(this)">ベバリッジ報告</span>）をイギリス政府に提出し、「<span class="blank show" data-ans="ゆりかごから墓場まで" onclick="fillBlank(this)">ゆりかごから墓場まで</span>」をスローガンに、①給付の均一、②<span class="blank show" data-ans="ナショナル・ミニマム" onclick="fillBlank(this)">ナショナル・ミニマム</span>の達成、③全国民対象の3原則をもとに、世界初の近代的社会保障制度が確立されました。</p>
+    <p>1980年代、イギリスでは財政赤字を受け、保守党の女性首相<span class="blank show" data-ans="サッチャー" onclick="fillBlank(this)">サッチャー</span>が国営企業の民営化・財政支出削減・公的年金引き下げなどを断行しました。この政策を<span class="blank show" data-ans="サッチャリズム" onclick="fillBlank(this)">サッチャリズム</span>と呼びます。</p>
+    <p class="section-title">社会保障制度の財源方式</p>
+    <table class="gtbl">
+      <tr><th>型</th><th>財源</th><th>代表国</th></tr>
+      <tr><td><span class="blank show" data-ans="北欧型" onclick="fillBlank(this)">北欧型</span></td><td>税金で公的扶助を行う</td><td>イギリス・スウェーデン</td></tr>
+      <tr><td><span class="blank show" data-ans="大陸型" onclick="fillBlank(this)">大陸型</span></td><td>別途徴収する保険料でまかなう</td><td>フランス・ドイツ</td></tr>
+      <tr><td><span class="blank show" data-ans="中間型" onclick="fillBlank(this)">中間型</span></td><td>税金と保険料の両方</td><td>日本・アメリカ</td></tr>
+    </table>
+  </div>
+  <div class="chip-area" id="chips-u1">
+    <span class="chip" onclick="selectChip(this,'u1')">エリザベス救貧法</span>
+    <span class="chip" onclick="selectChip(this,'u1')">社会保障制度</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ローズベルト大統領</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ニューディール政策</span>
+    <span class="chip" onclick="selectChip(this,'u1')">連邦社会保障法</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ベバリッジ報告</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ゆりかごから墓場まで</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ナショナル・ミニマム</span>
+    <span class="chip" onclick="selectChip(this,'u1')">サッチャー</span>
+    <span class="chip" onclick="selectChip(this,'u1')">サッチャリズム</span>
+    <span class="chip" onclick="selectChip(this,'u1')">北欧型</span>
+    <span class="chip" onclick="selectChip(this,'u1')">大陸型</span>
+    <span class="chip" onclick="selectChip(this,'u1')">中間型</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u1')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u1')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u1')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u1')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u1"></div>
+  <div class="unit-quiz" id="uq-u1">
+    <div class="unit-quiz-title">📝 確認問題（単元①世界の社会保障のあゆみ）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>1601年にイギリスで制定された社会福祉の起源といわれる法律はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q0',0,2)">①連邦社会保障法</button>
+        <button class="uqc" onclick="ansUQ('u1q0',1,2)">②ベバリッジ報告</button>
+        <button class="uqc" onclick="ansUQ('u1q0',2,2)">③エリザベス救貧法</button>
+        <button class="uqc" onclick="ansUQ('u1q0',3,2)">④老人保健法</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>エリザベス救貧法（1601年）は、イギリスの絶対王政エリザベス1世のもとで制定された法律で、社会福祉の起源といわれています。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>「ゆりかごから墓場まで」をスローガンとした近代的社会保障制度の基礎となった報告書の作成者はだれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q1',0,1)">①ビスマルク</button>
+        <button class="uqc" onclick="ansUQ('u1q1',1,1)">②ベバリッジ</button>
+        <button class="uqc" onclick="ansUQ('u1q1',2,1)">③ローズベルト</button>
+        <button class="uqc" onclick="ansUQ('u1q1',3,1)">④サッチャー</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>イギリスの経済学者ベバリッジが1942年に「ベバリッジ報告」をまとめ、「ゆりかごから墓場まで」をスローガンとした世界初の近代的社会保障制度の基礎となりました。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>日本とアメリカが採用している社会保障制度の財源方式はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q2',0,2)">①北欧型（税金のみ）</button>
+        <button class="uqc" onclick="ansUQ('u1q2',1,2)">②大陸型（保険料のみ）</button>
+        <button class="uqc" onclick="ansUQ('u1q2',2,2)">③中間型（税金＋保険料）</button>
+        <button class="uqc" onclick="ansUQ('u1q2',3,2)">④独自型（企業負担のみ）</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q2"><strong>正解:③</strong><br>日本・アメリカは中間型（税金と保険料の両方）、イギリス・スウェーデンは北欧型（税金のみ）、フランス・ドイツは大陸型（保険料のみ）です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u1',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u1')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u1"></div>
+  </div>
+</div>
+
+<!-- ② 日本の社会保障の歴史・4つの柱 -->
+<div class="s-card">
+  <div class="s-head-e">② 日本の社会保障の歴史・4つの柱</div>
+  <div class="s-body" id="body-u2">
+    <p>1874年、<span class="blank show" data-ans="恤救規則" onclick="fillBlank(this)">恤救規則</span>が制定されました。身寄りのない困窮者に明治天皇の恩恵として米代を給付するという規則で、日本の社会保障の起源です。</p>
+    <p>1922年、工場労働者を対象とした日本初の社会保険法である<span class="blank show" data-ans="健康保険法" onclick="fillBlank(this)">健康保険法</span>が制定されました。</p>
+    <p>1946年の日本国憲法<span class="blank show" data-ans="第25条" onclick="fillBlank(this)">第25条</span>により、「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」と<span class="blank show" data-ans="生存権" onclick="fillBlank(this)">生存権</span>が保障されました。</p>
+    <p class="section-title">日本の社会保障の4つの柱</p>
+    <table class="gtbl">
+      <tr><th>柱</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="社会保険" onclick="fillBlank(this)">社会保険</span></td><td>医療保険・年金保険・雇用保険・労災保険・介護保険の5つ。強制加入が原則。</td></tr>
+      <tr><td><span class="blank show" data-ans="公的扶助" onclick="fillBlank(this)">公的扶助</span></td><td>1946年制定の<span class="blank show" data-ans="生活保護法" onclick="fillBlank(this)">生活保護法</span>。生活・医療・住宅など8分野に給付。<span class="blank show" data-ans="社会福祉事務所" onclick="fillBlank(this)">社会福祉事務所</span>に申請する。</td></tr>
+      <tr><td><span class="blank show" data-ans="社会福祉" onclick="fillBlank(this)">社会福祉</span></td><td><span class="blank show" data-ans="福祉六法" onclick="fillBlank(this)">福祉六法</span>（生活保護法・児童福祉法・身体障がい者福祉法・知的障がい者福祉法・老人福祉法・母子寡婦福祉法）</td></tr>
+      <tr><td><span class="blank show" data-ans="公衆衛生" onclick="fillBlank(this)">公衆衛生</span></td><td>疾病の予防・治療・衛生教育など。<span class="blank show" data-ans="地域保健法" onclick="fillBlank(this)">地域保健法</span>によって設置された保健所・保健センターが中心。</td></tr>
+    </table>
+  </div>
+  <div class="chip-area" id="chips-u2">
+    <span class="chip" onclick="selectChip(this,'u2')">恤救規則</span>
+    <span class="chip" onclick="selectChip(this,'u2')">健康保険法</span>
+    <span class="chip" onclick="selectChip(this,'u2')">第25条</span>
+    <span class="chip" onclick="selectChip(this,'u2')">生存権</span>
+    <span class="chip" onclick="selectChip(this,'u2')">社会保険</span>
+    <span class="chip" onclick="selectChip(this,'u2')">公的扶助</span>
+    <span class="chip" onclick="selectChip(this,'u2')">生活保護法</span>
+    <span class="chip" onclick="selectChip(this,'u2')">社会福祉事務所</span>
+    <span class="chip" onclick="selectChip(this,'u2')">社会福祉</span>
+    <span class="chip" onclick="selectChip(this,'u2')">福祉六法</span>
+    <span class="chip" onclick="selectChip(this,'u2')">公衆衛生</span>
+    <span class="chip" onclick="selectChip(this,'u2')">地域保健法</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u2')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u2')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u2')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u2')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u2"></div>
+  <div class="unit-quiz" id="uq-u2">
+    <div class="unit-quiz-title">📝 確認問題（単元②日本の社会保障の歴史・4つの柱）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>日本国憲法第25条で保障されている権利はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q0',0,1)">①勤労権</button>
+        <button class="uqc" onclick="ansUQ('u2q0',1,1)">②生存権</button>
+        <button class="uqc" onclick="ansUQ('u2q0',2,1)">③教育を受ける権利</button>
+        <button class="uqc" onclick="ansUQ('u2q0',3,1)">④団結権</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q0"><strong>正解:②</strong><br>憲法第25条は「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」と定めており、生存権を保障しています。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>日本の社会保障の4つの柱に含まれないものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q1',0,3)">①社会保険</button>
+        <button class="uqc" onclick="ansUQ('u2q1',1,3)">②公的扶助</button>
+        <button class="uqc" onclick="ansUQ('u2q1',2,3)">③社会福祉</button>
+        <button class="uqc" onclick="ansUQ('u2q1',3,3)">④社会教育</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q1"><strong>正解:④</strong><br>日本の社会保障の4つの柱は、社会保険・公的扶助・社会福祉・公衆衛生です。「社会教育」は含まれません。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>福祉六法に含まれないものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q2',0,3)">①児童福祉法</button>
+        <button class="uqc" onclick="ansUQ('u2q2',1,3)">②老人福祉法</button>
+        <button class="uqc" onclick="ansUQ('u2q2',2,3)">③身体障がい者福祉法</button>
+        <button class="uqc" onclick="ansUQ('u2q2',3,3)">④障がい者雇用促進法</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q2"><strong>正解:④</strong><br>福祉六法は、生活保護法・児童福祉法・身体障がい者福祉法・知的障がい者福祉法・老人福祉法・母子寡婦福祉法の6つです。障がい者雇用促進法は含まれません。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u2',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u2')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u2"></div>
+  </div>
+</div>
+
+<!-- ③ 社会保険の詳細・国民皆保険・後期高齢者医療 -->
+<div class="s-card">
+  <div class="s-head-e">③ 社会保険の詳細・国民皆保険</div>
+  <div class="s-body" id="body-u3">
+    <table class="gtbl">
+      <tr><th>保険</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="労災保険" onclick="fillBlank(this)">労災保険</span></td><td>保険料は全額雇用者が支払う。業務中・通勤時の事故・疾病。</td></tr>
+      <tr><td><span class="blank show" data-ans="雇用保険" onclick="fillBlank(this)">雇用保険</span></td><td>保険料は雇用者と労働者が支払う。失業時に給付。</td></tr>
+      <tr><td rowspan="3"><span class="blank show" data-ans="医療保険" onclick="fillBlank(this)">医療保険</span></td><td><span class="blank show" data-ans="健康保険" onclick="fillBlank(this)">健康保険</span>……サラリーマンなど</td></tr>
+      <tr><td><span class="blank show" data-ans="共済保険" onclick="fillBlank(this)">共済保険</span>……公務員・私学教職員など</td></tr>
+      <tr><td><span class="blank show" data-ans="国民健康保険" onclick="fillBlank(this)">国民健康保険</span>……農業従事者・自営業者など</td></tr>
+      <tr><td rowspan="2"><span class="blank show" data-ans="年金保険" onclick="fillBlank(this)">年金保険</span></td><td><span class="blank show" data-ans="厚生年金" onclick="fillBlank(this)">厚生年金</span>……サラリーマン・公務員・私学教職員など</td></tr>
+      <tr><td><span class="blank show" data-ans="国民年金" onclick="fillBlank(this)">国民年金</span>……農業従事者・自営業者など</td></tr>
+    </table>
+    <p>1961年、<span class="blank show" data-ans="国民皆保険" onclick="fillBlank(this)">国民皆保険</span>・<span class="blank show" data-ans="国民皆年金" onclick="fillBlank(this)">国民皆年金</span>が実施され、20歳以上の国民全員が社会保険に加入することになりました。</p>
+    <p>1973年に老人医療費無償化制度が成立しましたが、1982年に<span class="blank show" data-ans="老人保健法" onclick="fillBlank(this)">老人保健法</span>が成立し一部有料化となりました。2008年に<span class="blank show" data-ans="後期高齢者医療制度" onclick="fillBlank(this)">後期高齢者医療制度</span>が成立し、75歳以上の<span class="blank show" data-ans="後期高齢者" onclick="fillBlank(this)">後期高齢者</span>本人が医療費の1割を負担することになりました。</p>
+    <div class="memo">💡 生活保護法の給付は、憲法第25条を努力目標と解する<strong>プログラム規定説</strong>に基づくため、朝日訴訟・堀木訴訟はいずれも敗訴しました。</div>
+  </div>
+  <div class="chip-area" id="chips-u3">
+    <span class="chip" onclick="selectChip(this,'u3')">労災保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">雇用保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">医療保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">健康保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">共済保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">国民健康保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">年金保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">厚生年金</span>
+    <span class="chip" onclick="selectChip(this,'u3')">国民年金</span>
+    <span class="chip" onclick="selectChip(this,'u3')">国民皆保険</span>
+    <span class="chip" onclick="selectChip(this,'u3')">国民皆年金</span>
+    <span class="chip" onclick="selectChip(this,'u3')">老人保健法</span>
+    <span class="chip" onclick="selectChip(this,'u3')">後期高齢者医療制度</span>
+    <span class="chip" onclick="selectChip(this,'u3')">後期高齢者</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u3')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u3')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u3')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u3')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u3"></div>
+  <div class="unit-quiz" id="uq-u3">
+    <div class="unit-quiz-title">📝 確認問題（単元③社会保険の詳細・国民皆保険）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>労災保険（労働者災害補償保険）の保険料は誰が全額負担するか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q0',0,2)">①労働者のみ</button>
+        <button class="uqc" onclick="ansUQ('u3q0',1,2)">②雇用者と労働者が折半</button>
+        <button class="uqc" onclick="ansUQ('u3q0',2,2)">③雇用者（事業主）のみ</button>
+        <button class="uqc" onclick="ansUQ('u3q0',3,2)">④国が全額負担</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q0"><strong>正解:③</strong><br>労災保険の保険料は全額雇用者（事業主）が支払います。雇用保険は雇用者と労働者の双方が負担します。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>農業従事者・自営業者が加入する医療保険はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q1',0,2)">①健康保険</button>
+        <button class="uqc" onclick="ansUQ('u3q1',1,2)">②共済保険</button>
+        <button class="uqc" onclick="ansUQ('u3q1',2,2)">③国民健康保険</button>
+        <button class="uqc" onclick="ansUQ('u3q1',3,2)">④後期高齢者医療制度</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q1"><strong>正解:③</strong><br>国民健康保険は農業従事者・自営業者などが加入する医療保険です。健康保険はサラリーマン、共済保険は公務員・私学教職員が対象です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>2008年に成立した、75歳以上を対象とする医療制度はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q2',0,1)">①老人保健法</button>
+        <button class="uqc" onclick="ansUQ('u3q2',1,1)">②後期高齢者医療制度</button>
+        <button class="uqc" onclick="ansUQ('u3q2',2,1)">③老人医療費無償化制度</button>
+        <button class="uqc" onclick="ansUQ('u3q2',3,1)">④介護保険制度</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q2"><strong>正解:②</strong><br>後期高齢者医療制度（2008年）は75歳以上の後期高齢者を対象とし、本人が医療費の1割を負担します。老人保健法（1982年）は一部有料化を定めたものです。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u3',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u3')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u3"></div>
+  </div>
+</div>
+
+<!-- ④ 社会保障の課題・少子高齢化 -->
+<div class="s-card">
+  <div class="s-head-e">④ 社会保障の課題・少子高齢化</div>
+  <div class="s-body" id="body-u4">
+    <p class="section-title">年金の制度改革</p>
+    <p>受給者があらかじめ積み立てておく<span class="blank show" data-ans="積立方式" onclick="fillBlank(this)">積立方式</span>から、現役世代が支払う保険料でその年の年金を賄う<span class="blank show" data-ans="賦課方式" onclick="fillBlank(this)">賦課方式</span>へ移行が進んでいます。現在は両方式の中間である<span class="blank show" data-ans="修正積立方式" onclick="fillBlank(this)">修正積立方式</span>が実質的に賦課方式となっています。</p>
+    <p>2001年から、企業や個人が掛金を運用して年金に上乗せする<span class="blank show" data-ans="確定拠出年金" onclick="fillBlank(this)">確定拠出年金</span>が導入されました。1986年施行の<span class="blank show" data-ans="基礎年金制度" onclick="fillBlank(this)">基礎年金制度</span>により、20歳以上の国民全員が国民年金に加入することになりました。</p>
+    <p class="section-title">高齢化社会の定義（国連）</p>
+    <table class="gtbl">
+      <tr><th>老年人口比率</th><th>定義</th><th>日本</th></tr>
+      <tr><td>7%以上</td><td><span class="blank show" data-ans="高齢化社会" onclick="fillBlank(this)">高齢化社会</span></td><td>1970年</td></tr>
+      <tr><td>14%以上</td><td><span class="blank show" data-ans="高齢社会" onclick="fillBlank(this)">高齢社会</span></td><td>1994年</td></tr>
+      <tr><td>21%以上</td><td><span class="blank show" data-ans="超高齢社会" onclick="fillBlank(this)">超高齢社会</span></td><td>2007年</td></tr>
+    </table>
+    <p>1人の女性が一生に出産する子どもの平均数を<span class="blank show" data-ans="合計特殊出生率" onclick="fillBlank(this)">合計特殊出生率</span>といい、2.08人を下回ると少子化社会となります。日本は2005年に過去最低の1.28人を記録しました。</p>
+    <p>高齢者や障がい者が健常者と同じように生活できる社会を実現する考え方を<span class="blank show" data-ans="ノーマライゼーション" onclick="fillBlank(this)">ノーマライゼーション</span>といいます。段差・階段などの障壁を取り除く<span class="blank show" data-ans="バリアフリー" onclick="fillBlank(this)">バリアフリー</span>の整備が進められています。</p>
+  </div>
+  <div class="chip-area" id="chips-u4">
+    <span class="chip" onclick="selectChip(this,'u4')">積立方式</span>
+    <span class="chip" onclick="selectChip(this,'u4')">賦課方式</span>
+    <span class="chip" onclick="selectChip(this,'u4')">修正積立方式</span>
+    <span class="chip" onclick="selectChip(this,'u4')">確定拠出年金</span>
+    <span class="chip" onclick="selectChip(this,'u4')">基礎年金制度</span>
+    <span class="chip" onclick="selectChip(this,'u4')">高齢化社会</span>
+    <span class="chip" onclick="selectChip(this,'u4')">高齢社会</span>
+    <span class="chip" onclick="selectChip(this,'u4')">超高齢社会</span>
+    <span class="chip" onclick="selectChip(this,'u4')">合計特殊出生率</span>
+    <span class="chip" onclick="selectChip(this,'u4')">ノーマライゼーション</span>
+    <span class="chip" onclick="selectChip(this,'u4')">バリアフリー</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u4')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u4')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u4')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u4')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u4"></div>
+  <div class="unit-quiz" id="uq-u4">
+    <div class="unit-quiz-title">📝 確認問題（単元④社会保障の課題・少子高齢化）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>現役世代が支払う保険料でその年の年金を賄う方式を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q0',0,1)">①積立方式</button>
+        <button class="uqc" onclick="ansUQ('u4q0',1,1)">②賦課方式</button>
+        <button class="uqc" onclick="ansUQ('u4q0',2,1)">③修正積立方式</button>
+        <button class="uqc" onclick="ansUQ('u4q0',3,1)">④確定拠出方式</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q0"><strong>正解:②</strong><br>賦課方式とは、その年に必要な年金を現役世代が支払う保険料で賄う方式です。積立方式は受給者自身が事前に積み立てる方式です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>国連の定義で老年人口比率が14%以上の社会を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q1',0,2)">①高齢化社会</button>
+        <button class="uqc" onclick="ansUQ('u4q1',1,2)">②超高齢社会</button>
+        <button class="uqc" onclick="ansUQ('u4q1',2,2)">③高齢社会</button>
+        <button class="uqc" onclick="ansUQ('u4q1',3,2)">④老齢社会</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q1"><strong>正解:③</strong><br>高齢化社会（7%以上）・高齢社会（14%以上）・超高齢社会（21%以上）の3段階です。日本は1994年に高齢社会、2007年に超高齢社会に突入しました。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>高齢者や障がい者が健常者と同じように生活できる社会の実現を目指す考え方を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q2',0,2)">①バリアフリー</button>
+        <button class="uqc" onclick="ansUQ('u4q2',1,2)">②ユニバーサルデザイン</button>
+        <button class="uqc" onclick="ansUQ('u4q2',2,2)">③ノーマライゼーション</button>
+        <button class="uqc" onclick="ansUQ('u4q2',3,2)">④ソーシャルインクルージョン</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q2"><strong>正解:③</strong><br>ノーマライゼーションとは、高齢者や障がい者が健常者と同じように生活できる社会を実現する考え方です。バリアフリーはその具体的な整備手段です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u4',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u4')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u4"></div>
+  </div>
+</div>
+
+</div><!-- end vRead -->
+
+<!-- ========== 過去問ビュー ========== -->
+<div id="vKakomon" class="view">
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習（社会保障制度）</div>
+  <div class="s-body">
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ①</div>
+      <div class="kq-q">問1．「ゆりかごから墓場まで」をスローガンとした世界初の近代的社会保障制度の基礎となった報告書はどれか。</div>
+      <div class="kq-choices" id="kr1">
+        <button class="kqc" onclick="ansKakomon(1,0)">①エリザベス救貧法</button>
+        <button class="kqc" onclick="ansKakomon(1,1)">②ベバリッジ報告</button>
+        <button class="kqc" onclick="ansKakomon(1,2)">③連邦社会保障法</button>
+        <button class="kqc" onclick="ansKakomon(1,3)">④ワグナー法</button>
+      </div>
+      <div class="kq-explain" id="ke1">1942年にイギリスの経済学者ベバリッジが政府に提出したベバリッジ報告が「ゆりかごから墓場まで」の近代的社会保障制度の基礎となりました。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ②</div>
+      <div class="kq-q">問2．日本の社会保障の「4つの柱」として正しい組み合わせはどれか。</div>
+      <div class="kq-choices" id="kr2">
+        <button class="kqc" onclick="ansKakomon(2,0)">①社会保険・公的扶助・社会福祉・公衆衛生</button>
+        <button class="kqc" onclick="ansKakomon(2,1)">②社会保険・公的扶助・社会教育・公衆衛生</button>
+        <button class="kqc" onclick="ansKakomon(2,2)">③社会保険・生活保護・社会福祉・公衆衛生</button>
+        <button class="kqc" onclick="ansKakomon(2,3)">④社会保険・公的扶助・社会福祉・医療保障</button>
+      </div>
+      <div class="kq-explain" id="ke2">日本の社会保障の4つの柱は、社会保険・公的扶助・社会福祉・公衆衛生です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ③</div>
+      <div class="kq-q">問3．社会保険の説明として正しいものはどれか。</div>
+      <div class="kq-choices" id="kr3">
+        <button class="kqc" onclick="ansKakomon(3,0)">①任意加入を原則としている</button>
+        <button class="kqc" onclick="ansKakomon(3,1)">②保険料は国が全額負担する</button>
+        <button class="kqc" onclick="ansKakomon(3,2)">③強制加入を原則としている</button>
+        <button class="kqc" onclick="ansKakomon(3,3)">④給付は申請なしで自動的に行われる</button>
+      </div>
+      <div class="kq-explain" id="ke3">社会保険は民間保険と異なり、強制加入を原則としています。病気・老齢・失業などのリスクに備えてあらかじめ保険料を支払い、事故発生時に給付を受けます。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ④</div>
+      <div class="kq-q">問4．国連の定義で老年人口比率が21%以上の社会を何というか。</div>
+      <div class="kq-choices" id="kr4">
+        <button class="kqc" onclick="ansKakomon(4,0)">①高齢化社会</button>
+        <button class="kqc" onclick="ansKakomon(4,1)">②高齢社会</button>
+        <button class="kqc" onclick="ansKakomon(4,2)">③超高齢社会</button>
+        <button class="kqc" onclick="ansKakomon(4,3)">④老年社会</button>
+      </div>
+      <div class="kq-explain" id="ke4">高齢化社会（7%以上）・高齢社会（14%以上）・超高齢社会（21%以上）。日本は2007年に超高齢社会に突入しました。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑤</div>
+      <div class="kq-q">問5．生活保護法に関する記述として正しいものはどれか。</div>
+      <div class="kq-choices" id="kr5">
+        <button class="kqc" onclick="ansKakomon(5,0)">①1946年制定で、社会福祉事務所に申請することで給付を受けられる</button>
+        <button class="kqc" onclick="ansKakomon(5,1)">②1922年制定で、工場労働者を対象とした日本初の社会保険法である</button>
+        <button class="kqc" onclick="ansKakomon(5,2)">③申請なしに行政が自動的に給付を行う制度である</button>
+        <button class="kqc" onclick="ansKakomon(5,3)">④憲法第27条（勤労権）に基づいて制定された</button>
+      </div>
+      <div class="kq-explain" id="ke5">生活保護法（1946年制定）は、生活困窮者が社会福祉事務所に申請することで、生活・医療・住宅など8分野の給付を受けられる制度です。憲法第25条（生存権）に基づきます。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑥</div>
+      <div class="kq-q">問6．日本で国民皆保険・国民皆年金が実施されたのはいつか。</div>
+      <div class="kq-choices" id="kr6">
+        <button class="kqc" onclick="ansKakomon(6,0)">①1946年</button>
+        <button class="kqc" onclick="ansKakomon(6,1)">①1961年</button>
+        <button class="kqc" onclick="ansKakomon(6,2)">③1973年</button>
+        <button class="kqc" onclick="ansKakomon(6,3)">④1986年</button>
+      </div>
+      <div class="kq-explain" id="ke6">国民皆保険・国民皆年金は1961年に実施されました。1946年は日本国憲法制定・生活保護法制定、1973年は老人医療費無償化、1986年は基礎年金制度施行です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑦</div>
+      <div class="kq-q">問7．現役世代が支払う保険料でその年の年金を賄う方式で、高齢化が進むほど現役世代一人当たりの負担が増大する問題があるのはどれか。</div>
+      <div class="kq-choices" id="kr7">
+        <button class="kqc" onclick="ansKakomon(7,0)">①積立方式</button>
+        <button class="kqc" onclick="ansKakomon(7,1)">②賦課方式</button>
+        <button class="kqc" onclick="ansKakomon(7,2)">③修正積立方式</button>
+        <button class="kqc" onclick="ansKakomon(7,3)">④確定拠出年金方式</button>
+      </div>
+      <div class="kq-explain" id="ke7">賦課方式は現役世代が支払う保険料でその年の年金を賄う方式です。高齢化が進むほど受給者が増え現役世代一人当たりの負担が増大するという問題があります。</div>
+    </div>
+
+  </div>
+</div>
+</div><!-- end vKakomon -->
+
+<script>
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+var _selChip=null,_selUnit=null;
+
+function startUnitChallenge(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{
+    b.classList.remove('show','filled','wrong','correct');
+    b.textContent='　　　　';
+  });
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>{
+    c.classList.remove('used','selected');
+  });
+  _selChip=null;_selUnit=null;
+  document.getElementById('msg-'+u).textContent='語群からチップを選んでください。';
+}
+
+function selectChip(el,u){
+  if(el.classList.contains('used')) return;
+  if(_selChip){_selChip.classList.remove('selected');}
+  _selChip=el;_selUnit=u;
+  el.classList.add('selected');
+}
+
+function fillBlank(el){
+  if(!_selChip||_selUnit!==getUnit(el)) return;
+  el.textContent=_selChip.textContent;
+  el.classList.add('filled');
+  el.classList.remove('show');
+  _selChip.classList.add('used');
+  _selChip.classList.remove('selected');
+  _selChip=null;_selUnit=null;
+}
+
+function getUnit(el){
+  let p=el.closest('[id^="body-"]');
+  return p?p.id.replace('body-',''):null;
+}
+
+function checkUnit(u){
+  const body=document.getElementById('body-'+u);
+  let ok=0,ng=0;
+  body.querySelectorAll('.blank').forEach(b=>{
+    const ans=b.dataset.ans;
+    if(b.classList.contains('show')){ng++;}
+    else{
+      if(b.textContent.trim()===ans){b.classList.add('correct');b.classList.remove('wrong','filled');ok++;}
+      else{b.classList.add('wrong');b.classList.remove('correct','filled');ng++;}
+    }
+  });
+  const total=ok+ng;
+  const msg=document.getElementById('msg-'+u);
+  if(ng===0){msg.textContent='🎉 全問正解！素晴らしい！';msg.style.color='var(--green)';launchConfetti();}
+  else{msg.textContent=`${total}問中 ${ok}問正解 / ${ng}問不正解`;msg.style.color='var(--red)';}
+}
+
+function hintUnit(u){
+  const body=document.getElementById('body-'+u);
+  let shown=false;
+  body.querySelectorAll('.blank').forEach(b=>{
+    if(!shown&&!b.classList.contains('correct')){
+      const ans=b.dataset.ans;
+      if(b.classList.contains('show')){b.classList.remove('show');b.classList.add('filled');}
+      b.textContent=ans[0]+'…';
+      shown=true;
+    }
+  });
+}
+
+function retryUnit(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{
+    b.textContent=b.dataset.ans;
+    b.classList.add('show');
+    b.classList.remove('filled','wrong','correct');
+  });
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>{
+    c.classList.remove('used','selected');
+  });
+  _selChip=null;_selUnit=null;
+  document.getElementById('msg-'+u).textContent='';
+}
+
+function ansUQ(qid,chosen,correct){
+  const btns=document.querySelectorAll(`[onclick*="'${qid}'"]`);
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  const ex=document.getElementById('uqex-'+qid);
+  if(ex) ex.classList.add('show');
+}
+
+function judgeUnitQuiz(u,total){
+  const btns=document.querySelectorAll(`#uq-${u} .uqc`);
+  let answered=new Set();
+  btns.forEach(b=>{
+    if(b.classList.contains('ok')||b.classList.contains('ng')){
+      const m=b.getAttribute('onclick').match(/'([^']+)',\d+,\d+/);
+      if(m) answered.add(m[1]);
+    }
+  });
+  let correct=0;
+  answered.forEach(qid=>{
+    const okBtn=document.querySelector(`[onclick*="'${qid}'"].ok`);
+    if(okBtn){
+      const m=okBtn.getAttribute('onclick').match(/'[^']+',(\d+),(\d+)/);
+      if(m&&m[1]===m[2]) correct++;
+    }
+  });
+  document.getElementById('uqr-'+u).textContent=`${total}問中 ${correct}問正解`;
+}
+
+function resetUnitQuiz(u){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{
+    b.classList.remove('ok','ng');
+    b.disabled=false;
+  });
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('show'));
+  document.getElementById('uqr-'+u).textContent='';
+}
+
+const correctMap={1:1,2:0,3:2,4:2,5:0,6:1,7:1};
+
+function ansKakomon(n,chosen){
+  const correct=correctMap[n];
+  const btns=document.querySelectorAll(`#kr${n} .kqc`);
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  const ex=document.getElementById('ke'+n);
+  if(ex) ex.classList.add('show');
+}
+
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const pieces=Array.from({length:120},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,
+    r:Math.random()*6+3,c:`hsl(${Math.random()*360},90%,60%)`,
+    vx:(Math.random()-0.5)*3,vy:Math.random()*4+2,
+    rot:Math.random()*360,vr:(Math.random()-0.5)*6
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+      ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    });
+    if(++frame<220) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>

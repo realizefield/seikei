@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉙ 景気変動と戦後日本の経済②</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont p:last-child{margin-bottom:0}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.note-box{font-size:.83em;color:var(--muted);margin-top:9px;padding:8px 13px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.7}
+.flow-box{background:var(--drop);border:2px solid var(--gold);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.9em;line-height:2;text-align:center;font-weight:700}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉙ 景気変動と戦後日本の経済②</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== 単元1: レーガノミックス・プラザ合意 ===== -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">レーガノミックスとプラザ合意</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">レーガノミックス</div>
+      <div class="pcont">
+        <p>1980年代前半、アメリカの<span class="blank show" data-ans="レーガン">レーガン</span>大統領は高インフレ抑制のため厳しい金融引き締めを実施。金利は2桁に達し世界中のマネーがアメリカへ集中、<strong>ドル高</strong>となりました。</p>
+        <p>「強いアメリカ」を目指した巨額の財政支出と減税により財政赤字が累積。このレーガン大統領の経済運営を<span class="blank show" data-ans="レーガノミックス">レーガノミックス</span>といいます。</p>
+        <p>レーガン政権下での①<span class="blank show" data-ans="貿易">貿易</span>赤字と②<span class="blank show" data-ans="財政">財政</span>赤字の状態を<span class="blank show" data-ans="双子の赤字">双子の赤字</span>と呼びます。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">プラザ合意</div>
+      <div class="pcont">
+        <p>1970年代末の<span class="blank show" data-ans="ニクソン">ニクソン</span>大統領によるドルと金の交換停止（ドルショック）のような<strong>ドル危機</strong>の再発を恐れた先進国は協調して<strong>ドル安</strong>を誘導することに合意。各国がドルを売り円を買いました。</p>
+        <p>1985年、米・英・独・仏・日の<span class="blank show" data-ans="G5">G5</span>（5カ国蔵相会議）がニューヨークのプラザホテルで行われ、ドル高是正に合意しました。これを<span class="blank show" data-ans="プラザ合意">プラザ合意</span>といいます。</p>
+        <p>政府が意図的に外貨を売買して外為市場に介入することを<span class="blank show" data-ans="為替介入">為替介入</span>、G5のように各国が足並みをそろえて行うことを<span class="blank show" data-ans="協調介入">協調介入</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1">
+        <button class="chip" onclick="selChip(this,'u1')">レーガン</button>
+        <button class="chip" onclick="selChip(this,'u1')">レーガノミックス</button>
+        <button class="chip" onclick="selChip(this,'u1')">貿易</button>
+        <button class="chip" onclick="selChip(this,'u1')">財政</button>
+        <button class="chip" onclick="selChip(this,'u1')">双子の赤字</button>
+        <button class="chip" onclick="selChip(this,'u1')">ニクソン</button>
+        <button class="chip" onclick="selChip(this,'u1')">G5</button>
+        <button class="chip" onclick="selChip(this,'u1')">プラザ合意</button>
+        <button class="chip" onclick="selChip(this,'u1')">為替介入</button>
+        <button class="chip" onclick="selChip(this,'u1')">協調介入</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>「双子の赤字」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 財政赤字と経常収支赤字の組み合わせ。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② 財政赤字と国際収支赤字の組み合わせ。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ 貿易赤字と財政赤字の組み合わせ。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ 貿易赤字と経常収支赤字の組み合わせ。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解：③</strong><br>レーガン政権下での「双子の赤字」は①貿易赤字（ドル高で輸出減・輸入増）と②財政赤字（防衛費増大・減税）の2つの赤字を指す。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>プラザ合意についての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,3)">① 1985年にワシントンのホワイトハウスで行われたG7会議。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,3)">② ドル安を是正してドル高にする合意。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,3)">③ 日本のみが参加してドルを売り円を買った。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,3)">④ ニューヨークのプラザホテルで行われた米英独仏日5カ国蔵相会議での合意。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解：④</strong><br>1985年、ニューヨークのプラザホテルでG5（米・英・独・仏・日）の蔵相が集まりドル高是正（ドル安誘導）に合意した。①誤り（G7ではなくG5、ホワイトハウスでもない）。②誤り（ドル安誘導）。③誤り（5カ国が協調介入）。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u1',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u1',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u1" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元2: 円高不況→バブル景気 ===== -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">円高不況からバブル景気へ</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">円高不況</div>
+      <div class="pcont">
+        <p>プラザ合意後、急激に<span class="blank show" data-ans="円高">円高</span>ドル安が進み、日本の輸出産業は大打撃を受けました。このときの不景気を<span class="blank show" data-ans="円高不況">円高不況</span>といいます。</p>
+        <p>日本銀行は、円高不況を是正するため金利を引き<span class="blank show" data-ans="下げる">下げる</span><span class="blank show" data-ans="金融緩和">金融緩和</span>政策を行いました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge orange">バブル景気</div>
+      <div class="pcont">
+        <p>金融緩和により企業に余剰資金が生じ、土地や株式へ投資して資産を増やそうとする<span class="blank show" data-ans="財テクブーム">財テクブーム</span>が起きました。</p>
+        <p>企業は土地・建物を担保に融資を受けてさらに土地を購入する投機行動を繰り返し、株価・地価が急騰。株式・債券・土地などの資産価値の高騰から生じる利益を<span class="blank show" data-ans="キャピタルゲイン">キャピタルゲイン</span>といいます。</p>
+        <p>泡が膨らむような経済を<span class="blank show" data-ans="バブル経済">バブル経済</span>といい、1986〜1991年の好景気を<span class="blank show" data-ans="バブル景気">バブル景気</span>（または<span class="blank show" data-ans="平成景気">平成景気</span>）といいます。</p>
+        <p>バブル期には情報通信・金融サービスが盛んになり、形のあるモノよりも情報・知識などのソフトが重要になりました。この変化を<span class="blank show" data-ans="経済のサービス化（ソフト化）">経済のサービス化（ソフト化）</span>といいます。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">産業構造の変化</div>
+      <div class="pcont">
+        <p>1960年代：鉄鋼・セメント・石油化学工業など<span class="blank show" data-ans="重厚長大">重厚長大</span>産業が中心。</p>
+        <p>安定成長期以降：電子機器・半導体など<span class="blank show" data-ans="軽薄短小">軽薄短小</span>産業が台頭。</p>
+        <p><strong>FA化</strong>（Factory Automation）：コンピューター・産業ロボットなどの導入<br><strong>OA化</strong>（Office Automation）：パソコン・コピー機などの導入で業務自動化</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2">
+        <button class="chip" onclick="selChip(this,'u2')">円高</button>
+        <button class="chip" onclick="selChip(this,'u2')">円高不況</button>
+        <button class="chip" onclick="selChip(this,'u2')">下げる</button>
+        <button class="chip" onclick="selChip(this,'u2')">金融緩和</button>
+        <button class="chip" onclick="selChip(this,'u2')">財テクブーム</button>
+        <button class="chip" onclick="selChip(this,'u2')">キャピタルゲイン</button>
+        <button class="chip" onclick="selChip(this,'u2')">バブル経済</button>
+        <button class="chip" onclick="selChip(this,'u2')">バブル景気</button>
+        <button class="chip" onclick="selChip(this,'u2')">平成景気</button>
+        <button class="chip" onclick="selChip(this,'u2')">経済のサービス化（ソフト化）</button>
+        <button class="chip" onclick="selChip(this,'u2')">重厚長大</button>
+        <button class="chip" onclick="selChip(this,'u2')">軽薄短小</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>バブル景気が発生した主な要因の流れとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,1)">① ドル安→輸出増→財テクブーム→バブル景気</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,1)">② プラザ合意→円高不況→金融緩和（低金利）→財テクブーム→バブル景気</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,1)">③ オイルショック→スタグフレーション→低金利→バブル景気</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,1)">④ ドッジライン→円高→金融緩和→バブル景気</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解：②</strong><br>プラザ合意（1985）→円高ドル安→輸出産業打撃→円高不況→日銀が低金利政策（金融緩和）→企業に余剰資金→株・土地投資（財テクブーム）→資産価格急騰→バブル景気、という流れ。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>「キャピタルゲイン」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,2)">① 企業が労働者に支払う賃金の上昇分。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,2)">② 国が徴収する資産税から生じる損失。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,2)">③ 株式・債券・土地などの資産価値の高騰から生じる利益。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,2)">④ 政府が企業に提供する補助金のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解：③</strong><br>キャピタルゲイン（Capital Gain）は株式・債券・不動産などの資産の価値が上昇したことから生じる利益。逆に資産価値が下落して生じる損失はキャピタルロスという。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>「経済のサービス化（ソフト化）」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q2',0,3)">① 重厚長大産業から軽薄短小産業への移行のこと。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',1,3)">② 製造業を中心として経済が発展する変化のこと。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',2,3)">③ 農業の機械化が進み生産性が上がること。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',3,3)">④ 形のあるモノよりも情報・知識などのソフトが重要になる経済の変化。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q2"><strong>正解：④</strong><br>バブル期には情報通信・金融サービスが盛んになり、有形のモノよりも情報・知識・サービスが経済の中心になる変化が起きた。これを「経済のサービス化（ソフト化）」という。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u2',3)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u2',3)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u2" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元3: バブル崩壊 ===== -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">バブル崩壊と失われた10年</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge red">バブル崩壊の引き金</div>
+      <div class="pcont">
+        <p>1989年、日銀が<span class="blank show" data-ans="金融引き締め">金融引き締め</span>政策を行い公定歩合を引き上げました。</p>
+        <p>同年、<span class="blank show" data-ans="土地基本法">土地基本法</span>が制定され土地保有に課税する<span class="blank show" data-ans="地価税">地価税</span>が設けられました。</p>
+        <p><span class="blank show" data-ans="不動産融資総量規制">不動産融資総量規制</span>が実施され、土地売買目的の融資が規制されました。</p>
+        <p>これにより株価・地価などの資産価値が急落しました。この資産価値の急落を<span class="blank show" data-ans="キャピタルロス">キャピタルロス</span>といいます。</p>
+        <p>1991年2月、バブルは崩壊しました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">失われた10年</div>
+      <div class="pcont">
+        <p>バブル崩壊後、銀行は企業への融資を断る<span class="blank show" data-ans="貸し渋り">貸し渋り</span>が起きました。</p>
+        <p>企業は大規模な人員削減（<span class="blank show" data-ans="リストラクチャリング（リストラ）">リストラクチャリング（リストラ）</span>）による企業再構築を進めました。</p>
+        <p>景気の低迷は続き、回復に10年かかりました。これを<span class="blank show" data-ans="失われた10年">失われた10年</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3">
+        <button class="chip" onclick="selChip(this,'u3')">金融引き締め</button>
+        <button class="chip" onclick="selChip(this,'u3')">土地基本法</button>
+        <button class="chip" onclick="selChip(this,'u3')">地価税</button>
+        <button class="chip" onclick="selChip(this,'u3')">不動産融資総量規制</button>
+        <button class="chip" onclick="selChip(this,'u3')">キャピタルロス</button>
+        <button class="chip" onclick="selChip(this,'u3')">貸し渋り</button>
+        <button class="chip" onclick="selChip(this,'u3')">リストラクチャリング（リストラ）</button>
+        <button class="chip" onclick="selChip(this,'u3')">失われた10年</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>バブル崩壊の直接的な引き金となった政策の組み合わせとして正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,2)">① 消費税の引き上げと公共投資の削減</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,2)">② 赤字国債の発行禁止と財政均衡政策</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ 日銀の金融引き締め（公定歩合引き上げ）・地価税・不動産融資総量規制</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,2)">④ プラザ合意による円高誘導と金融緩和</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解：③</strong><br>1989年、①日銀が公定歩合を引き上げる金融引き締め、②土地基本法・地価税の制定、③不動産融資総量規制の実施、という3つの政策が重なりバブルが崩壊した。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>バブル崩壊後の日本経済についての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,3)">① バブル崩壊直後から景気は急回復し、いざなぎ景気に匹敵する好景気が続いた。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,3)">② 銀行は貸出金利を大幅に引き下げ、企業への積極的な融資を行った。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,3)">③ 資産価値の急落による損失をキャピタルゲインという。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,3)">④ 景気低迷が約10年続いたため「失われた10年」と呼ばれる。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解：④</strong><br>バブル崩壊後は「失われた10年」と呼ばれる長期低迷期。①誤り（急回復はしていない）。②誤り（貸し渋りが起きた）。③誤り（資産価値下落による損失はキャピタルロス）。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u3',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u3',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u3" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元4: 不良債権・デフレスパイラル ===== -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">不良債権とデフレスパイラル</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge red">不良債権問題</div>
+      <div class="pcont">
+        <p>バブル崩壊後、土地の価格が急落し、土地を担保に融資を受けていた企業が返済できなくなりました。このような銀行の<strong>回収不能な資金の問題</strong>を<span class="blank show" data-ans="不良債権">不良債権</span>問題といいます。</p>
+        <p>2003年時点で大手16行の不良債権は約60兆6千億円。不良債権回収のため1999年4月に<span class="blank show" data-ans="整理回収機構（RCC）">整理回収機構（RCC）</span>が設立されました。</p>
+        <div class="note-box">例：バブル期に3億円で購入した土地がバブル崩壊で1億円に下落→企業は2億円の損失、銀行は3億円の融資が回収不能になる。</div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">デフレスパイラル</div>
+      <div class="pcont">
+        <p>バブル崩壊後、長引く不況で以下の悪循環が繰り返されました。</p>
+        <div class="flow-box">
+          不景気による消費の減退<br>↓<br>価格の下落（デフレ）<br>↓<br>企業収益の減少<br>↓<br>所得環境の悪化<br>↓<br>消費のさらなる減退<br>↓<br>…（繰り返し）
+        </div>
+        <p>この悪循環を<span class="blank show" data-ans="デフレスパイラル">デフレスパイラル</span>といいます。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4">
+        <button class="chip" onclick="selChip(this,'u4')">不良債権</button>
+        <button class="chip" onclick="selChip(this,'u4')">整理回収機構（RCC）</button>
+        <button class="chip" onclick="selChip(this,'u4')">デフレスパイラル</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>不良債権の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,1)">① 企業が不正に得た利益のこと。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,1)">② 銀行が融資した資金のうち、担保価値の下落などにより回収不能となった資金。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,1)">③ 国債の発行残高が増えすぎた状態のこと。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,1)">④ 企業が赤字決算を続けている状態のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解：②</strong><br>不良債権とは、バブル崩壊後に担保となった不動産の価値が急落し、銀行が企業への融資を回収できなくなった資金のこと。2003年時点で大手16行で約60兆円に達した。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>デフレスパイラルの説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,3)">① 好景気が続く中で物価が上昇し続ける悪循環。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,3)">② 財政赤字が拡大して国債残高が増え続ける悪循環。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,3)">③ インフレと失業率上昇が同時に起きる状態。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,3)">④ 不況→物価下落→企業収益減→所得低下→消費減退→さらなる物価下落という悪循環。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解：④</strong><br>デフレスパイラルは不況とデフレが互いを悪化させる悪循環。①はインフレスパイラル。②は財政の問題。③はスタグフレーション。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u4',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u4',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u4" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 過去問 ===== -->
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習 — 景気変動と戦後日本の経済②</div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>レーガノミックスについての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① レーガン大統領が推進した、大規模な財政出動と高金利政策によりドル安を誘導した経済政策。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② 防衛費など財政支出拡大と減税により財政赤字が累積し、ドル高により貿易赤字が拡大した「双子の赤字」をもたらした。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ 日本のバブル景気に対抗するためアメリカが打ち出した金融引き締め政策。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ G5の合意のもとで行われたドル安誘導政策の総称。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解：②</strong><br>レーガノミックスは「強いアメリカ」を目指した防衛費増大・減税政策であり、財政赤字とドル高による貿易赤字（＝双子の赤字）をもたらした。①誤り（ドル安誘導ではない）。③誤り（バブル対策ではない）。④はプラザ合意の説明。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>プラザ合意に関する記述として誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① 1985年にニューヨークのプラザホテルで行われたG5（5カ国蔵相会議）での合意。</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② ドル高を是正してドル安に誘導することを各国が合意した。</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ プラザ合意後、急速な円安ドル高が進んだ。</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ 各国が協調して外貨市場に介入する「協調介入」の代表例である。</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解：③</strong><br>③誤り。プラザ合意後は急速な円高ドル安が進んだ（円安ではない）。これにより日本の輸出産業は打撃を受け円高不況となった。①②④はすべて正しい。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>バブル景気（1986〜1991年）に関する記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 日銀が金融引き締めを行い公定歩合を引き上げたことで発生した。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 輸出が急増し貿易黒字が拡大したことで景気が過熱した。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ 「平成景気」とも呼ばれ、低金利のもとで土地・株への投資が過熱した。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 三種の神器と呼ばれた耐久消費財ブームが景気をけん引した。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解：③</strong><br>バブル景気（1986〜91年）は「平成景気」とも呼ばれ、低金利（金融緩和）による余剰資金が土地・株式へ流入して資産価格が急騰した。①誤り（金融引き締めはバブル崩壊の原因）。②誤り（円高で輸出は苦境）。④は神武景気の説明。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>バブル景気とその崩壊に関する出来事を古い順に正しく並べたものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① プラザ合意→金融引き締め→バブル景気→不動産融資総量規制→バブル崩壊</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② プラザ合意→円高不況→金融緩和→バブル景気→金融引き締め・不動産融資総量規制→バブル崩壊</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ 金融緩和→プラザ合意→バブル景気→不動産融資総量規制→バブル崩壊</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ 円高不況→プラザ合意→金融緩和→バブル景気→バブル崩壊→金融引き締め</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解：②</strong><br>プラザ合意（1985）→円高不況→日銀が金融緩和（低金利）→財テクブーム→バブル景気（1986〜91）→日銀が金融引き締め・地価税・不動産融資総量規制（1989）→バブル崩壊（1991）という流れ。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>不良債権問題についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① バブル景気中に銀行が利益を上げ過ぎたことで課された特別税。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 担保価値の下落などにより銀行が回収不能となった貸付金の問題。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 外国為替市場での投機により銀行が損失を被った問題。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 企業が赤字決算を公表せず粉飾決算を続けた問題。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解：②</strong><br>不良債権とはバブル崩壊後に土地の担保価値が急落し銀行が回収不能となった資金の問題。回収のため1999年に整理回収機構（RCC）が設立された。①③④はいずれも誤り。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>デフレスパイラルの説明として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① 好景気のもとで賃金・物価が上昇し続ける悪循環。</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② 財政赤字の拡大が国債金利を上昇させ民間投資を圧迫する悪循環。</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ 不況→物価下落→企業収益減→所得低下→消費減退→さらなる物価下落という悪循環。</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ 円高が進むと輸出が減少し景気が悪化するという悪循環。</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解：③</strong><br>デフレスパイラルはデフレと不況が相互に悪化させる悪循環。不況→物価下落（デフレ）→企業収益減→賃金・所得低下→消費減退→さらなる物価下落、というサイクルが繰り返される。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>日本経済の産業構造の変化についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)">① 高度経済成長期には電子機器・半導体などの軽薄短小産業が中心であった。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)">② 安定成長期以降も鉄鋼・セメントなどの重厚長大産業が主流であり続けた。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)">③ 1960年代の鉄鋼・セメント中心の重厚長大から、安定成長期に電子機器・半導体などの軽薄短小へ移行した。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)">④ バブル期以降、製造業が中心となり経済のモノ化が進んだ。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解：③</strong><br>1960年代は鉄鋼・セメント・石油化学工業などの重厚長大産業が中心。オイルショック後の安定成長期になると電子機器・半導体などの軽薄短小産業が台頭し、さらにバブル期には経済のサービス化（ソフト化）が進んだ。①②④はいずれも誤り。</div>
+  </div>
+
+</div><!-- /過去問 -->
+
+</div><!-- /main -->
+
+<script>
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function selChip(chip,u){selectChip(chip,u);}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let ok=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');ok++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  document.getElementById(`ub-score-${u}`).textContent=`${ok}/${total}問正解`;
+  document.getElementById(`ub-score-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+function judgeUnitQuiz(u,total){
+  const answered=document.querySelectorAll(`#uq-${u} .uqc.correct`).length;
+  document.getElementById(`uqs-${u}`).textContent=`${answered}/${total}問正解`;
+  document.getElementById(`uqs-${u}`).style.display='inline-block';
+}
+function resetUnitQuiz(u,total){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('on'));
+  document.getElementById(`uqs-${u}`).style.display='none';
+}
+function ansKakomon(qnum,selected,el){
+  const correctMap={1:1,2:2,3:2,4:1,5:1,6:2,7:2};
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+</body>
+</html>

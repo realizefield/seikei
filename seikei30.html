@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉚ 中小企業・消費者・公害問題</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont p:last-child{margin-bottom:0}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.note-box{font-size:.83em;color:var(--muted);margin-top:9px;padding:8px 13px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.7}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉚ 中小企業・消費者・公害問題</div>
+  </div>
+</div>
+<div class="main">
+
+<!-- ===== 単元1: 中小企業 ===== -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">中小企業の問題と二重構造</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">定義・比率</div>
+      <div class="pcont">
+        <p><span class="blank show" data-ans="中小企業基本法">中小企業基本法</span>（1963年制定・1999年改正）により、製造業で資本金<span class="blank show" data-ans="3億円">3億円</span>以下・従業員<span class="blank show" data-ans="300人">300人</span>以下などと定義されています。</p>
+        <table class="gtbl">
+          <thead><tr><th>業種</th><th>資本金</th><th>従業員数</th></tr></thead>
+          <tbody>
+            <tr><td>製造業・運輸業</td><td>3億円以下</td><td>300人以下</td></tr>
+            <tr><td>卸売業</td><td>1億円以下</td><td>100人以下</td></tr>
+            <tr><td>サービス業</td><td>5000万円以下</td><td>100人以下</td></tr>
+            <tr><td>小売業</td><td>5000万円以下</td><td>50人以下</td></tr>
+          </tbody>
+        </table>
+        <p>中小企業は企業数の<span class="blank show" data-ans="99%">99%</span>・従業員数の約<span class="blank show" data-ans="70%">70%</span>を占めますが、出荷額は約<span class="blank show" data-ans="50%">50%</span>にとどまります。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge red">二重構造</div>
+      <div class="pcont">
+        <p>大企業は巨大な機械化設備を持ち、設備の有無の割合（<span class="blank show" data-ans="資本装備率">資本装備率</span>）の格差から<span class="blank show" data-ans="生産性格差">生産性格差</span>・<span class="blank show" data-ans="収益性格差">収益性格差</span>が生じます。このような大企業と中小企業の経済構造を<span class="blank show" data-ans="二重構造">二重構造</span>といいます。</p>
+        <p>中小企業が大企業の<span class="blank show" data-ans="下請け">下請け</span>となる場合、不況時に発注削減・単価値切りにさらされ、<span class="blank show" data-ans="景気変動の調整弁">景気変動の調整弁</span>として利用されます。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">独立・ベンチャー</div>
+      <div class="pcont">
+        <p>大企業が中小企業に人材・資金を援助してコントロールする<span class="blank show" data-ans="系列化">系列化</span>に対し、独自技術で系列化を免れる企業を<span class="blank show" data-ans="独立企業">独立企業</span>といいます。</p>
+        <p>地域に根付いた特産品を製造する産業を<span class="blank show" data-ans="地場産業">地場産業</span>、高度な技術・知識で未開拓分野に挑む企業を<span class="blank show" data-ans="ベンチャー企業">ベンチャー企業</span>といいます。</p>
+        <p>大型店舗を規制した<span class="blank show" data-ans="大規模小売店舗法">大規模小売店舗法</span>は2000年に廃止され、地域環境保全を定めた<span class="blank show" data-ans="大規模小売店舗立地法">大規模小売店舗立地法</span>に替わりました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1">
+        <button class="chip" onclick="selChip(this,'u1')">中小企業基本法</button>
+        <button class="chip" onclick="selChip(this,'u1')">3億円</button>
+        <button class="chip" onclick="selChip(this,'u1')">300人</button>
+        <button class="chip" onclick="selChip(this,'u1')">99%</button>
+        <button class="chip" onclick="selChip(this,'u1')">70%</button>
+        <button class="chip" onclick="selChip(this,'u1')">50%</button>
+        <button class="chip" onclick="selChip(this,'u1')">資本装備率</button>
+        <button class="chip" onclick="selChip(this,'u1')">生産性格差</button>
+        <button class="chip" onclick="selChip(this,'u1')">収益性格差</button>
+        <button class="chip" onclick="selChip(this,'u1')">二重構造</button>
+        <button class="chip" onclick="selChip(this,'u1')">下請け</button>
+        <button class="chip" onclick="selChip(this,'u1')">景気変動の調整弁</button>
+        <button class="chip" onclick="selChip(this,'u1')">系列化</button>
+        <button class="chip" onclick="selChip(this,'u1')">独立企業</button>
+        <button class="chip" onclick="selChip(this,'u1')">地場産業</button>
+        <button class="chip" onclick="selChip(this,'u1')">ベンチャー企業</button>
+        <button class="chip" onclick="selChip(this,'u1')">大規模小売店舗法</button>
+        <button class="chip" onclick="selChip(this,'u1')">大規模小売店舗立地法</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>「二重構造」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 輸出産業と輸入産業の間の収益格差のこと。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② 都市部と地方の所得格差のこと。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ 資本装備率の格差から生じる大企業と中小企業の生産性・収益性格差の構造。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ 正社員と非正規社員の賃金格差のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解：③</strong><br>二重構造とは、大企業と中小企業の間に資本装備率（巨大設備の有無）の格差があることで生じる生産性格差・収益性格差の経済構造のこと。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>「ベンチャー企業」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,3)">① 大企業の下請けとして部品製造を専門とする中小企業。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,3)">② 地域の特産品を製造する地場産業のこと。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,3)">③ 大企業から資金援助を受けて系列に組み込まれた企業。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,3)">④ 高度な技術や知識を武器に未開拓分野に挑戦する企業。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解：④</strong><br>ベンチャー企業は高度な技術・知識・アイデアを持って新たな事業領域に挑戦する企業。①は下請け企業、②は地場産業、③は系列企業の説明。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u1',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u1',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u1" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元2: 消費者問題 ===== -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">消費者問題と消費者保護</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">ケネディの4権利</div>
+      <div class="pcont">
+        <p>1962年アメリカの<span class="blank show" data-ans="ケネディ">ケネディ</span>大統領が「消費者特別教書」で消費者の4つの権利を発表しました。</p>
+        <p>①<span class="blank show" data-ans="安全である権利">安全である権利</span>　②<span class="blank show" data-ans="知らされる権利">知らされる権利</span>　③<span class="blank show" data-ans="選ぶ権利">選ぶ権利</span>　④<span class="blank show" data-ans="意見を反映させる権利">意見を反映させる権利</span></p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">法制度の変遷</div>
+      <div class="pcont">
+        <p>1968年：<span class="blank show" data-ans="消費者保護基本法">消費者保護基本法</span>制定。国に<strong>国民生活センター</strong>、地方公共団体に<strong>消費生活センター</strong>が設置されました。</p>
+        <p>2004年：<span class="blank show" data-ans="消費者基本法">消費者基本法</span>に改正。消費者「保護」から消費者の「<span class="blank show" data-ans="自立支援">自立支援</span>」へ方針転換。</p>
+        <p>2009年：<span class="blank show" data-ans="消費者庁">消費者庁</span>が設立され、各省に分散していた消費者行政を一元化。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">消費者保護制度</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>制度</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="クーリング・オフ">クーリング・オフ</span></td><td>訪問販売などで代金支払い後でも一定期間内なら契約解除できる制度。</td></tr>
+            <tr><td><span class="blank show" data-ans="PL法（製造物責任法）">PL法（製造物責任法）</span></td><td>製造物の欠陥で消費者が損害を受けた場合、製造業者が責任を負う。</td></tr>
+            <tr><td><span class="blank show" data-ans="消費者契約法">消費者契約法</span></td><td>うそや強引な勧誘による契約の取り消し、一方的に不利な契約の無効を定める。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">都市問題</div>
+      <div class="pcont">
+        <p>東京・名古屋・大阪を含む<span class="blank show" data-ans="東海道メガロポリス">東海道メガロポリス</span>には日本の人口の約45%が集中しています。</p>
+        <p><span class="blank show" data-ans="ドーナツ化現象">ドーナツ化現象</span>……都市中心部の人口が減り郊外が増える現象。</p>
+        <p><span class="blank show" data-ans="スプロール現象">スプロール現象</span>……都市計画なく無秩序に宅地開発が広がる現象。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2">
+        <button class="chip" onclick="selChip(this,'u2')">ケネディ</button>
+        <button class="chip" onclick="selChip(this,'u2')">安全である権利</button>
+        <button class="chip" onclick="selChip(this,'u2')">知らされる権利</button>
+        <button class="chip" onclick="selChip(this,'u2')">選ぶ権利</button>
+        <button class="chip" onclick="selChip(this,'u2')">意見を反映させる権利</button>
+        <button class="chip" onclick="selChip(this,'u2')">消費者保護基本法</button>
+        <button class="chip" onclick="selChip(this,'u2')">消費者基本法</button>
+        <button class="chip" onclick="selChip(this,'u2')">自立支援</button>
+        <button class="chip" onclick="selChip(this,'u2')">消費者庁</button>
+        <button class="chip" onclick="selChip(this,'u2')">クーリング・オフ</button>
+        <button class="chip" onclick="selChip(this,'u2')">PL法（製造物責任法）</button>
+        <button class="chip" onclick="selChip(this,'u2')">消費者契約法</button>
+        <button class="chip" onclick="selChip(this,'u2')">東海道メガロポリス</button>
+        <button class="chip" onclick="selChip(this,'u2')">ドーナツ化現象</button>
+        <button class="chip" onclick="selChip(this,'u2')">スプロール現象</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>クーリング・オフについての説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,2)">① 製造物の欠陥で消費者が損害を受けた場合、製造業者が責任を負う制度。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,2)">② うそや強引な勧誘による契約を取り消せる制度。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,2)">③ 訪問販売などで代金支払い後でも一定期間内なら契約を解除できる制度。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,2)">④ 消費者が商品の安全性を審査できる制度。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解：③</strong><br>クーリング・オフは訪問販売・電話勧誘販売などで、購入後でも一定期間（通常8日間）以内であれば無条件で契約を解除できる制度。①はPL法、②は消費者契約法の説明。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>2004年に消費者保護基本法が消費者基本法に改正された主な変化として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q1',0,1)">① 消費者庁が新設され、消費者行政を一元化した。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',1,1)">② 消費者を「保護」する方針から、消費者の「自立支援」へと転換した。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',2,1)">③ クーリング・オフ制度が初めて導入された。</button>
+          <button class="uqc" onclick="ansUQ('u2q1',3,1)">④ PL法（製造物責任法）が制定された。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q1"><strong>正解：②</strong><br>2004年の改正で「消費者保護基本法」から「消費者基本法」へ。消費者を一方的に守る「保護」から、消費者が自ら権利を主張し行動できるよう支援する「自立支援」へ方針転換された。①は2009年の出来事。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>「スプロール現象」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q2',0,3)">① 都市の中心部の昼間人口が夜間より多くなる現象。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',1,3)">② 都市中心部から郊外へ人口が移動し、中心部の人口が空洞化する現象。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',2,3)">③ 大都市に人口・産業が集中する一極集中現象。</button>
+          <button class="uqc" onclick="ansUQ('u2q2',3,3)">④ 都市計画がないまま郊外の宅地が無秩序に虫食い状に広がる現象。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q2"><strong>正解：④</strong><br>スプロール現象は道路などの都市計画がないまま宅地開発が無秩序に広がる現象。①は昼夜間人口差、②はドーナツ化現象の説明。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u2',3)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u2',3)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u2" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元3: 四大公害・公害対策 ===== -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">四大公害訴訟と公害対策</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge red">四大公害訴訟</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>病名</th><th>地域</th><th>原因物質</th><th>企業</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="新潟水俣病">新潟水俣病</span></td><td>新潟県阿賀野川</td><td><span class="blank show" data-ans="有機水銀">有機水銀</span></td><td>昭和電工</td></tr>
+            <tr><td><span class="blank show" data-ans="四日市ぜんそく">四日市ぜんそく</span></td><td>三重県四日市市</td><td><span class="blank show" data-ans="亜硫酸ガス">亜硫酸ガス</span></td><td>コンビナート6社</td></tr>
+            <tr><td><span class="blank show" data-ans="イタイイタイ病">イタイイタイ病</span></td><td>富山県神通川</td><td><span class="blank show" data-ans="カドミウム">カドミウム</span></td><td>三井金属鉱業</td></tr>
+            <tr><td><span class="blank show" data-ans="水俣病">水俣病</span></td><td>熊本県水俣湾</td><td><span class="blank show" data-ans="有機水銀">有機水銀</span></td><td>チッソ</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box">すべて住民側の全面勝訴。明治時代の先駆けとして<span class="blank show" data-ans="足尾銅山鉱毒事件">足尾銅山鉱毒事件</span>があり、地元議員<span class="blank show" data-ans="田中正造">田中正造</span>が訴え続けました。</div>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">法整備の流れ</div>
+      <div class="pcont">
+        <p>1967年：<span class="blank show" data-ans="公害対策基本法">公害対策基本法</span>制定。ただし経済発展を妨げない範囲で行うという<span class="blank show" data-ans="経済調和条項">経済調和条項</span>が含まれ、1970年に廃止されました。</p>
+        <p>1971年：<span class="blank show" data-ans="環境庁">環境庁</span>設置。</p>
+        <p>1993年：<span class="blank show" data-ans="環境基本法">環境基本法</span>制定（公害対策基本法を廃止）。1992年の<span class="blank show" data-ans="地球サミット">地球サミット</span>で採択された<span class="blank show" data-ans="リオ宣言">リオ宣言</span>を受けて制定されました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">公害対策のルール</div>
+      <div class="pcont">
+        <p>大気汚染防止法は<span class="blank show" data-ans="濃度規制">濃度規制</span>から<span class="blank show" data-ans="総量規制">総量規制</span>へ改正されました。</p>
+        <p><strong><span class="blank show" data-ans="汚染者負担（PPP）の原則">汚染者負担（PPP）の原則</span></strong>：1972年OECDが提唱。汚染者が汚染物質除去の費用を負担します。</p>
+        <p><strong><span class="blank show" data-ans="無過失責任の原則">無過失責任の原則</span></strong>：企業に過失がなくとも賠償責任を負わせる原則。大気汚染防止法・水質汚濁防止法で明文化されています。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3">
+        <button class="chip" onclick="selChip(this,'u3')">新潟水俣病</button>
+        <button class="chip" onclick="selChip(this,'u3')">有機水銀</button>
+        <button class="chip" onclick="selChip(this,'u3')">四日市ぜんそく</button>
+        <button class="chip" onclick="selChip(this,'u3')">亜硫酸ガス</button>
+        <button class="chip" onclick="selChip(this,'u3')">イタイイタイ病</button>
+        <button class="chip" onclick="selChip(this,'u3')">カドミウム</button>
+        <button class="chip" onclick="selChip(this,'u3')">水俣病</button>
+        <button class="chip" onclick="selChip(this,'u3')">有機水銀</button>
+        <button class="chip" onclick="selChip(this,'u3')">足尾銅山鉱毒事件</button>
+        <button class="chip" onclick="selChip(this,'u3')">田中正造</button>
+        <button class="chip" onclick="selChip(this,'u3')">公害対策基本法</button>
+        <button class="chip" onclick="selChip(this,'u3')">経済調和条項</button>
+        <button class="chip" onclick="selChip(this,'u3')">環境庁</button>
+        <button class="chip" onclick="selChip(this,'u3')">環境基本法</button>
+        <button class="chip" onclick="selChip(this,'u3')">地球サミット</button>
+        <button class="chip" onclick="selChip(this,'u3')">リオ宣言</button>
+        <button class="chip" onclick="selChip(this,'u3')">濃度規制</button>
+        <button class="chip" onclick="selChip(this,'u3')">総量規制</button>
+        <button class="chip" onclick="selChip(this,'u3')">汚染者負担（PPP）の原則</button>
+        <button class="chip" onclick="selChip(this,'u3')">無過失責任の原則</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>四大公害と原因物質の組み合わせとして誤っているものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,1)">① 水俣病 — 有機水銀（チッソ）</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,1)">② イタイイタイ病 — 亜硫酸ガス（三井金属鉱業）</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,1)">③ 四日市ぜんそく — 亜硫酸ガス（コンビナート6社）</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,1)">④ 新潟水俣病 — 有機水銀（昭和電工）</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解：②</strong><br>②誤り。イタイイタイ病の原因物質はカドミウム（三井金属鉱業）。亜硫酸ガスは四日市ぜんそくの原因。①③④はすべて正しい組み合わせ。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>「無過失責任の原則」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,2)">① 汚染者が汚染物質除去の費用を負担するという原則。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,2)">② 公害被害の訴訟では被害者が企業の故意を証明する必要があるという原則。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,2)">③ 企業に故意・過失がなくとも公害被害が発生すれば賠償責任を負わせるという原則。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,2)">④ 排出ガスの濃度が基準以下であれば責任を免除されるという原則。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解：③</strong><br>無過失責任の原則は、公害被害を受けた際に企業側の過失を被害者が証明することが困難なため、企業に過失がなくとも賠償責任を負わせるもの。①は汚染者負担（PPP）の原則。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u3',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u3',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u3" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元4: 地球環境・3R・国連の取り組み ===== -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">地球環境問題と国際的取り組み</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge red">地球環境問題</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>問題</th><th>主な原因</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="地球温暖化">地球温暖化</span></td><td>CO₂などの温室効果ガスの排出増加→海面上昇・自然災害増加</td></tr>
+            <tr><td><span class="blank show" data-ans="オゾン層破壊">オゾン層破壊</span></td><td><span class="blank show" data-ans="フロンガス">フロンガス</span>（冷蔵庫・クーラーの冷媒）の放出→紫外線増加・皮膚がん増加</td></tr>
+            <tr><td><span class="blank show" data-ans="酸性雨">酸性雨</span></td><td>イオウ酸化物・窒素酸化物の排出→森林枯死・湖沼の生物滅少</td></tr>
+            <tr><td>熱帯雨林破壊</td><td>焼畑・過放牧による森林伐採→砂漠化・野生生物減少</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">3R・循環型社会</div>
+      <div class="pcont">
+        <p>2001年<strong>循環型社会形成推進基本法</strong>で<span class="blank show" data-ans="3R">3R</span>の考え方が導入されました。</p>
+        <p>・<strong>Reduce</strong>（レデュース）：廃棄物を<span class="blank show" data-ans="削減する">削減する</span></p>
+        <p>・<strong>Reuse</strong>（リユーズ）：<span class="blank show" data-ans="再利用する">再利用する</span></p>
+        <p>・<strong>Recycle</strong>（リサイクル）：廃棄物を<span class="blank show" data-ans="再資源化">再資源化</span>して利用する</p>
+        <p>さらに<strong>Refuse</strong>（レジ袋・過剰包装を断る）を加えた<strong>4R運動</strong>も行われています。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">国連の取り組み</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>年</th><th>出来事</th></tr></thead>
+          <tbody>
+            <tr><td>1972年</td><td><span class="blank show" data-ans="国連人間環境会議">国連人間環境会議</span>（ストックホルム）「かけがえのない地球」。<span class="blank show" data-ans="UNEP">UNEP</span>（国連環境計画）設立。</td></tr>
+            <tr><td>1992年</td><td><span class="blank show" data-ans="地球サミット">地球サミット</span>（リオデジャネイロ）。「持続可能な開発」・<span class="blank show" data-ans="リオ宣言">リオ宣言</span>・アジェンダ21・気候変動枠組み条約。</td></tr>
+            <tr><td>1997年</td><td><span class="blank show" data-ans="京都議定書">京都議定書</span>（COP3）：先進国全体でCO₂を5%削減。2001年アメリカが脱退。</td></tr>
+            <tr><td>2015年</td><td><span class="blank show" data-ans="パリ協定">パリ協定</span>：2050年までにCO₂を現在の4〜7割削減。</td></tr>
+            <tr><td>2015年</td><td><span class="blank show" data-ans="SDGs">SDGs</span>（持続可能な開発目標）：17の目標・169の取り組み（2016〜2030年）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4">
+        <button class="chip" onclick="selChip(this,'u4')">地球温暖化</button>
+        <button class="chip" onclick="selChip(this,'u4')">オゾン層破壊</button>
+        <button class="chip" onclick="selChip(this,'u4')">フロンガス</button>
+        <button class="chip" onclick="selChip(this,'u4')">酸性雨</button>
+        <button class="chip" onclick="selChip(this,'u4')">3R</button>
+        <button class="chip" onclick="selChip(this,'u4')">削減する</button>
+        <button class="chip" onclick="selChip(this,'u4')">再利用する</button>
+        <button class="chip" onclick="selChip(this,'u4')">再資源化</button>
+        <button class="chip" onclick="selChip(this,'u4')">国連人間環境会議</button>
+        <button class="chip" onclick="selChip(this,'u4')">UNEP</button>
+        <button class="chip" onclick="selChip(this,'u4')">地球サミット</button>
+        <button class="chip" onclick="selChip(this,'u4')">リオ宣言</button>
+        <button class="chip" onclick="selChip(this,'u4')">京都議定書</button>
+        <button class="chip" onclick="selChip(this,'u4')">パリ協定</button>
+        <button class="chip" onclick="selChip(this,'u4')">SDGs</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>オゾン層破壊の主な原因として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,2)">① CO₂の排出増加</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,2)">② イオウ酸化物・窒素酸化物の排出</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,2)">③ フロンガスの放出</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,2)">④ 焼畑による森林破壊</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解：③</strong><br>オゾン層破壊の主な原因は冷蔵庫・クーラーの冷媒として使われていたフロンガスの放出。①はCO₂→地球温暖化、②は酸性雨、④は熱帯雨林破壊・砂漠化の原因。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>京都議定書（1997年・COP3）についての記述として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,3)">① 2050年までにCO₂を現在の4〜7割削減することを定めた。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,3)">② 発展途上国を含むすべての国がCO₂削減義務を負った。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,3)">③ SDGs（持続可能な開発目標）が採択された会議で合意された。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,3)">④ 先進国全体でCO₂を5%削減する数値目標が盛り込まれたが、2001年にアメリカが脱退した。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解：④</strong><br>京都議定書（1997年）は先進国全体でCO₂を5%削減という数値目標を初めて定めたが、2001年にアメリカが脱退した。①はパリ協定（2015年）の内容。②誤り（発展途上国には義務なし）。③誤り（SDGsは2015年）。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u4',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u4',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u4" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 過去問 ===== -->
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習 — 中小企業・消費者・公害問題</div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>中小企業についての記述として誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① 中小企業は企業数では全体の約99%を占める。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② 大企業と中小企業の生産性・収益性の格差による経済構造を「二重構造」という。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ 中小企業の下請けは不況時でも安定した受注が保証される。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ 高度な技術で未開拓分野に挑む中小企業をベンチャー企業という。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解：③</strong><br>③誤り。中小企業の下請けは不況時に発注削減・単価値切りにさらされ「景気変動の調整弁」として利用される。安定した受注が保証されるわけではない。①②④はすべて正しい。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>消費者保護に関する法律・制度の説明として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① PL法（製造物責任法）は訪問販売などで一定期間内なら契約を解除できる制度である。</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② クーリング・オフは製造物の欠陥により消費者が損害を受けた場合に製造業者が責任を負う制度である。</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ 消費者基本法（2004年）は消費者の「保護」から「自立支援」へと方針転換した法律である。</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ 消費者庁は1968年に設立された消費者行政の一元化機関である。</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解：③</strong><br>③正しい。2004年に消費者保護基本法が消費者基本法に改正され、消費者保護から自立支援へ転換した。①②は説明が逆（①はクーリング・オフ、②はPL法の内容）。④誤り（消費者庁は2009年設立）。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>四大公害訴訟についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 水俣病はカドミウムが原因でチッソが訴えられ、住民側が全面勝訴した。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 四日市ぜんそくは亜硫酸ガスが原因でコンビナート6社が訴えられ、住民側が全面勝訴した。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ イタイイタイ病は有機水銀が原因で三井金属鉱業が訴えられ、住民側が全面勝訴した。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 新潟水俣病は亜硫酸ガスが原因で昭和電工が訴えられ、住民側が全面勝訴した。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解：②</strong><br>②正しい。四日市ぜんそくは亜硫酸ガス（石油化学コンビナート6社）、住民側全面勝訴。①誤り（水俣病は有機水銀・チッソ）。③誤り（イタイイタイ病はカドミウム）。④誤り（新潟水俣病は有機水銀・昭和電工）。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>日本の公害・環境対策に関する出来事を古い順に正しく並べたものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① 環境基本法→公害対策基本法→環境庁設置→地球サミット</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② 公害対策基本法（1967）→環境庁設置（1971）→地球サミット（1992）→環境基本法（1993）</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ 環境庁設置→公害対策基本法→地球サミット→環境基本法</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ 地球サミット→公害対策基本法→環境庁設置→環境基本法</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解：②</strong><br>公害対策基本法（1967年）→環境庁設置（1971年）→地球サミット（1992年・リオデジャネイロ）→環境基本法（1993年）の順序が正しい。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>「汚染者負担（PPP）の原則」についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① 企業に過失がなくても公害被害が発生した場合は賠償責任を負わせる原則。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 排出する汚染物質の濃度が基準を下回れば、排出量は制限されないとする原則。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 1972年にOECDが提唱した、汚染者が汚染物質除去の費用を負担するという原則。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 消費者が購入した製品の欠陥による損害を製造者に請求できるという原則。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解：③</strong><br>汚染者負担（PPP＝Polluter-Pays Principle）の原則は1972年OECDが提唱した。汚染物質を排出した者がその除去・処理費用を負担するという原則。①は無過失責任の原則、④はPL法の内容。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>地球環境問題と原因の組み合わせとして誤っているものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① 地球温暖化 — CO₂などの温室効果ガスの排出増加</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② オゾン層破壊 — フロンガスの放出</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ 酸性雨 — CO₂の排出増加による海水の酸性化</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ 砂漠化 — 過放牧・過耕作による植生破壊</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解：③</strong><br>③誤り。酸性雨の原因はCO₂ではなく、イオウ酸化物・窒素酸化物（化石燃料の燃焼で排出）が雨水に溶けて硫酸・硝酸となることで発生する。CO₂→地球温暖化、フロン→オゾン層破壊。①②④はすべて正しい組み合わせ。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>京都議定書とパリ協定についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)">① 京都議定書は発展途上国を含むすべての国にCO₂削減義務を課した。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)">② パリ協定は1997年にCOP3で採択され、先進国全体で5%削減を目標とした。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)">③ 京都議定書（1997年）は先進国にのみ数値目標を課し、2001年にアメリカが脱退した。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)">④ パリ協定はアメリカが主導し、発展途上国のみを対象とした協定である。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解：③</strong><br>③正しい。京都議定書（1997年・COP3）は先進国に数値目標（5%削減）を課したが発展途上国には義務なし。2001年アメリカが脱退。①誤り（発展途上国に義務なし）。②誤り（パリ協定は2015年）。④誤り（パリ協定は全加盟国対象）。</div>
+  </div>
+
+</div><!-- /過去問 -->
+
+</div><!-- /main -->
+<script>
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function selChip(chip,u){selectChip(chip,u);}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let ok=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');ok++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  document.getElementById(`ub-score-${u}`).textContent=`${ok}/${total}問正解`;
+  document.getElementById(`ub-score-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+function judgeUnitQuiz(u,total){
+  const answered=document.querySelectorAll(`#uq-${u} .uqc.correct`).length;
+  document.getElementById(`uqs-${u}`).textContent=`${answered}/${total}問正解`;
+  document.getElementById(`uqs-${u}`).style.display='inline-block';
+}
+function resetUnitQuiz(u,total){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('on'));
+  document.getElementById(`uqs-${u}`).style.display='none';
+}
+function ansKakomon(qnum,selected,el){
+  const correctMap={1:2,2:2,3:1,4:1,5:2,6:2,7:2};
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉞ 国際収支・円高円安</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.05em}
+.hdr-nav{margin-left:auto;display:flex;gap:6px}
+.hdr-nav button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 10px;border-radius:5px;font-size:.75em;cursor:pointer;font-family:inherit}
+.hdr-nav button:hover{background:rgba(255,255,255,.25)}
+.view{display:none;padding:16px 12px 40px;max-width:760px;margin:0 auto}
+.view.active{display:block}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:18px;overflow:visible}
+.s-head-e{background:var(--blue);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-head-k{background:var(--red);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-body{padding:14px 14px 8px}
+.s-body p{margin-bottom:.6em}
+.blank{display:inline-block;min-width:5em;border-bottom:2px solid var(--gold);padding:0 4px;color:var(--gold);font-weight:700;cursor:pointer;transition:background .15s;vertical-align:middle;border-radius:3px 3px 0 0;font-size:.95em}
+.blank.filled{background:var(--drop);color:var(--ink);border-bottom-color:var(--green)}
+.blank.wrong{background:#fde8e8;color:var(--red);border-bottom-color:var(--red)}
+.blank.correct{background:#e8fde8;color:var(--green);border-bottom-color:var(--green)}
+.chip-area{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-top:1px dashed var(--border);background:#fafaf7;border-radius:0 0 9px 9px}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:3px 11px;font-size:.82em;cursor:pointer;transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--gold);background:var(--drop)}
+.chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}
+.chip.selected{background:var(--gold2);border-color:var(--gold);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 12px}
+.btn-s{border:none;border-radius:7px;padding:6px 14px;font-size:.82em;font-family:inherit;cursor:pointer;font-weight:700;transition:opacity .15s}
+.btn-s:hover{opacity:.8}
+.btn-start{background:var(--blue);color:#fff}
+.btn-check{background:var(--green);color:#fff}
+.btn-hint{background:var(--gold);color:#fff}
+.btn-retry{background:var(--muted);color:#fff}
+.challenge-msg{font-size:.85em;padding:4px 14px 8px;min-height:1.5em;color:var(--green);font-weight:700}
+.tip{position:relative;display:inline-block;border-bottom:1.5px dotted var(--blue);color:var(--blue);cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1a2a4a;color:#fff;font-size:.75em;padding:5px 9px;border-radius:6px;white-space:pre-wrap;max-width:240px;min-width:120px;line-height:1.5;z-index:10000;opacity:0;pointer-events:none;transition:opacity .18s;text-align:left}
+.tip:hover::after{opacity:1}
+.unit-quiz{margin:10px 14px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fafaf7}
+.unit-quiz-title{background:#e8eef8;padding:7px 12px;font-weight:700;font-size:.85em;border-radius:7px 7px 0 0;color:var(--blue)}
+.unit-quiz-q{padding:10px 12px 4px}
+.unit-quiz-qt{font-size:.88em;margin-bottom:6px;font-weight:700}
+.unit-quiz-num{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:.82em;margin-right:5px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.uqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.uqc:hover:not(:disabled){border-color:var(--blue);background:#eef2fa}
+.uqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.uqc.ng{background:#fde8e8;border-color:var(--red)}
+.uqc:disabled{cursor:default}
+.uqc-explain{font-size:.82em;color:var(--ink);background:#f0f4ff;border-left:3px solid var(--blue);padding:6px 10px;margin:2px 0 6px;border-radius:0 5px 5px 0;display:none}
+.uqc-explain.show{display:block}
+.unit-quiz-ctrl{padding:6px 12px 10px;display:flex;gap:6px}
+.btn-uq{border:none;border-radius:6px;padding:5px 13px;font-size:.8em;font-family:inherit;cursor:pointer;font-weight:700}
+.btn-uq-judge{background:var(--blue);color:#fff}
+.btn-uq-reset{background:var(--muted);color:#fff}
+.uq-result{font-size:.85em;padding:2px 12px 8px;font-weight:700;min-height:1.4em}
+.kq-block{margin-bottom:14px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.kq-head{padding:6px 12px;font-size:.82em;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border)}
+.kq-q{padding:10px 12px 6px;font-size:.88em;font-weight:700}
+.kq-choices{display:flex;flex-direction:column;gap:4px;padding:0 12px 10px}
+.kqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.kqc:hover:not(:disabled){border-color:var(--red);background:#fef5f5}
+.kqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.kqc.ng{background:#fde8e8;border-color:var(--red)}
+.kqc:disabled{cursor:default}
+.kq-explain{font-size:.82em;color:var(--ink);background:#fff8f8;border-left:3px solid var(--red);padding:6px 10px;margin:0 12px 8px;border-radius:0 5px 5px 0;display:none}
+.kq-explain.show{display:block}
+.gtbl{width:100%;border-collapse:collapse;font-size:.85em;margin:.5em 0}
+.gtbl th{background:var(--blue);color:#fff;padding:5px 8px;text-align:center;font-weight:700}
+.gtbl td{border:1px solid var(--border);padding:5px 8px;vertical-align:top}
+.gtbl tr:nth-child(even) td{background:#f5f5f0}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.section-title{font-weight:700;font-size:1.05em;margin:14px 0 6px;color:var(--blue);border-left:4px solid var(--blue);padding-left:8px}
+.memo{background:#fffbe6;border:1px solid #e6d97a;border-radius:7px;padding:8px 12px;font-size:.85em;margin:.6em 0}
+.flow-box{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:.6em 0;padding:10px 12px;background:#f0f4ff;border-radius:8px;font-size:.88em}
+.flow-item{background:#fff;border:1.5px solid var(--blue);border-radius:7px;padding:4px 10px;font-weight:700;color:var(--blue);text-align:center}
+.flow-item.red{border-color:var(--red);color:var(--red)}
+.flow-item.green{border-color:var(--green);color:var(--green)}
+.flow-arrow{color:var(--muted);font-size:1.1em;font-weight:700}
+.ex-box{background:#f8f8f0;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:.6em 0;font-size:.87em}
+.ex-box .ex-title{font-weight:700;color:var(--orange);margin-bottom:4px}
+.badge-plus{display:inline-block;background:#d4edda;color:#155724;border-radius:4px;padding:1px 7px;font-weight:700;font-size:.85em}
+.badge-minus{display:inline-block;background:#f8d7da;color:#721c24;border-radius:4px;padding:1px 7px;font-weight:700;font-size:.85em}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="hdr">
+  <div class="hdr-info">
+    <span class="hdr-sub">政治経済 GAMBA</span>
+    <span class="hdr-title">㉞ 国際収支・円高円安</span>
+  </div>
+  <div class="hdr-nav">
+    <button onclick="showView('vRead')">📖 説明</button>
+    <button onclick="showView('vKakomon')">📝 過去問</button>
+  </div>
+</div>
+
+<div id="vRead" class="view active">
+
+<!-- ① 国際収支の全体像 -->
+<div class="s-card">
+  <div class="s-head-e">① 国際収支の全体像</div>
+  <div class="s-body" id="body-u1">
+    <p><span class="blank show" data-ans="国際収支" onclick="fillBlank(this)">国際収支</span>とは、ある国が1年間に外国との間で行ったお金のやりとりをすべて記録したものです。</p>
+    <p>国際収支は大きく次の3つで構成されています。</p>
+    <table class="gtbl">
+      <tr><th>区分</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="経常収支" onclick="fillBlank(this)">経常収支</span></td><td>モノ・サービス・所得など「日常的な稼ぎ」の記録</td></tr>
+      <tr><td><span class="blank show" data-ans="資本移転等収支" onclick="fillBlank(this)">資本移転等収支</span></td><td>道路など社会インフラへの無償援助の記録</td></tr>
+      <tr><td><span class="blank show" data-ans="金融収支" onclick="fillBlank(this)">金融収支</span></td><td>投資・外貨準備など「資産の増減」の記録</td></tr>
+    </table>
+    <div class="memo">💡 <strong>国際収支の大原則</strong>：経常収支 ＋ 資本移転等収支 <strong>－</strong> 金融収支 ＝ 0 になります。「稼いだお金は必ずどこかに使われる」という法則です。</div>
+    <p>国際収支は「<span class="blank show" data-ans="複式簿記" onclick="fillBlank(this)">複式簿記</span>」のルールで記録されます。ひとつの取引を「原因（何をしたか）」と「結果（現金はどう動いたか）」の2か所に書きます。</p>
+    <div class="ex-box">
+      <div class="ex-title">📝 例：日本が自動車10兆円を輸出した</div>
+      <p>「原因」→ 経常収支の<strong>貿易収支</strong> <span class="badge-plus">＋10兆円</span>（モノを売った）</p>
+      <p>「結果」→ 金融収支の<strong>その他投資</strong> <span class="badge-plus">＋10兆円</span>（代金で預金が増えた）</p>
+    </div>
+  </div>
+  <div class="chip-area" id="chips-u1">
+    <span class="chip" onclick="selectChip(this,'u1')">国際収支</span>
+    <span class="chip" onclick="selectChip(this,'u1')">経常収支</span>
+    <span class="chip" onclick="selectChip(this,'u1')">資本移転等収支</span>
+    <span class="chip" onclick="selectChip(this,'u1')">金融収支</span>
+    <span class="chip" onclick="selectChip(this,'u1')">複式簿記</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u1')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u1')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u1')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u1')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u1"></div>
+  <div class="unit-quiz" id="uq-u1">
+    <div class="unit-quiz-title">📝 確認問題（単元①国際収支の全体像）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>国際収支の3つの区分として正しい組み合わせはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q0',0,2)">①貿易収支・サービス収支・金融収支</button>
+        <button class="uqc" onclick="ansUQ('u1q0',1,2)">②経常収支・貿易収支・金融収支</button>
+        <button class="uqc" onclick="ansUQ('u1q0',2,2)">③経常収支・資本移転等収支・金融収支</button>
+        <button class="uqc" onclick="ansUQ('u1q0',3,2)">④経常収支・資本移転等収支・投資収支</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q0"><strong>正解:③</strong><br>国際収支は「経常収支」「資本移転等収支」「金融収支」の3つで構成されます。貿易収支は経常収支の内訳の一つです。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>国際収支の大原則として正しい式はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q1',0,1)">①経常収支＋資本移転等収支＋金融収支＝0</button>
+        <button class="uqc" onclick="ansUQ('u1q1',1,1)">②経常収支＋資本移転等収支－金融収支＝0</button>
+        <button class="uqc" onclick="ansUQ('u1q1',2,1)">③経常収支－資本移転等収支＋金融収支＝0</button>
+        <button class="uqc" onclick="ansUQ('u1q1',3,1)">④経常収支＝金融収支</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>経常収支＋資本移転等収支－金融収支＝0 が正しい式です。金融収支だけ「－」になる点に注意しましょう。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>資本移転等収支に含まれるものとして最も適当なものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q2',0,2)">①海外への株式投資</button>
+        <button class="uqc" onclick="ansUQ('u1q2',1,2)">②外国人労働者の母国への送金</button>
+        <button class="uqc" onclick="ansUQ('u1q2',2,2)">③途上国への道路建設の無償援助</button>
+        <button class="uqc" onclick="ansUQ('u1q2',3,2)">④自動車の輸出</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q2"><strong>正解:③</strong><br>資本移転等収支は道路・港湾など社会インフラへの無償援助が該当します。①は金融収支、②は経常収支（第二次所得収支）、④は経常収支（貿易収支）です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u1',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u1')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u1"></div>
+  </div>
+</div>
+
+<!-- ② 経常収支の4つの内訳 -->
+<div class="s-card">
+  <div class="s-head-e">② 経常収支の4つの内訳</div>
+  <div class="s-body" id="body-u2">
+    <p>経常収支は以下の4つに分かれます。これが試験で最もよく問われる部分です。</p>
+    <table class="gtbl">
+      <tr><th>内訳</th><th>内容・具体例</th></tr>
+      <tr><td><span class="blank show" data-ans="貿易収支" onclick="fillBlank(this)">貿易収支</span></td><td>モノ（財貨）の輸出入。自動車・食品・機械など目に見えるモノのやりとり。輸出超過→黒字</td></tr>
+      <tr><td><span class="blank show" data-ans="サービス収支" onclick="fillBlank(this)">サービス収支</span></td><td>目に見えないサービスの取引。旅行・輸送運賃・特許料・保険など。訪日外国人が増える→黒字改善</td></tr>
+      <tr><td><span class="blank show" data-ans="第一次所得収支" onclick="fillBlank(this)">第一次所得収支</span></td><td>海外への投資から得た<strong>配当・利子</strong>、海外勤務者の<strong>賃金（雇用者報酬）</strong>。現在の日本の稼ぎ頭。</td></tr>
+      <tr><td><span class="blank show" data-ans="第二次所得収支" onclick="fillBlank(this)">第二次所得収支</span></td><td>対価なしの一方的移転。外国人労働者の本国送金・ODA（消費財の無償援助）など。多くは赤字。</td></tr>
+    </table>
+    <p class="section-title">🔍 具体例で理解しよう</p>
+    <div class="ex-box">
+      <div class="ex-title">貿易収支 — モノのやりとり</div>
+      <p>日本が自動車（モノ）を輸出 → <span class="badge-plus">＋（黒字）</span>　　石油（モノ）を輸入 → <span class="badge-minus">－（赤字）</span></p>
+    </div>
+    <div class="ex-box">
+      <div class="ex-title">サービス収支 — 目に見えないサービス</div>
+      <p>外国の航空会社のチケットを日本で購入 → <span class="badge-minus">－（赤字）</span>（外国のサービスにお金を払った）<br>訪日外国人が日本のホテルに泊まる → <span class="badge-plus">＋（黒字）</span>（日本のサービスを外国人が購入）</p>
+    </div>
+    <div class="ex-box">
+      <div class="ex-title">第一次所得収支 — 投資の「果実」</div>
+      <p>海外の工場（直接投資）から配当が入る → <span class="badge-plus">＋（黒字）</span><br>海外の株・債券（証券投資）から利子・配当が入る → <span class="badge-plus">＋（黒字）</span><br>海外出稼ぎ労働者の賃金が日本に入る → <span class="badge-plus">＋（黒字）</span></p>
+    </div>
+    <div class="memo">💡 <strong>日本の現状</strong>：かつては「貿易収支の黒字大国」でしたが、現在は<strong>第一次所得収支</strong>が稼ぎ頭です。エネルギー価格高騰・円安で貿易収支は赤字傾向ですが、海外投資からの配当・利子が莫大なため経常収支全体は黒字を保っています。</div>
+    <p>経常収支の計算式：<br>経常収支 ＝ <span class="blank show" data-ans="貿易収支" onclick="fillBlank(this)">貿易収支</span> ＋ <span class="blank show" data-ans="サービス収支" onclick="fillBlank(this)">サービス収支</span> ＋ <span class="blank show" data-ans="第一次所得収支" onclick="fillBlank(this)">第一次所得収支</span> ＋ <span class="blank show" data-ans="第二次所得収支" onclick="fillBlank(this)">第二次所得収支</span></p>
+  </div>
+  <div class="chip-area" id="chips-u2">
+    <span class="chip" onclick="selectChip(this,'u2')">貿易収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">サービス収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">第一次所得収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">第二次所得収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">貿易収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">サービス収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">第一次所得収支</span>
+    <span class="chip" onclick="selectChip(this,'u2')">第二次所得収支</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u2')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u2')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u2')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u2')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u2"></div>
+  <div class="unit-quiz" id="uq-u2">
+    <div class="unit-quiz-title">📝 確認問題（単元②経常収支の4つの内訳）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>海外への観光旅行の増加は、経常収支をどう変化させる傾向があるか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q0',0,1)">①改善（黒字増）させる</button>
+        <button class="uqc" onclick="ansUQ('u2q0',1,1)">②悪化（赤字増）させる</button>
+        <button class="uqc" onclick="ansUQ('u2q0',2,1)">③変化しない</button>
+        <button class="uqc" onclick="ansUQ('u2q0',3,1)">④第一次所得収支が改善する</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q0"><strong>正解:②</strong><br>海外観光旅行が増えると、外国のホテルや飲食店などのサービスにお金を払うことになります。これはサービス収支のマイナス（赤字）となり、経常収支を悪化させます。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>海外への出稼ぎ労働の増加は経常収支をどう変化させる傾向があるか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q1',0,0)">①改善（黒字増）させる</button>
+        <button class="uqc" onclick="ansUQ('u2q1',1,0)">②悪化（赤字増）させる</button>
+        <button class="uqc" onclick="ansUQ('u2q1',2,0)">③変化しない</button>
+        <button class="uqc" onclick="ansUQ('u2q1',3,0)">④貿易収支が改善する</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q1"><strong>正解:①</strong><br>海外で働いた賃金（雇用者報酬）が国内に送られてくるため、第一次所得収支がプラスになり、経常収支を改善させます。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>経常収支についての記述として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q2',0,0)">①旅行や輸送によって生じる収支が含まれる</button>
+        <button class="uqc" onclick="ansUQ('u2q2',1,0)">②雇用者報酬は含まれない</button>
+        <button class="uqc" onclick="ansUQ('u2q2',2,0)">③消費財の無償援助は含まれない</button>
+        <button class="uqc" onclick="ansUQ('u2q2',3,0)">④直接投資が含まれる</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q2"><strong>正解:①</strong><br>旅行・輸送はサービス収支として経常収支に含まれます。②雇用者報酬は第一次所得収支として含まれます。③消費財の無償援助は第二次所得収支として含まれます。④直接投資は金融収支です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u2',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u2')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u2"></div>
+  </div>
+</div>
+
+<!-- ③ 金融収支 -->
+<div class="s-card">
+  <div class="s-head-e">③ 金融収支</div>
+  <div class="s-body" id="body-u3">
+    <p><span class="blank show" data-ans="金融収支" onclick="fillBlank(this)">金融収支</span>は、海外との「資産・負債の増減」を記録するものです。</p>
+    <table class="gtbl">
+      <tr><th>項目</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="直接投資" onclick="fillBlank(this)">直接投資</span></td><td>海外に工場・子会社を設立するなど、<strong>経営支配を目的</strong>とした投資。対外直接投資が増えると<strong>黒字</strong>。</td></tr>
+      <tr><td><span class="blank show" data-ans="証券投資" onclick="fillBlank(this)">証券投資</span></td><td>利益目的で海外の株式・債券・外国国債に投資すること。<strong>経営支配が目的でない</strong>のが直接投資との違い。</td></tr>
+      <tr><td><span class="blank show" data-ans="外貨準備" onclick="fillBlank(this)">外貨準備</span></td><td>各国の中央銀行が保有する外貨の量。<span class="tip" data-tip="円安対策として政府が円を買いドルを売る介入。外貨準備のドルが減る。">為替介入</span>で使われる。</td></tr>
+      <tr><td>その他投資</td><td>現金・預金の増減。ほぼすべての取引の「結果」として動く。</td></tr>
+    </table>
+    <div class="memo">💡 <strong>直接投資は「黒字＝資産増加」</strong>：海外へ工場を建てるために1億円を支払った場合、1億円の工場という「対外資産」が増えたと考えるので<strong>黒字（プラス）</strong>として記録します。これは多くの生徒が混乱するポイントです。</div>
+    <p class="section-title">🔍 複式簿記の例題</p>
+    <div class="ex-box">
+      <div class="ex-title">日本が石油1億円分を輸入し、口座から支払った</div>
+      <p>「原因」→ 経常収支の<strong>貿易収支</strong> <span class="badge-minus">－1億円</span>（モノを輸入）</p>
+      <p>「結果」→ 金融収支の<strong>その他投資</strong> <span class="badge-minus">－1億円</span>（預金が減った）</p>
+    </div>
+    <div class="ex-box">
+      <div class="ex-title">日本企業が海外の株式50億円を配当目的で購入した</div>
+      <p>「原因」→ 金融収支の<strong>証券投資</strong> <span class="badge-plus">＋50億円</span>（対外資産が増えた）</p>
+      <p>「結果」→ 金融収支の<strong>その他投資</strong> <span class="badge-minus">－50億円</span>（購入代金で預金が減った）</p>
+    </div>
+  </div>
+  <div class="chip-area" id="chips-u3">
+    <span class="chip" onclick="selectChip(this,'u3')">金融収支</span>
+    <span class="chip" onclick="selectChip(this,'u3')">直接投資</span>
+    <span class="chip" onclick="selectChip(this,'u3')">証券投資</span>
+    <span class="chip" onclick="selectChip(this,'u3')">外貨準備</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u3')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u3')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u3')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u3')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u3"></div>
+  <div class="unit-quiz" id="uq-u3">
+    <div class="unit-quiz-title">📝 確認問題（単元③金融収支）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>直接投資の説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q0',0,3)">①利益目的で海外の株式・債券を購入すること</button>
+        <button class="uqc" onclick="ansUQ('u3q0',1,3)">②中央銀行が保有する外貨の量のこと</button>
+        <button class="uqc" onclick="ansUQ('u3q0',2,3)">③投機目的の資本移動の増加を意味する</button>
+        <button class="uqc" onclick="ansUQ('u3q0',3,3)">④海外工場の設立など、経営支配を目的とした投資</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q0"><strong>正解:④</strong><br>直接投資は海外支店・工場の設置など経営支配を目的とした投資です。①は証券投資、②は外貨準備の説明です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>対外直接投資が増えた場合、金融収支はどうなるか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q1',0,0)">①黒字（プラス）になる</button>
+        <button class="uqc" onclick="ansUQ('u3q1',1,0)">②赤字（マイナス）になる</button>
+        <button class="uqc" onclick="ansUQ('u3q1',2,0)">③変化しない</button>
+        <button class="uqc" onclick="ansUQ('u3q1',3,0)">④経常収支が悪化する</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q1"><strong>正解:①</strong><br>対外直接投資が増えると、海外に「工場・子会社」という対外資産が増えます。資産増加＝黒字（プラス）として記録されます。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>国際収支の項目A〜Cとその説明ア〜ウの組み合わせで正しいものはどれか。<br>A:経常収支　B:資本移転等収支　C:金融収支<br>ア:社会資本整備への無償援助　イ:直接投資・証券投資・外貨準備　ウ:貿易収支・サービス収支・第一次・第二次所得収支</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q2',0,3)">①A―ア　B―イ　C―ウ</button>
+        <button class="uqc" onclick="ansUQ('u3q2',1,3)">②A―イ　B―ウ　C―ア</button>
+        <button class="uqc" onclick="ansUQ('u3q2',2,3)">③A―ウ　B―イ　C―ア</button>
+        <button class="uqc" onclick="ansUQ('u3q2',3,3)">④A―ウ　B―ア　C―イ</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q2"><strong>正解:④</strong><br>A（経常収支）＝ウ（貿易・サービス・第一次・第二次所得収支）、B（資本移転等収支）＝ア（社会資本の無償援助）、C（金融収支）＝イ（直接投資・証券投資・外貨準備）です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u3',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u3')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u3"></div>
+  </div>
+</div>
+
+<!-- ④ 円高・円安 -->
+<div class="s-card">
+  <div class="s-head-e">④ 円高・円安の仕組みと影響</div>
+  <div class="s-body" id="body-u4">
+    <p><span class="blank show" data-ans="為替レート" onclick="fillBlank(this)">為替レート</span>（外国為替相場）とは、異なる通貨を交換するときの比率で、<span class="blank show" data-ans="外国為替市場" onclick="fillBlank(this)">外国為替市場</span>で決まります。</p>
+    <p class="section-title">円高と円安の基本</p>
+    <table class="gtbl">
+      <tr><th></th><th>円高（例：1ドル＝100円→50円）</th><th>円安（例：1ドル＝100円→150円）</th></tr>
+      <tr><td><strong>円の価値</strong></td><td>上がる（円が強い）</td><td>下がる（円が弱い）</td></tr>
+      <tr><td><strong>輸入</strong></td><td>安くなる → <span class="badge-plus">有利</span></td><td>高くなる → <span class="badge-minus">不利</span></td></tr>
+      <tr><td><strong>輸出</strong></td><td>割高になる → <span class="badge-minus">不利</span></td><td>割安になる → <span class="badge-plus">有利</span></td></tr>
+      <tr><td><strong>海外旅行</strong></td><td><span class="badge-plus">行きやすい</span></td><td><span class="badge-minus">行きにくい</span></td></tr>
+      <tr><td><strong>インバウンド</strong></td><td><span class="badge-minus">来にくい</span></td><td><span class="badge-plus">来やすい</span></td></tr>
+    </table>
+    <p class="section-title">為替レートが動く仕組み</p>
+    <p>円の<strong>需要が高まれば</strong> → <span class="blank show" data-ans="円高" onclick="fillBlank(this)">円高</span>、円の<strong>供給が増えれば</strong>（円が売られれば）→ <span class="blank show" data-ans="円安" onclick="fillBlank(this)">円安</span>になります。</p>
+    <div class="ex-box">
+      <div class="ex-title">💴 円高になる要因（円の需要↑）</div>
+      <p>・海外からの日本への投資拡大（外国人が円を買う）<br>・日本の金利上昇（円に換えて預金しようとする）<br>・日本の経常収支が黒字（輸出企業が外貨を円に換える）</p>
+    </div>
+    <div class="ex-box">
+      <div class="ex-title">💵 円安になる要因（円の供給↑）</div>
+      <p>・日本から海外への投資拡大（円を売って外貨を買う）<br>・日本の金利低下（外国に預金しようと円を売る）</p>
+    </div>
+    <p><strong>円高不況</strong>とは、円高によって輸出が減少し、貿易収支が赤字になり景気が沈滞することです。円高になると輸入業者の利益が増えることを<span class="blank show" data-ans="円高差益" onclick="fillBlank(this)">円高差益</span>といいます。</p>
+    <p>また円高は日本企業の海外への<span class="blank show" data-ans="直接投資" onclick="fillBlank(this)">直接投資</span>を増加させます（海外の土地・建物が割安になるため）。</p>
+  </div>
+  <div class="chip-area" id="chips-u4">
+    <span class="chip" onclick="selectChip(this,'u4')">為替レート</span>
+    <span class="chip" onclick="selectChip(this,'u4')">外国為替市場</span>
+    <span class="chip" onclick="selectChip(this,'u4')">円高</span>
+    <span class="chip" onclick="selectChip(this,'u4')">円安</span>
+    <span class="chip" onclick="selectChip(this,'u4')">円高差益</span>
+    <span class="chip" onclick="selectChip(this,'u4')">直接投資</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u4')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u4')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u4')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u4')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u4"></div>
+  <div class="unit-quiz" id="uq-u4">
+    <div class="unit-quiz-title">📝 確認問題（単元④円高・円安）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>海外からの日本への投資拡大は、為替レートをどう変化させるか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q0',0,0)">①円高の要因となる</button>
+        <button class="uqc" onclick="ansUQ('u4q0',1,0)">②円安の要因となる</button>
+        <button class="uqc" onclick="ansUQ('u4q0',2,0)">③為替レートは変化しない</button>
+        <button class="uqc" onclick="ansUQ('u4q0',3,0)">④第一次所得収支が悪化する</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q0"><strong>正解:①</strong><br>海外から日本への投資拡大は、外国人が円を買う（円の需要増）ことを意味するため、円高の要因となります。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>日米貿易摩擦（日本の黒字・米国の赤字）を是正するために有効な為替レートの変化はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q1',0,2)">①円安ドル高</button>
+        <button class="uqc" onclick="ansUQ('u4q1',1,2)">②ドル高のまま維持</button>
+        <button class="uqc" onclick="ansUQ('u4q1',2,2)">③円高ドル安</button>
+        <button class="uqc" onclick="ansUQ('u4q1',3,2)">④為替レートは無関係</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q1"><strong>正解:③</strong><br>円高になると日本の輸出品が割高になり輸出が減少します。日本の黒字が減り、貿易摩擦が是正されます。これがプラザ合意（1985年）の考え方です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>円高が日本企業の海外への直接投資を増加させる理由として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q2',0,2)">①円高だと輸入が不利になるから</button>
+        <button class="uqc" onclick="ansUQ('u4q2',1,2)">②円高だと国内金利が上昇するから</button>
+        <button class="uqc" onclick="ansUQ('u4q2',2,2)">③円高だと海外の土地・建物が割安になるから</button>
+        <button class="uqc" onclick="ansUQ('u4q2',3,2)">④円高だと輸出が増加するから</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q2"><strong>正解:③</strong><br>円高が進むと、同じ円でより多くの外貨に換えられます。海外の土地・建物・会社が割安になるため、企業は生産拠点を海外に移す直接投資を増やします。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u4',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u4')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u4"></div>
+  </div>
+</div>
+
+</div><!-- end vRead -->
+
+<!-- ========== 過去問 ========== -->
+<div id="vKakomon" class="view">
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習（国際収支・円高円安）</div>
+  <div class="s-body">
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ①</div>
+      <div class="kq-q">問1．経常収支についての記述として正しいものを選べ。</div>
+      <div class="kq-choices" id="kr1">
+        <button class="kqc" onclick="ansKakomon(1,0)">①経常収支には、旅行や輸送によって生じる収支が含まれる</button>
+        <button class="kqc" onclick="ansKakomon(1,1)">②経常収支に、雇用者報酬は含まれない</button>
+        <button class="kqc" onclick="ansKakomon(1,2)">③経常収支に、消費財の無償援助は含まれない</button>
+        <button class="kqc" onclick="ansKakomon(1,3)">④経常収支には、直接投資が含まれる</button>
+      </div>
+      <div class="kq-explain" id="ke1">旅行・輸送はサービス収支として経常収支に含まれます（①正解）。②雇用者報酬は第一次所得収支として含まれます。③消費財の無償援助は第二次所得収支として含まれます。④直接投資は金融収支です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ②</div>
+      <div class="kq-q">問2．国際収支の項目A〜CとそれぞれへのA〜Cの説明ア〜ウの組み合わせとして正しいものを選べ。<br>A:経常収支　B:資本移転等収支　C:金融収支<br>ア:社会資本整備支援のための外国での無償資金協力などからなる<br>イ:直接投資・証券投資・外貨準備などからなる<br>ウ:貿易収支・サービス収支・第一次所得収支・第二次所得収支からなる</div>
+      <div class="kq-choices" id="kr2">
+        <button class="kqc" onclick="ansKakomon(2,0)">①A―ア　B―イ　C―ウ</button>
+        <button class="kqc" onclick="ansKakomon(2,1)">②A―イ　B―ウ　C―ア</button>
+        <button class="kqc" onclick="ansKakomon(2,2)">③A―ウ　B―イ　C―ア</button>
+        <button class="kqc" onclick="ansKakomon(2,3)">④A―ウ　B―ア　C―イ</button>
+      </div>
+      <div class="kq-explain" id="ke2">A（経常収支）はウ（貿易・サービス・第一次・第二次所得収支）、B（資本移転等収支）はア（社会資本への無償援助）、C（金融収支）はイ（直接投資・証券投資・外貨準備）です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ③</div>
+      <div class="kq-q">問3．国際収支の一般的記述として最も適当なものを選べ。</div>
+      <div class="kq-choices" id="kr3">
+        <button class="kqc" onclick="ansKakomon(3,0)">①海外への出稼ぎ労働の増加は経常収支を改善させる傾向を持つ</button>
+        <button class="kqc" onclick="ansKakomon(3,1)">②海外への観光旅行の増加は、経常収支を改善させる傾向をもつ</button>
+        <button class="kqc" onclick="ansKakomon(3,2)">③社会資本のための対外援助の増大は、資本移転収支を改善させる傾向をもつ</button>
+        <button class="kqc" onclick="ansKakomon(3,3)">④他国企業による直接投資の増大は、金融収支を改善させる傾向をもつ</button>
+      </div>
+      <div class="kq-explain" id="ke3">①正解。出稼ぎ賃金（雇用者報酬）が第一次所得収支のプラスになるため経常収支が改善します。②海外旅行はサービス収支のマイナスで悪化。③対外援助は第二次所得収支（経常収支）に含まれ資本移転収支ではありません。④他国から投資を受けた場合は金融収支はマイナスです。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ④</div>
+      <div class="kq-q">問4．日本に住む学生が、外国のサービスを日本で購入する例として最も適当なものを選べ。</div>
+      <div class="kq-choices" id="kr4">
+        <button class="kqc" onclick="ansKakomon(4,0)">①卒業旅行のために、マレーシアの航空会社の航空券を、その会社のホームページで買った</button>
+        <button class="kqc" onclick="ansKakomon(4,1)">②通学のために、イタリアのメーカーの自転車を、郊外のショッピングモールで買った</button>
+        <button class="kqc" onclick="ansKakomon(4,2)">③フランス語習得のために、フランスで出版された童話の本を、市内の書店で買った</button>
+        <button class="kqc" onclick="ansKakomon(4,3)">④一人暮らしのために、タイで製造された掃除機を、近所の家電販売店で買った</button>
+      </div>
+      <div class="kq-explain" id="ke4">①正解。マレーシアの航空会社の航空券（輸送サービス）を購入しており、外国のサービスを日本で購入した例です。②〜④はモノ（財貨）の購入であり、貿易収支（財の取引）に該当します。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑤</div>
+      <div class="kq-q">問5．直接投資についての記述として最も適当なものを選べ。</div>
+      <div class="kq-choices" id="kr5">
+        <button class="kqc" onclick="ansKakomon(5,0)">①投機目的の資本移動の増加は、直接投資額の増加を意味する</button>
+        <button class="kqc" onclick="ansKakomon(5,1)">②企業の自国内での設備投資は、直接投資である</button>
+        <button class="kqc" onclick="ansKakomon(5,2)">③資本を回収する場合は、証券投資の方が直接投資よりも困難である</button>
+        <button class="kqc" onclick="ansKakomon(5,3)">④直接投資は、均衡状態から対外直接投資が増えると黒字になる</button>
+      </div>
+      <div class="kq-explain" id="ke5">④正解。対外直接投資が増えると、海外に工場・子会社という対外資産が増加するため金融収支は黒字（プラス）となります。①投機目的は証券投資。②自国内設備投資は直接投資ではありません。③証券投資の方が株の売却など回収が容易です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑥</div>
+      <div class="kq-q">問6．短期の資本移動に関連する記述として最も適当なものを選べ。</div>
+      <div class="kq-choices" id="kr6">
+        <button class="kqc" onclick="ansKakomon(6,0)">①短期の資本移動の中には、ヘッジファンドの急激な流入・流出のように世界経済を不安定化させるものがある</button>
+        <button class="kqc" onclick="ansKakomon(6,1)">②短期の資本移動が大量に発生したために、1980年代にアメリカは「双子の赤字」に陥った</button>
+        <button class="kqc" onclick="ansKakomon(6,2)">③短期の資本移動を規制するために、GATTのウルグアイ・ラウンドが開始された</button>
+        <button class="kqc" onclick="ansKakomon(6,3)">④短期の資本移動が投機的利益を追求してなされる場合には、商品の価格変動に影響を与えない</button>
+      </div>
+      <div class="kq-explain" id="ke6">①正解。ヘッジファンドなどの急激な資金移動は為替市場や株式市場を大きく揺さぶり世界経済を不安定化させます。②双子の赤字の主因は貿易摩擦と軍事費です。③ウルグアイ・ラウンドは貿易自由化の交渉です。</div>
+    </div>
+
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑦</div>
+      <div class="kq-q">問7．次の表は2000年における日本の国際収支を示したものである（単位：兆円）。<br>貿易収支：＋11.8　サービス収支：－4.4　第一次所得収支：＋8.2　第二次所得収支：－1.6<br>この表から計算した経常収支として正しいものを選べ。</div>
+      <div class="kq-choices" id="kr7">
+        <button class="kqc" onclick="ansKakomon(7,0)">①5.9兆円の黒字</button>
+        <button class="kqc" onclick="ansKakomon(7,1)">②7.4兆円の黒字</button>
+        <button class="kqc" onclick="ansKakomon(7,2)">③13.3兆円の黒字</button>
+        <button class="kqc" onclick="ansKakomon(7,3)">④14.0兆円の黒字</button>
+      </div>
+      <div class="kq-explain" id="ke7">経常収支＝貿易収支＋サービス収支＋第一次所得収支＋第二次所得収支＝＋11.8＋(－4.4)＋8.2＋(－1.6)＝<strong>＋14.0兆円の黒字</strong>です。</div>
+    </div>
+
+  </div>
+</div>
+</div><!-- end vKakomon -->
+
+<script>
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+var _selChip=null,_selUnit=null;
+function startUnitChallenge(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{b.classList.remove('show','filled','wrong','correct');b.textContent='　　　　';});
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>c.classList.remove('used','selected'));
+  _selChip=null;_selUnit=null;
+  document.getElementById('msg-'+u).textContent='語群からチップを選んでください。';
+}
+function selectChip(el,u){
+  if(el.classList.contains('used')) return;
+  if(_selChip) _selChip.classList.remove('selected');
+  _selChip=el;_selUnit=u;el.classList.add('selected');
+}
+function fillBlank(el){
+  if(!_selChip||_selUnit!==getUnit(el)) return;
+  el.textContent=_selChip.textContent;
+  el.classList.add('filled');el.classList.remove('show');
+  _selChip.classList.add('used');_selChip.classList.remove('selected');
+  _selChip=null;_selUnit=null;
+}
+function getUnit(el){
+  let p=el.closest('[id^="body-"]');
+  return p?p.id.replace('body-',''):null;
+}
+function checkUnit(u){
+  const body=document.getElementById('body-'+u);
+  let ok=0,ng=0;
+  body.querySelectorAll('.blank').forEach(b=>{
+    const ans=b.dataset.ans;
+    if(b.classList.contains('show')){ng++;}
+    else{
+      if(b.textContent.trim()===ans){b.classList.add('correct');b.classList.remove('wrong','filled');ok++;}
+      else{b.classList.add('wrong');b.classList.remove('correct','filled');ng++;}
+    }
+  });
+  const msg=document.getElementById('msg-'+u);
+  if(ng===0){msg.textContent='🎉 全問正解！素晴らしい！';msg.style.color='var(--green)';launchConfetti();}
+  else{msg.textContent=`${ok+ng}問中 ${ok}問正解 / ${ng}問不正解`;msg.style.color='var(--red)';}
+}
+function hintUnit(u){
+  const body=document.getElementById('body-'+u);
+  let shown=false;
+  body.querySelectorAll('.blank').forEach(b=>{
+    if(!shown&&!b.classList.contains('correct')){
+      if(b.classList.contains('show')){b.classList.remove('show');b.classList.add('filled');}
+      b.textContent=b.dataset.ans[0]+'…';shown=true;
+    }
+  });
+}
+function retryUnit(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{
+    b.textContent=b.dataset.ans;b.classList.add('show');b.classList.remove('filled','wrong','correct');
+  });
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>c.classList.remove('used','selected'));
+  _selChip=null;_selUnit=null;
+  document.getElementById('msg-'+u).textContent='';
+}
+function ansUQ(qid,chosen,correct){
+  document.querySelectorAll(`[onclick*="'${qid}'"]`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  const ex=document.getElementById('uqex-'+qid);
+  if(ex) ex.classList.add('show');
+}
+function judgeUnitQuiz(u,total){
+  let answered=new Set();
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{
+    if(b.classList.contains('ok')||b.classList.contains('ng')){
+      const m=b.getAttribute('onclick').match(/'([^']+)',\d+,\d+/);
+      if(m) answered.add(m[1]);
+    }
+  });
+  let correct=0;
+  answered.forEach(qid=>{
+    const okBtn=document.querySelector(`[onclick*="'${qid}'"].ok`);
+    if(okBtn){const m=okBtn.getAttribute('onclick').match(/'[^']+',(\d+),(\d+)/);if(m&&m[1]===m[2]) correct++;}
+  });
+  document.getElementById('uqr-'+u).textContent=`${total}問中 ${correct}問正解`;
+}
+function resetUnitQuiz(u){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.classList.remove('ok','ng');b.disabled=false;});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('show'));
+  document.getElementById('uqr-'+u).textContent='';
+}
+const correctMap={1:0,2:3,3:0,4:0,5:3,6:0,7:3};
+function ansKakomon(n,chosen){
+  const correct=correctMap[n];
+  document.querySelectorAll(`#kr${n} .kqc`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  document.getElementById('ke'+n).classList.add('show');
+}
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const pieces=Array.from({length:120},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,
+    r:Math.random()*6+3,c:`hsl(${Math.random()*360},90%,60%)`,
+    vx:(Math.random()-.5)*3,vy:Math.random()*4+2,rot:Math.random()*360,vr:(Math.random()-.5)*6
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+      ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    });
+    if(++frame<220) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>

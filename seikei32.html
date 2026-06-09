@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉜ 労働問題</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.05em}
+.hdr-nav{margin-left:auto;display:flex;gap:6px}
+.hdr-nav button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 10px;border-radius:5px;font-size:.75em;cursor:pointer;font-family:inherit}
+.hdr-nav button:hover{background:rgba(255,255,255,.25)}
+.view{display:none;padding:16px 12px 40px;max-width:760px;margin:0 auto}
+.view.active{display:block}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:18px;overflow:visible}
+.s-head-e{background:var(--blue);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-head-k{background:var(--red);color:#fff;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.95em;display:flex;align-items:center;gap:8px}
+.s-body{padding:14px 14px 8px}
+.s-body p{margin-bottom:.6em}
+.blank{display:inline-block;min-width:5em;border-bottom:2px solid var(--gold);padding:0 4px;color:var(--gold);font-weight:700;cursor:pointer;transition:background .15s;vertical-align:middle;border-radius:3px 3px 0 0;font-size:.95em}
+.blank.filled{background:var(--drop);color:var(--ink);border-bottom-color:var(--green)}
+.blank.wrong{background:#fde8e8;color:var(--red);border-bottom-color:var(--red)}
+.blank.correct{background:#e8fde8;color:var(--green);border-bottom-color:var(--green)}
+.chip-area{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-top:1px dashed var(--border);background:#fafaf7;border-radius:0 0 9px 9px}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:3px 11px;font-size:.82em;cursor:pointer;transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--gold);background:var(--drop)}
+.chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}
+.chip.selected{background:var(--gold2);border-color:var(--gold);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 12px}
+.btn-s{border:none;border-radius:7px;padding:6px 14px;font-size:.82em;font-family:inherit;cursor:pointer;font-weight:700;transition:opacity .15s}
+.btn-s:hover{opacity:.8}
+.btn-start{background:var(--blue);color:#fff}
+.btn-check{background:var(--green);color:#fff}
+.btn-hint{background:var(--gold);color:#fff}
+.btn-retry{background:var(--muted);color:#fff}
+.challenge-msg{font-size:.85em;padding:4px 14px 8px;min-height:1.5em;color:var(--green);font-weight:700}
+/* tip popup */
+.tip{position:relative;display:inline-block;border-bottom:1.5px dotted var(--blue);color:var(--blue);cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1a2a4a;color:#fff;font-size:.75em;padding:5px 9px;border-radius:6px;white-space:pre-wrap;max-width:220px;min-width:120px;line-height:1.5;z-index:10000;opacity:0;pointer-events:none;transition:opacity .18s;text-align:left}
+.tip:hover::after{opacity:1}
+/* unit quiz */
+.unit-quiz{margin:10px 14px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fafaf7}
+.unit-quiz-title{background:#e8eef8;padding:7px 12px;font-weight:700;font-size:.85em;border-radius:7px 7px 0 0;color:var(--blue)}
+.unit-quiz-q{padding:10px 12px 4px}
+.unit-quiz-qt{font-size:.88em;margin-bottom:6px;font-weight:700}
+.unit-quiz-num{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:.82em;margin-right:5px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.uqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.uqc:hover:not(:disabled){border-color:var(--blue);background:#eef2fa}
+.uqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.uqc.ng{background:#fde8e8;border-color:var(--red)}
+.uqc:disabled{cursor:default}
+.uqc-explain{font-size:.82em;color:var(--ink);background:#f0f4ff;border-left:3px solid var(--blue);padding:6px 10px;margin:2px 0 6px;border-radius:0 5px 5px 0;display:none}
+.uqc-explain.show{display:block}
+.unit-quiz-ctrl{padding:6px 12px 10px;display:flex;gap:6px}
+.btn-uq{border:none;border-radius:6px;padding:5px 13px;font-size:.8em;font-family:inherit;cursor:pointer;font-weight:700}
+.btn-uq-judge{background:var(--blue);color:#fff}
+.btn-uq-reset{background:var(--muted);color:#fff}
+.uq-result{font-size:.85em;padding:2px 12px 8px;font-weight:700;min-height:1.4em}
+/* past exam */
+.kq-block{margin-bottom:14px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.kq-head{padding:6px 12px;font-size:.82em;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border)}
+.kq-q{padding:10px 12px 6px;font-size:.88em;font-weight:700}
+.kq-choices{display:flex;flex-direction:column;gap:4px;padding:0 12px 10px}
+.kqc{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.83em;text-align:left;cursor:pointer;font-family:inherit;transition:all .15s}
+.kqc:hover:not(:disabled){border-color:var(--red);background:#fef5f5}
+.kqc.ok{background:#e4f7e4;border-color:var(--green);font-weight:700}
+.kqc.ng{background:#fde8e8;border-color:var(--red)}
+.kqc:disabled{cursor:default}
+.kq-explain{font-size:.82em;color:var(--ink);background:#fff8f8;border-left:3px solid var(--red);padding:6px 10px;margin:0 12px 8px;border-radius:0 5px 5px 0;display:none}
+.kq-explain.show{display:block}
+/* ans badge */
+.ans-badge{display:inline-block;font-size:.75em;border-radius:4px;padding:1px 6px;margin-left:5px;font-weight:700;vertical-align:middle}
+.ans-badge.ok{background:#d4edda;color:#155724}
+.ans-badge.ng{background:#f8d7da;color:#721c24}
+.ans-summary{font-size:.8em;margin-top:4px;padding:4px 8px;background:#f8f0d0;border-radius:5px;border-left:3px solid var(--gold)}
+/* gtbl */
+.gtbl{width:100%;border-collapse:collapse;font-size:.85em;margin:.5em 0}
+.gtbl th{background:var(--blue);color:#fff;padding:5px 8px;text-align:center;font-weight:700}
+.gtbl td{border:1px solid var(--border);padding:5px 8px;vertical-align:top}
+.gtbl tr:nth-child(even) td{background:#f5f5f0}
+/* confetti canvas */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+/* misc */
+.year-tag{display:inline-block;background:#eee;border-radius:4px;font-size:.72em;padding:1px 5px;margin-right:4px;color:#555;vertical-align:middle}
+.section-title{font-weight:700;font-size:1.05em;margin:14px 0 6px;color:var(--blue);border-left:4px solid var(--blue);padding-left:8px}
+.memo{background:#fffbe6;border:1px solid #e6d97a;border-radius:7px;padding:8px 12px;font-size:.85em;margin:.6em 0}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="hdr">
+  <div class="hdr-info">
+    <span class="hdr-sub">政治経済 GAMBA</span>
+    <span class="hdr-title">㉜ 労働問題</span>
+  </div>
+  <div class="hdr-nav">
+    <button onclick="showView('vRead')">📖 説明</button>
+    <button onclick="showView('vKakomon')">📝 過去問</button>
+  </div>
+</div>
+
+<!-- ========== 説明ビュー ========== -->
+<div id="vRead" class="view active">
+
+<!-- ① 世界の労働運動 -->
+<div class="s-card">
+  <div class="s-head-e">① 世界の労働運動</div>
+  <div class="s-body" id="body-u1">
+    <p>18世紀、イギリスの産業革命は資本主義経済を発展させました。当時は「どんな契約をしてもよい」という<span class="blank show" data-ans="契約自由の原則" onclick="fillBlank(this)">契約自由の原則</span>があり、労働者は資本家に対して弱い立場にありました。</p>
+    <p class="section-title">②イギリスの労働運動</p>
+    <p>1811年、あまりの過酷な労働に耐えられず、労働者が工場の機械を破壊する<span class="blank show" data-ans="ラッダイト運動" onclick="fillBlank(this)">ラッダイト運動</span>が起きました。イギリス政府により鎮圧されました。</p>
+    <p>1833年、労働運動が活発化し、世界初の労働者保護法である<span class="blank show" data-ans="工場法" onclick="fillBlank(this)">工場法</span>が成立しました。</p>
+    <p>1838年、<span class="blank show" data-ans="チャーチスト運動" onclick="fillBlank(this)">チャーチスト運動</span>が起きました。チャーチストとは憲章主義者のことで、労働者が参政権を求めた運動です。政府により弾圧されました。</p>
+    <p class="section-title">③アメリカの労働運動</p>
+    <p>1929年の世界恐慌後のニューディール政策の中で、労働者保護のための<span class="blank show" data-ans="ワグナー法" onclick="fillBlank(this)">ワグナー法</span>（全国労働関係法）が成立しました。</p>
+    <p>1947年、東西冷戦が激化する中で、共産党員の組合活動を禁止しストの一部を制限する<span class="blank show" data-ans="タフト＝ハーレー法" onclick="fillBlank(this)">タフト＝ハーレー法</span>（全国労使関係法）が成立しました。→労働者の弾圧</p>
+    <p class="section-title">④ILO 国際労働機関の設立</p>
+    <p>1919年、第一次大戦後にベルサイユ条約に基づいて、世界の労働者の労働条件の改善を図るため<span class="blank show" data-ans="ILO国際労働機関" onclick="fillBlank(this)">ILO国際労働機関</span>が設立されました。</p>
+  </div>
+  <div class="chip-area" id="chips-u1">
+    <span class="chip" onclick="selectChip(this,'u1')">ラッダイト運動</span>
+    <span class="chip" onclick="selectChip(this,'u1')">タフト＝ハーレー法</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ILO国際労働機関</span>
+    <span class="chip" onclick="selectChip(this,'u1')">工場法</span>
+    <span class="chip" onclick="selectChip(this,'u1')">チャーチスト運動</span>
+    <span class="chip" onclick="selectChip(this,'u1')">ワグナー法</span>
+    <span class="chip" onclick="selectChip(this,'u1')">契約自由の原則</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u1')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u1')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u1')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u1')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u1"></div>
+  <!-- 確認問題 u1 -->
+  <div class="unit-quiz" id="uq-u1">
+    <div class="unit-quiz-title">📝 確認問題（単元①世界の労働運動）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>1811年にイギリスで起きた、労働者が工場の機械を破壊した運動を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q0',0,1)">①チャーチスト運動</button>
+        <button class="uqc" onclick="ansUQ('u1q0',1,1)">②ラッダイト運動</button>
+        <button class="uqc" onclick="ansUQ('u1q0',2,1)">③ワグナー運動</button>
+        <button class="uqc" onclick="ansUQ('u1q0',3,1)">④ルッダイズム</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q0"><strong>正解:②</strong><br>ラッダイト運動（1811年）は、過酷な労働に耐えかねた労働者が工場の機械を破壊した運動です。イギリス政府により鎮圧されました。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>1919年に設立された、世界の労働者の労働条件改善を目的とする国際機関はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q1',0,2)">①WHO（世界保健機関）</button>
+        <button class="uqc" onclick="ansUQ('u1q1',1,2)">②ILO（国際労働機関）</button>
+        <button class="uqc" onclick="ansUQ('u1q1',2,2)">③IMF（国際通貨基金）</button>
+        <button class="uqc" onclick="ansUQ('u1q1',3,2)">④WTO（世界貿易機関）</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q1"><strong>正解:②</strong><br>ILO国際労働機関は、1919年の第一次大戦後にベルサイユ条約に基づいて設立されました。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>1929年の世界恐慌後のアメリカで、ニューディール政策の一環として成立した労働者保護法を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u1q2',0,0)">①タフト＝ハーレー法</button>
+        <button class="uqc" onclick="ansUQ('u1q2',1,0)">②ワグナー法</button>
+        <button class="uqc" onclick="ansUQ('u1q2',2,0)">③工場法</button>
+        <button class="uqc" onclick="ansUQ('u1q2',3,0)">④治安警察法</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u1q2"><strong>正解:②</strong><br>ワグナー法（全国労働関係法・1935年）は、ニューディール政策の一環として成立した労働者保護法です。タフト＝ハーレー法（1947年）はその後に成立し、共産党員の組合活動禁止など労働者を弾圧する性格の法律です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u1',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u1')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u1"></div>
+  </div>
+</div>
+
+<!-- ② 日本の労働運動・労働三権 -->
+<div class="s-card">
+  <div class="s-head-e">② 日本の労働運動・労働三権</div>
+  <div class="s-body" id="body-u2">
+    <p>日本は1894年の日清戦争後、工業化が急速に進み、労働運動が起きました。</p>
+    <p>1900年、政府は労働運動の活発化をおそれ、<span class="blank show" data-ans="治安警察法" onclick="fillBlank(this)">治安警察法</span>を制定し、労働組合を弾圧しました。</p>
+    <p>1911年、<span class="blank show" data-ans="工場法" onclick="fillBlank(this)">工場法</span>を制定しました。12歳未満の就労を禁止し、女子と15歳未満の労働者の労働を1日12時間以内としました。→「アメとムチ」の政策</p>
+    <p class="section-title">労働基本権（労働三権）</p>
+    <p>1946年の日本国憲法（第28条）で、<span class="blank show" data-ans="労働三権" onclick="fillBlank(this)">労働三権</span>が保障されました。</p>
+    <table class="gtbl">
+      <tr><th>権利</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="団結権" onclick="fillBlank(this)">団結権</span></td><td>労働組合の結成や加入など、自主的に団結する権利</td></tr>
+      <tr><td><span class="blank show" data-ans="団体交渉権" onclick="fillBlank(this)">団体交渉権</span></td><td>労働条件について使用者（使用者団体）と交渉する権利</td></tr>
+      <tr><td><span class="blank show" data-ans="団体行動権" onclick="fillBlank(this)">団体行動権</span>（争議権）</td><td>ストライキなどの争議行為を行う権利</td></tr>
+    </table>
+    <div class="memo">💡 <strong>労働基本権＝労働三権</strong>。憲法第28条に規定。団結権・団体交渉権・団体行動権の3つをまとめて「労働三権」といいます。</div>
+  </div>
+  <div class="chip-area" id="chips-u2">
+    <span class="chip" onclick="selectChip(this,'u2')">治安警察法</span>
+    <span class="chip" onclick="selectChip(this,'u2')">工場法</span>
+    <span class="chip" onclick="selectChip(this,'u2')">労働三権</span>
+    <span class="chip" onclick="selectChip(this,'u2')">団結権</span>
+    <span class="chip" onclick="selectChip(this,'u2')">団体交渉権</span>
+    <span class="chip" onclick="selectChip(this,'u2')">団体行動権</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u2')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u2')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u2')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u2')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u2"></div>
+  <!-- 確認問題 u2 -->
+  <div class="unit-quiz" id="uq-u2">
+    <div class="unit-quiz-title">📝 確認問題（単元②日本の労働運動・労働三権）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>1900年に日本政府が労働組合を弾圧するために制定した法律はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q0',0,1)">①工場法</button>
+        <button class="uqc" onclick="ansUQ('u2q0',1,1)">②治安警察法</button>
+        <button class="uqc" onclick="ansUQ('u2q0',2,1)">③治安維持法</button>
+        <button class="uqc" onclick="ansUQ('u2q0',3,1)">④労働組合法</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q0"><strong>正解:②</strong><br>治安警察法（1900年）は、労働運動の活発化を恐れた政府が制定した、労働組合を弾圧するための法律です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>労働三権として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q1',0,2)">①勤労権・団結権・団体行動権</button>
+        <button class="uqc" onclick="ansUQ('u2q1',1,2)">②団結権・団体交渉権・団体行動権</button>
+        <button class="uqc" onclick="ansUQ('u2q1',2,2)">③団結権・請願権・争議権</button>
+        <button class="uqc" onclick="ansUQ('u2q1',3,2)">④団体交渉権・団体行動権・勤労権</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q1"><strong>正解:②</strong><br>労働三権は、団結権・団体交渉権・団体行動権（争議権）の3つです。日本国憲法第28条で保障されています。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>日本国憲法何条で労働三権が保障されているか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u2q2',0,1)">①第25条</button>
+        <button class="uqc" onclick="ansUQ('u2q2',1,1)">②第27条</button>
+        <button class="uqc" onclick="ansUQ('u2q2',2,1)">③第28条</button>
+        <button class="uqc" onclick="ansUQ('u2q2',3,1)">④第29条</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u2q2"><strong>正解:③</strong><br>労働三権（団結権・団体交渉権・団体行動権）は日本国憲法第28条で保障されています。なお、第27条は勤労権、第25条は生存権です。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u2',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u2')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u2"></div>
+  </div>
+</div>
+
+<!-- ③ 労働三法 -->
+<div class="s-card">
+  <div class="s-head-e">③ 労働三法</div>
+  <div class="s-body" id="body-u3">
+    <table class="gtbl">
+      <tr><th>法律</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="労働基準法" onclick="fillBlank(this)">労働基準法</span></td><td>1947年制定。憲法第27条第2項に基づき、労働条件の最低基準を定める。監督機関は<span class="blank show" data-ans="労働基準監督署" onclick="fillBlank(this)">労働基準監督署</span>。1日8時間・週40時間以内など。</td></tr>
+      <tr><td><span class="blank show" data-ans="労働組合法" onclick="fillBlank(this)">労働組合法</span></td><td>団体交渉で合意した事項を<span class="blank show" data-ans="労働協約" onclick="fillBlank(this)">労働協約</span>といい、これに反する労働契約は無効。争議行為（ストライキ等）を保護。</td></tr>
+      <tr><td><span class="blank show" data-ans="労働関係調整法" onclick="fillBlank(this)">労働関係調整法</span></td><td>労働争議の予防・解決のための手続きを定める。<span class="blank show" data-ans="斡旋" onclick="fillBlank(this)">斡旋</span>・<span class="blank show" data-ans="調停" onclick="fillBlank(this)">調停</span>・<span class="blank show" data-ans="仲裁" onclick="fillBlank(this)">仲裁</span>の手続きを規定。</td></tr>
+    </table>
+    <p class="section-title">争議行為の種類</p>
+    <table class="gtbl">
+      <tr><th>種類</th><th>内容</th></tr>
+      <tr><td><span class="blank show" data-ans="ストライキ" onclick="fillBlank(this)">ストライキ</span></td><td>就業を拒否する（労働者側）</td></tr>
+      <tr><td><span class="blank show" data-ans="サボタージュ" onclick="fillBlank(this)">サボタージュ</span></td><td>作業能率を低下させる（労働者側）</td></tr>
+      <tr><td><span class="blank show" data-ans="ピケッティング" onclick="fillBlank(this)">ピケッティング</span></td><td>ストを破るのを防ぐため労働者が入口に座り込む（労働者側）</td></tr>
+      <tr><td><span class="blank show" data-ans="ロックアウト" onclick="fillBlank(this)">ロックアウト</span></td><td>労使関係のバランスが崩れた場合に会社側が事業所を一時閉鎖する（使用者側）</td></tr>
+    </table>
+    <div class="memo">💡 <strong>斡旋・調停・仲裁の違い</strong>：斡旋は自主的解決を促す、調停は三者委員会が調停案を提示、仲裁は公益委員のみで拘束力ある裁定を下す。</div>
+  </div>
+  <div class="chip-area" id="chips-u3">
+    <span class="chip" onclick="selectChip(this,'u3')">労働基準法</span>
+    <span class="chip" onclick="selectChip(this,'u3')">労働基準監督署</span>
+    <span class="chip" onclick="selectChip(this,'u3')">労働組合法</span>
+    <span class="chip" onclick="selectChip(this,'u3')">労働協約</span>
+    <span class="chip" onclick="selectChip(this,'u3')">労働関係調整法</span>
+    <span class="chip" onclick="selectChip(this,'u3')">斡旋</span>
+    <span class="chip" onclick="selectChip(this,'u3')">調停</span>
+    <span class="chip" onclick="selectChip(this,'u3')">仲裁</span>
+    <span class="chip" onclick="selectChip(this,'u3')">ストライキ</span>
+    <span class="chip" onclick="selectChip(this,'u3')">サボタージュ</span>
+    <span class="chip" onclick="selectChip(this,'u3')">ピケッティング</span>
+    <span class="chip" onclick="selectChip(this,'u3')">ロックアウト</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u3')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u3')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u3')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u3')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u3"></div>
+  <!-- 確認問題 u3 -->
+  <div class="unit-quiz" id="uq-u3">
+    <div class="unit-quiz-title">📝 確認問題（単元③労働三法）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>労働基準法で定められた1日の労働時間の上限はどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q0',0,2)">①6時間</button>
+        <button class="uqc" onclick="ansUQ('u3q0',1,2)">②7時間</button>
+        <button class="uqc" onclick="ansUQ('u3q0',2,2)">③8時間</button>
+        <button class="uqc" onclick="ansUQ('u3q0',3,2)">④10時間</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q0"><strong>正解:③</strong><br>労働基準法では、労働時間は1日8時間・週40時間を超えてはならないと定められています。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>労働組合が使用者と団体交渉で合意した事項を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q1',0,1)">①労働契約</button>
+        <button class="uqc" onclick="ansUQ('u3q1',1,1)">②労働協約</button>
+        <button class="uqc" onclick="ansUQ('u3q1',2,1)">③就業規則</button>
+        <button class="uqc" onclick="ansUQ('u3q1',3,1)">④労働基準</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q1"><strong>正解:②</strong><br>労働協約とは、労働組合と使用者（または使用者団体）が団体交渉で合意した事項をまとめたものです。これに反する労働契約は無効となります。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>労働関係調整法における「仲裁」の説明として正しいものはどれか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u3q2',0,2)">①斡旋員が労使に自主的解決を促す</button>
+        <button class="uqc" onclick="ansUQ('u3q2',1,2)">②三者構成の委員会が調停案を提示する</button>
+        <button class="uqc" onclick="ansUQ('u3q2',2,2)">③公益委員のみで構成される仲裁委員会が拘束力ある裁定を下す</button>
+        <button class="uqc" onclick="ansUQ('u3q2',3,2)">④裁判所が労働争議を最終解決する</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u3q2"><strong>正解:③</strong><br>仲裁は、公益委員のみで構成される仲裁委員会が拘束力のある裁定を下すものです。斡旋（自主的解決を促す）・調停（三者委員会が調停案提示）よりも強制力があります。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u3',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u3')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u3"></div>
+  </div>
+</div>
+
+<!-- ④ 近年の日本の労働問題 -->
+<div class="s-card">
+  <div class="s-head-e">④ 近年の日本の労働問題</div>
+  <div class="s-body" id="body-u4">
+    <p>1985年のプラザ合意による円高不況、その後のバブル景気崩壊後、企業は事業を再構築するために人員整理を行いました。これを<span class="blank show" data-ans="リストラクチャリング" onclick="fillBlank(this)">リストラクチャリング</span>といいます。</p>
+    <p>2018年、<span class="blank show" data-ans="働き方改革関連法" onclick="fillBlank(this)">働き方改革関連法</span>が制定されました。正規雇用者と非正規雇用者の不合理な待遇差を解消するため、同一労働同一賃金の導入などを含む法律です。</p>
+    <p>働き方改革では、一人ひとりの労働時間を短くして多くの労働者を雇用する、労働者同士で雇用を分け合う<span class="blank show" data-ans="ワークシェアリング" onclick="fillBlank(this)">ワークシェアリング</span>が試みられています。</p>
+    <p>1979年の国連の<span class="tip" data-tip="女性に対するあらゆる差別の撤廃を定めた国際条約。1979年に国連総会で採択。">女子差別撤廃条約</span>採択を受けて、日本では<span class="blank show" data-ans="男女雇用機会均等法" onclick="fillBlank(this)">男女雇用機会均等法</span>が1985年に定められました。</p>
+    <p>1999年、男女が対等な立場であらゆる社会活動に参加し、利益と責任を分かち合う社会の実現を目指す<span class="blank show" data-ans="男女参画社会基本法" onclick="fillBlank(this)">男女参画社会基本法</span>が制定されました。</p>
+    <p>現在、仕事と生活の調和した豊かな社会を求める<span class="blank show" data-ans="ワーク・ライフ・バランス" onclick="fillBlank(this)">ワーク・ライフ・バランス</span>の考え方が広まりつつあります。</p>
+  </div>
+  <div class="chip-area" id="chips-u4">
+    <span class="chip" onclick="selectChip(this,'u4')">リストラクチャリング</span>
+    <span class="chip" onclick="selectChip(this,'u4')">働き方改革関連法</span>
+    <span class="chip" onclick="selectChip(this,'u4')">ワークシェアリング</span>
+    <span class="chip" onclick="selectChip(this,'u4')">男女雇用機会均等法</span>
+    <span class="chip" onclick="selectChip(this,'u4')">男女参画社会基本法</span>
+    <span class="chip" onclick="selectChip(this,'u4')">ワーク・ライフ・バランス</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s btn-start" onclick="startUnitChallenge('u4')">🎯 チャレンジ開始</button>
+    <button class="btn-s btn-check" onclick="checkUnit('u4')">✅ 答え合わせ</button>
+    <button class="btn-s btn-hint" onclick="hintUnit('u4')">💡 ヒント</button>
+    <button class="btn-s btn-retry" onclick="retryUnit('u4')">🔄 リセット</button>
+  </div>
+  <div class="challenge-msg" id="msg-u4"></div>
+  <!-- 確認問題 u4 -->
+  <div class="unit-quiz" id="uq-u4">
+    <div class="unit-quiz-title">📝 確認問題（単元④近年の日本の労働問題）</div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>バブル崩壊後に企業が事業を再構築するため行った人員整理を何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q0',0,0)">①ワークシェアリング</button>
+        <button class="uqc" onclick="ansUQ('u4q0',1,0)">②リストラクチャリング</button>
+        <button class="uqc" onclick="ansUQ('u4q0',2,0)">③アウトソーシング</button>
+        <button class="uqc" onclick="ansUQ('u4q0',3,0)">④ダウンサイジング</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q0"><strong>正解:②</strong><br>リストラクチャリングとは、企業が事業を再構築するために行う人員整理のことです。バブル崩壊後の日本企業で広く行われました。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>男女雇用機会均等法が制定されたのはいつか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q1',0,2)">①1979年</button>
+        <button class="uqc" onclick="ansUQ('u4q1',1,2)">②1985年</button>
+        <button class="uqc" onclick="ansUQ('u4q1',2,2)">③1999年</button>
+        <button class="uqc" onclick="ansUQ('u4q1',3,2)">④2018年</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q1"><strong>正解:②</strong><br>男女雇用機会均等法は1985年に制定されました。1979年は国連で女子差別撤廃条約が採択された年です。1999年は男女参画社会基本法の制定年です。</div>
+    </div>
+    <div class="unit-quiz-q">
+      <div class="unit-quiz-qt"><span class="unit-quiz-num">問3</span>一人ひとりの労働時間を短くして多くの労働者を雇用する、雇用の分かち合いを何というか。</div>
+      <div class="unit-quiz-choices">
+        <button class="uqc" onclick="ansUQ('u4q2',0,1)">①ワーク・ライフ・バランス</button>
+        <button class="uqc" onclick="ansUQ('u4q2',1,1)">②ワークシェアリング</button>
+        <button class="uqc" onclick="ansUQ('u4q2',2,1)">③テレワーク</button>
+        <button class="uqc" onclick="ansUQ('u4q2',3,1)">④フレックスタイム制</button>
+      </div>
+      <div class="uqc-explain" id="uqex-u4q2"><strong>正解:②</strong><br>ワークシェアリングとは、一人ひとりの労働時間を短くすることで総人数を増やし、多くの労働者を雇用する「雇用の分かち合い」の取り組みです。</div>
+    </div>
+    <div class="unit-quiz-ctrl">
+      <button class="btn-uq btn-uq-judge" onclick="judgeUnitQuiz('u4',3)">採点</button>
+      <button class="btn-uq btn-uq-reset" onclick="resetUnitQuiz('u4')">リセット</button>
+    </div>
+    <div class="uq-result" id="uqr-u4"></div>
+  </div>
+</div>
+
+</div><!-- end vRead -->
+
+<!-- ========== 過去問ビュー ========== -->
+<div id="vKakomon" class="view">
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習（労働問題）</div>
+  <div class="s-body">
+
+    <!-- 問1 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ①</div>
+      <div class="kq-q">問1．労働基本権（労働三権）に含まれないものはどれか。</div>
+      <div class="kq-choices" id="kr1">
+        <button class="kqc" onclick="ansKakomon(1,0)">①団結権</button>
+        <button class="kqc" onclick="ansKakomon(1,1)">②団体交渉権</button>
+        <button class="kqc" onclick="ansKakomon(1,2)">③団体行動権（争議権）</button>
+        <button class="kqc" onclick="ansKakomon(1,3)">④勤労権</button>
+      </div>
+      <div class="kq-explain" id="ke1">労働三権は団結権・団体交渉権・団体行動権（争議権）の3つです。勤労権（第27条）は労働三権には含まれず、別の権利です。</div>
+    </div>
+
+    <!-- 問2 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ②</div>
+      <div class="kq-q">問2．1947年に制定された、労働条件の最低基準を定めた法律はどれか。</div>
+      <div class="kq-choices" id="kr2">
+        <button class="kqc" onclick="ansKakomon(2,0)">①労働組合法</button>
+        <button class="kqc" onclick="ansKakomon(2,1)">②労働基準法</button>
+        <button class="kqc" onclick="ansKakomon(2,2)">③労働関係調整法</button>
+        <button class="kqc" onclick="ansKakomon(2,3)">④男女雇用機会均等法</button>
+      </div>
+      <div class="kq-explain" id="ke2">労働基準法（1947年）は、日本国憲法第27条第2項に基づき、労働条件の最低基準を定めた法律です。1日8時間・週40時間以内などを規定しています。</div>
+    </div>
+
+    <!-- 問3 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ③</div>
+      <div class="kq-q">問3．ストライキなどの労働争議を調整する機関で、「斡旋・調停・仲裁」の手続きを定めた法律はどれか。</div>
+      <div class="kq-choices" id="kr3">
+        <button class="kqc" onclick="ansKakomon(3,0)">①労働基準法</button>
+        <button class="kqc" onclick="ansKakomon(3,1)">②労働組合法</button>
+        <button class="kqc" onclick="ansKakomon(3,2)">③労働関係調整法</button>
+        <button class="kqc" onclick="ansKakomon(3,3)">④職業安定法</button>
+      </div>
+      <div class="kq-explain" id="ke3">労働関係調整法は、労働争議の予防・解決のための手続きを定めた法律です。行政機関である労働委員会が斡旋・調停・仲裁を行います。</div>
+    </div>
+
+    <!-- 問4 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ④</div>
+      <div class="kq-q">問4．使用者側の争議行為で、労使関係のバランスが崩れた場合に会社側が事業所を一時的に閉鎖する行為はどれか。</div>
+      <div class="kq-choices" id="kr4">
+        <button class="kqc" onclick="ansKakomon(4,0)">①ストライキ</button>
+        <button class="kqc" onclick="ansKakomon(4,1)">②サボタージュ</button>
+        <button class="kqc" onclick="ansKakomon(4,2)">③ピケッティング</button>
+        <button class="kqc" onclick="ansKakomon(4,3)">④ロックアウト</button>
+      </div>
+      <div class="kq-explain" id="ke4">ロックアウトは、ストライキなどの労働争議に対して、会社側が事業所などを一時的に閉鎖して対抗する手段です。労使関係のバランスが崩れ、会社側が著しく不利な状況に陥っている場合に認められます。</div>
+    </div>
+
+    <!-- 問5 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑤</div>
+      <div class="kq-q">問5．1919年に設立されたILO（国際労働機関）の設立の根拠となった条約はどれか。</div>
+      <div class="kq-choices" id="kr5">
+        <button class="kqc" onclick="ansKakomon(5,0)">①サンフランシスコ条約</button>
+        <button class="kqc" onclick="ansKakomon(5,1)">②ベルサイユ条約</button>
+        <button class="kqc" onclick="ansKakomon(5,2)">③ローマ条約</button>
+        <button class="kqc" onclick="ansKakomon(5,3)">④マーストリヒト条約</button>
+      </div>
+      <div class="kq-explain" id="ke5">ILO国際労働機関は、1919年の第一次大戦後、ベルサイユ条約に基づいて設立されました。世界の労働者の労働条件の改善を目的としています。</div>
+    </div>
+
+    <!-- 問6 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑥</div>
+      <div class="kq-q">問6．2018年に制定された、正規・非正規雇用者の待遇差を解消するために同一労働同一賃金の導入などを含む法律はどれか。</div>
+      <div class="kq-choices" id="kr6">
+        <button class="kqc" onclick="ansKakomon(6,0)">①男女雇用機会均等法</button>
+        <button class="kqc" onclick="ansKakomon(6,1)">②男女参画社会基本法</button>
+        <button class="kqc" onclick="ansKakomon(6,2)">③働き方改革関連法</button>
+        <button class="kqc" onclick="ansKakomon(6,3)">④労働者派遣法</button>
+      </div>
+      <div class="kq-explain" id="ke6">働き方改革関連法（2018年）は、正規雇用者と非正規雇用者の不合理な待遇差を解消するため、同一労働同一賃金の導入などを含む法律です。</div>
+    </div>
+
+    <!-- 問7 -->
+    <div class="kq-block">
+      <div class="kq-head">過去問 ⑦</div>
+      <div class="kq-q">問7．労働関係調整法における「調停」の説明として正しいものはどれか。</div>
+      <div class="kq-choices" id="kr7">
+        <button class="kqc" onclick="ansKakomon(7,0)">①斡旋員が労使双方に自主的解決を促す</button>
+        <button class="kqc" onclick="ansKakomon(7,1)">②使用者・労働者・公益委員の三者で構成される調停委員会が調停案を提示する</button>
+        <button class="kqc" onclick="ansKakomon(7,2)">③公益委員のみで構成される仲裁委員会が拘束力のある裁定を下す</button>
+        <button class="kqc" onclick="ansKakomon(7,3)">④裁判所が労働争議を最終解決する</button>
+      </div>
+      <div class="kq-explain" id="ke7">調停は、使用者・労働者・公益委員の三者で構成される調停委員会が調停案を提示し、受け入れを促す方法です。①は斡旋、③は仲裁の説明です。</div>
+    </div>
+
+  </div>
+</div>
+</div><!-- end vKakomon -->
+
+<script>
+// ===== view切替 =====
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== blank & chip =====
+var _selChip=null, _selUnit=null;
+
+function startUnitChallenge(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{
+    b.classList.remove('show','filled','wrong','correct');
+    b.textContent='　　　　';
+  });
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>{
+    c.classList.remove('used','selected');
+  });
+  _selChip=null; _selUnit=null;
+  document.getElementById('msg-'+u).textContent='語群からチップを選んでください。';
+}
+
+function selectChip(el,u){
+  if(el.classList.contains('used')) return;
+  if(_selChip){_selChip.classList.remove('selected');}
+  _selChip=el; _selUnit=u;
+  el.classList.add('selected');
+}
+
+function fillBlank(el){
+  if(!_selChip||_selUnit!==getUnit(el)) return;
+  el.textContent=_selChip.dataset?_selChip.textContent:_selChip.textContent;
+  el.textContent=_selChip.textContent;
+  el.classList.add('filled');
+  el.classList.remove('show');
+  _selChip.classList.add('used');
+  _selChip.classList.remove('selected');
+  _selChip=null; _selUnit=null;
+}
+
+function getUnit(el){
+  // body-u1 → u1
+  let p=el.closest('[id^="body-"]');
+  return p?p.id.replace('body-',''):null;
+}
+
+function checkUnit(u){
+  const body=document.getElementById('body-'+u);
+  let ok=0,ng=0;
+  body.querySelectorAll('.blank').forEach(b=>{
+    const ans=b.dataset.ans;
+    if(b.classList.contains('show')){
+      // not filled
+      ng++;
+    } else {
+      if(b.textContent.trim()===ans){
+        b.classList.add('correct'); b.classList.remove('wrong','filled'); ok++;
+      } else {
+        b.classList.add('wrong'); b.classList.remove('correct','filled'); ng++;
+      }
+    }
+  });
+  const total=ok+ng;
+  const msg=document.getElementById('msg-'+u);
+  if(ng===0){
+    msg.textContent='🎉 全問正解！素晴らしい！';
+    msg.style.color='var(--green)';
+    launchConfetti();
+  } else {
+    msg.textContent=`${total}問中 ${ok}問正解 / ${ng}問不正解`;
+    msg.style.color='var(--red)';
+  }
+}
+
+function hintUnit(u){
+  const body=document.getElementById('body-'+u);
+  let shown=false;
+  body.querySelectorAll('.blank').forEach(b=>{
+    if(!shown&&!b.classList.contains('correct')&&!b.classList.contains('show')){
+      const ans=b.dataset.ans;
+      b.textContent=ans[0]+'…';
+      shown=true;
+    } else if(!shown&&b.classList.contains('show')){
+      const ans=b.dataset.ans;
+      b.textContent=ans[0]+'…';
+      b.classList.remove('show');
+      b.classList.add('filled');
+      shown=true;
+    }
+  });
+}
+
+function retryUnit(u){
+  const body=document.getElementById('body-'+u);
+  body.querySelectorAll('.blank').forEach(b=>{
+    b.textContent=b.dataset.ans;
+    b.classList.add('show');
+    b.classList.remove('filled','wrong','correct');
+  });
+  document.getElementById('chips-'+u).querySelectorAll('.chip').forEach(c=>{
+    c.classList.remove('used','selected');
+  });
+  _selChip=null; _selUnit=null;
+  document.getElementById('msg-'+u).textContent='';
+}
+
+// ===== unit quiz =====
+function ansUQ(qid,chosen,correct){
+  const btns=document.querySelectorAll(`[onclick*="'${qid}'"]`);
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  const ex=document.getElementById('uqex-'+qid);
+  if(ex) ex.classList.add('show');
+}
+
+function judgeUnitQuiz(u,total){
+  const btns=document.querySelectorAll(`#uq-${u} .uqc`);
+  let answered=new Set();
+  btns.forEach(b=>{
+    if(b.classList.contains('ok')||b.classList.contains('ng')){
+      const m=b.getAttribute('onclick').match(/'([^']+)',\d+,\d+/);
+      if(m) answered.add(m[1]);
+    }
+  });
+  let correct=0;
+  answered.forEach(qid=>{
+    const okBtn=document.querySelector(`[onclick*="'${qid}'"].ok`);
+    if(okBtn){
+      const m=okBtn.getAttribute('onclick').match(/'[^']+',(\d+),(\d+)/);
+      if(m&&m[1]===m[2]) correct++;
+    }
+  });
+  document.getElementById('uqr-'+u).textContent=`${total}問中 ${correct}問正解`;
+}
+
+function resetUnitQuiz(u){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{
+    b.classList.remove('ok','ng');
+    b.disabled=false;
+  });
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('show'));
+  document.getElementById('uqr-'+u).textContent='';
+}
+
+// ===== 過去問 =====
+const correctMap={1:3,2:1,3:2,4:3,5:1,6:2,7:1};
+
+function ansKakomon(n,chosen){
+  const correct=correctMap[n];
+  const btns=document.querySelectorAll(`#kr${n} .kqc`);
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('ok');
+    else if(i===chosen) b.classList.add('ng');
+  });
+  const ex=document.getElementById('ke'+n);
+  if(ex) ex.classList.add('show');
+}
+
+// ===== confetti =====
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  const pieces=Array.from({length:120},()=>({
+    x:Math.random()*canvas.width, y:Math.random()*canvas.height-canvas.height,
+    r:Math.random()*6+3, c:`hsl(${Math.random()*360},90%,60%)`,
+    vx:(Math.random()-0.5)*3, vy:Math.random()*4+2,
+    rot:Math.random()*360, vr:(Math.random()-0.5)*6
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+      ctx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    });
+    if(++frame<220) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>

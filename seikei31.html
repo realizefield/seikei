@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治経済 GAMBA ㉛ 日本の農業問題</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--orange:#e67e22;--purple:#7b2d8b;--muted:#6b7a99;--border:#d8d3c8;--drop:#fffbe6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.9}
+.hdr{background:var(--ink);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:300;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-sub{font-size:.65em;opacity:.5;letter-spacing:.12em}
+.hdr-title{font-size:.95em;font-weight:700;letter-spacing:.03em}
+.main{max-width:860px;margin:0 auto;padding:20px 13px 160px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.s-head-e{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.s-icon{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84em;flex-shrink:0}
+.s-ht{font-size:.92em;font-weight:700;letter-spacing:.03em;flex:1}
+.s-body{padding:16px 18px}
+.person-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;padding-bottom:13px;border-bottom:1px dashed var(--border)}
+.person-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pbadge{background:var(--blue);color:#fff;font-size:.72em;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;flex-shrink:0}
+.pbadge.red{background:var(--red)}.pbadge.green{background:var(--green)}.pbadge.orange{background:var(--orange)}.pbadge.purple{background:var(--purple)}.pbadge.dk{background:#2c3e50}
+.pcont{flex:1;font-size:.93em}.pcont p{margin-bottom:8px}.pcont p:last-child{margin-bottom:0}.pcont strong{color:var(--blue)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:90px;height:27px;background:var(--drop);border:none;border-bottom:2.5px solid var(--ink);margin:0 3px;padding:0 7px;cursor:pointer;font-family:'BIZ UDPGothic',sans-serif;font-size:.9em;font-weight:700;color:var(--red);border-radius:3px 3px 0 0;transition:.12s;vertical-align:middle;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.blank:hover{background:#fff3b0}.blank.show{background:#eef3ff;border-color:var(--blue);color:var(--blue);cursor:default;pointer-events:none}.blank.ok{background:#d4f5e2;border-color:var(--green);color:var(--green)}.blank.ng{background:#ffe0e0;border-color:var(--red);color:var(--red)}
+.gtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84em}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.75}
+.gtbl thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.note-box{font-size:.83em;color:var(--muted);margin-top:9px;padding:8px 13px;background:#f0f4ff;border-radius:4px;border-left:3px solid var(--blue);line-height:1.7}
+.timeline-box{background:var(--drop);border:2px solid var(--gold);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.88em;line-height:2}
+.unit-wb{margin-top:20px;padding-top:20px;border-top:2px dashed var(--border)}
+.unit-wb-lbl{font-size:.76em;font-weight:700;color:var(--muted);margin-bottom:10px}
+.unit-wb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:36px}
+.chip{font-family:'BIZ UDPGothic',sans-serif;font-size:.84em;font-weight:700;background:var(--ink);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;transition:.12s}
+.chip:hover{background:#253060;transform:translateY(-1px)}.chip.sel{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.unit-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.unit-btn{font-family:'BIZ UDPGothic',sans-serif;font-size:.8em;font-weight:700;padding:7px 16px;border:none;border-radius:6px;cursor:pointer;transition:.12s}
+.unit-btn.challenge{background:var(--orange);color:#fff}.unit-btn.check{background:var(--green);color:#fff}.unit-btn.hint{background:var(--purple);color:#fff}
+.unit-btn.retry{background:var(--muted);color:#fff}.unit-btn.quiz{background:var(--blue);color:#fff}
+.unit-btn:hover{opacity:.88;transform:translateY(-1px)}
+.unit-score{font-size:.8em;font-weight:700;padding:6px 14px;background:var(--drop);border-radius:6px;color:var(--ink);margin-left:auto}
+.unit-quiz{display:none;margin-top:20px;padding:20px;background:#f8f9fa;border-radius:10px;border:2px solid var(--border)}
+.unit-quiz.on{display:block}
+.unit-quiz-title{font-size:.9em;font-weight:700;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.unit-quiz-q{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}
+.unit-quiz-q:last-of-type{border-bottom:none}
+.unit-quiz-qt{font-size:.9em;margin-bottom:12px;line-height:1.75}
+.unit-quiz-num{display:inline-block;background:var(--red);color:#fff;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:3px;margin-right:6px}
+.unit-quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.uqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.5}
+.uqc:hover{border-color:var(--blue);background:#eef3ff}
+.uqc.correct{background:#d4f5e2;border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.uqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.uqc-explain{display:none;font-size:.83em;background:#f0f8ff;border-radius:6px;padding:10px 13px;border-left:3px solid var(--blue);line-height:1.75;margin-top:7px}
+.uqc-explain.on{display:block}
+.s-head-k{background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.92em;font-weight:700;letter-spacing:.03em}
+.kq-block{padding:16px 18px;border-bottom:1px solid var(--border)}
+.kq-block:last-child{border-bottom:none}
+.kq-stem{font-size:.9em;line-height:1.8;margin-bottom:10px}
+.kq-num{display:inline-block;background:var(--red);color:#fff;font-size:.74em;font-weight:700;padding:2px 9px;border-radius:3px;margin-right:6px}
+.kq-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.kqc{font-family:'BIZ UDPGothic',sans-serif;font-size:.88em;padding:9px 13px;border:2px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;transition:.13s;text-align:left;line-height:1.55}
+.kqc:hover{border-color:var(--red);background:#fff5f5}
+.kqc.correct{background:#d4f5e2;border-color:var(--green);color:#1a6b3a;font-weight:700;cursor:default}
+.kqc.wrong{background:#ffe0e0;border-color:var(--red);color:var(--red);cursor:default}
+.kq-explain{display:none;font-size:.83em;background:#fff5f5;border-radius:6px;padding:10px 13px;border-left:3px solid var(--red);line-height:1.75;margin-top:6px}
+.kq-explain.on{display:block}
+.kq-result{font-size:.85em;font-weight:700;margin-bottom:6px;min-height:1.2em}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-info">
+    <div class="hdr-sub">政治経済 GAMBA</div>
+    <div class="hdr-title">㉛ 日本の農業問題</div>
+  </div>
+</div>
+<div class="main">
+
+<!-- ===== 単元1: 食糧管理法・農地改革・農業基本法 ===== -->
+<div class="s-card" data-unit="u1">
+  <div class="s-head-e"><div class="s-icon">1</div><div class="s-ht">食糧管理法・農地改革・農業基本法</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge red">食糧管理法と逆ザヤ</div>
+      <div class="pcont">
+        <p>1942年制定の<span class="blank show" data-ans="食糧管理法">食糧管理法</span>により、政府が農家から米を高く買い取る<span class="blank show" data-ans="生産者米価">生産者米価</span>を設定する一方、国民には安く販売する<span class="blank show" data-ans="消費者米価">消費者米価</span>を設定しました。</p>
+        <p>この買取価格と販売価格の差額を<span class="blank show" data-ans="逆ザヤ">逆ザヤ</span>といい、毎年の財政赤字（食糧管理特別会計の赤字）は税金で補われました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">農地改革と零細農家</div>
+      <div class="pcont">
+        <p>1945年GHQの指令による<span class="blank show" data-ans="農地改革">農地改革</span>で自作農が生まれましたが、農地の規模が小さく零細農家が多く残りました。</p>
+        <p>農業と工業の所得格差が拡大する中、働きざかりの男性は工場へ流出し、祖父・祖母・母親で行う<span class="blank show" data-ans="三ちゃん農業">三ちゃん農業</span>が増えました。</p>
+        <p>1961年に農業者の生産性向上を目指して<span class="blank show" data-ans="農業基本法">農業基本法</span>が制定されました。畜産・果樹などへの転換・規模拡大・機械化が進められましたが、機械購入費の返済に苦しむ<span class="blank show" data-ans="機械化貧乏">機械化貧乏</span>が現れ、<span class="blank show" data-ans="兼業農家">兼業農家</span>が増えました。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ — 空欄に当てはまる語を選べ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u1">
+        <button class="chip" onclick="selChip(this,'u1')">食糧管理法</button>
+        <button class="chip" onclick="selChip(this,'u1')">生産者米価</button>
+        <button class="chip" onclick="selChip(this,'u1')">消費者米価</button>
+        <button class="chip" onclick="selChip(this,'u1')">逆ザヤ</button>
+        <button class="chip" onclick="selChip(this,'u1')">農地改革</button>
+        <button class="chip" onclick="selChip(this,'u1')">三ちゃん農業</button>
+        <button class="chip" onclick="selChip(this,'u1')">農業基本法</button>
+        <button class="chip" onclick="selChip(this,'u1')">機械化貧乏</button>
+        <button class="chip" onclick="selChip(this,'u1')">兼業農家</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u1')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u1')" style="display:none" id="ub-check-u1">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u1')" style="display:none" id="ub-hint-u1">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u1')" style="display:none" id="ub-retry-u1">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u1')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u1" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u1">
+      <div class="unit-quiz-title">📝 単元1 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>「逆ザヤ」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q0',0,2)">① 農家が米を市場価格より安く売ることで生じる損失。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',1,2)">② 消費者が高すぎる米価を負担させられる状態。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',2,2)">③ 政府が農家から高く買い取り、国民には安く売ることで生じる財政赤字の差額。</button>
+          <button class="uqc" onclick="ansUQ('u1q0',3,2)">④ 輸入米と国産米の価格差のこと。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q0"><strong>正解：③</strong><br>逆ザヤとは食糧管理法下で政府が生産者米価（農家から高く買う）と消費者米価（国民に安く売る）の差額を財政から補填することで生じる赤字のこと。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>1961年制定の農業基本法の目的として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u1q1',0,1)">① 食糧管理法を廃止し、米の自由販売を認めること。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',1,1)">② 農業の生産性向上のため、畜産・果樹への転換や規模拡大・機械化を推進すること。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',2,1)">③ 農地改革を実施し小作農をなくすこと。</button>
+          <button class="uqc" onclick="ansUQ('u1q1',3,1)">④ 農産物の輸入自由化を進め消費者の利益を守ること。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u1q1"><strong>正解：②</strong><br>1961年の農業基本法は農業と工業の所得格差を縮小するため、畜産・果樹など利益性の高い作物への転換、経営規模拡大、機械化などによる生産性向上を目的とした。①は新食糧法（1994年）、③は農地改革（1945年）。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u1',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u1',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u1" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元2: 農業形態の分類 ===== -->
+<div class="s-card" data-unit="u2">
+  <div class="s-head-e"><div class="s-icon">2</div><div class="s-ht">農業形態の分類</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">専業・兼業別</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>農家類型</th><th>定義</th></tr></thead>
+          <tbody>
+            <tr><td><span class="blank show" data-ans="専業農家">専業農家</span></td><td>世帯の中に<span class="blank show" data-ans="兼業">兼業</span>従事者がいない農家</td></tr>
+            <tr><td><span class="blank show" data-ans="兼業農家">兼業農家</span></td><td>世帯の中に兼業従事者が<span class="blank show" data-ans="1人以上">1人以上</span>いる農家</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">主副業別</div>
+      <div class="pcont">
+        <table class="gtbl">
+          <thead><tr><th>農家類型</th><th>定義</th></tr></thead>
+          <tbody>
+            <tr><td><strong>主業農家</strong></td><td><span class="blank show" data-ans="農業">農業</span>所得が主で、<span class="blank show" data-ans="65歳未満">65歳未満</span>の自営農業従事者が年間<span class="blank show" data-ans="60日以上">60日以上</span>いる農家</td></tr>
+            <tr><td><strong>準主業農家</strong></td><td><span class="blank show" data-ans="農外">農外</span>所得が主で、65歳未満の自営農業従事者が年間60日以上いる農家</td></tr>
+            <tr><td><strong>副業的農家</strong></td><td>65歳未満の自営農業従事者が年間60日以上いない農家（高齢者のみで農業を営む）</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box">主業農家は農業が主な収入源。準主業農家は農業以外（農外）が主な収入で農業も続けている。副業的農家は主に65歳以上の高齢者のみで農業を行う。</div>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u2">
+        <button class="chip" onclick="selChip(this,'u2')">専業農家</button>
+        <button class="chip" onclick="selChip(this,'u2')">兼業</button>
+        <button class="chip" onclick="selChip(this,'u2')">兼業農家</button>
+        <button class="chip" onclick="selChip(this,'u2')">1人以上</button>
+        <button class="chip" onclick="selChip(this,'u2')">農業</button>
+        <button class="chip" onclick="selChip(this,'u2')">65歳未満</button>
+        <button class="chip" onclick="selChip(this,'u2')">60日以上</button>
+        <button class="chip" onclick="selChip(this,'u2')">農外</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u2')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u2')" style="display:none" id="ub-check-u2">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u2')" style="display:none" id="ub-hint-u2">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u2')" style="display:none" id="ub-retry-u2">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u2')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u2" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u2">
+      <div class="unit-quiz-title">📝 単元2 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>「準主業農家」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u2q0',0,3)">① 農業所得が主で、65歳未満の農業従事者が年間60日以上いる農家。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',1,3)">② 世帯内に兼業従事者がいない農家。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',2,3)">③ 65歳未満の農業従事者が年間60日以上おらず、高齢者のみで農業を行う農家。</button>
+          <button class="uqc" onclick="ansUQ('u2q0',3,3)">④ 農外所得が主で、65歳未満の農業従事者が年間60日以上いる農家。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u2q0"><strong>正解：④</strong><br>準主業農家は農外所得（農業以外の収入）が主であるが、65歳未満の農業従事者が年間60日以上いる農家。①は主業農家、②は専業農家、③は副業的農家の説明。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u2',1)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u2',1)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u2" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元3: 1970〜80年代の農政 ===== -->
+<div class="s-card" data-unit="u3">
+  <div class="s-head-e"><div class="s-icon">3</div><div class="s-ht">1970〜80年代の農政変化</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">1970年代：過剰米と新農政</div>
+      <div class="pcont">
+        <p>1970年代にパン食が広まり米の消費量が減少、<span class="blank show" data-ans="過剰米">過剰米</span>が増加。逆ザヤによる財政負担も拡大しました。</p>
+        <p>政府は<strong>新農政（総合農政）</strong>へ転換し、2つの政策を実施しました。</p>
+        <p>①<span class="blank show" data-ans="減反政策">減反政策</span>：生産者米価を抑制し、コメの作付面積を減らして生産を抑制。</p>
+        <p>②<span class="blank show" data-ans="自主流通米">自主流通米</span>制度：政府を通さずに流通できる米の制度を実施。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge">1980年代：輸入自由化圧力</div>
+      <div class="pcont">
+        <p>日本は<span class="blank show" data-ans="米">米</span>の輸入を禁止していましたが、対日貿易赤字を抱えるアメリカが農産物の輸入自由化を強く求めました。</p>
+        <p>1988年の日米農産物交渉の結果、1991年から<span class="blank show" data-ans="牛肉">牛肉</span>・<span class="blank show" data-ans="オレンジ">オレンジ</span>の輸入が自由化されました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">GATT・ラウンドの3原則</div>
+      <div class="pcont">
+        <p>1947年に<span class="blank show" data-ans="GATT（関税と貿易に関する一般協定）">GATT（関税と貿易に関する一般協定）</span>が作られました。3つの原則があります。</p>
+        <p>①<strong>自由</strong>：<span class="blank show" data-ans="非関税障壁">非関税障壁</span>（関税以外の輸入制限）の撤廃を目標。</p>
+        <p>②<strong>無差別</strong>：ある国への有利な条件を他国にも与える<span class="blank show" data-ans="最恵国待遇">最恵国待遇</span>の原則。</p>
+        <p>③<strong>多角</strong>：<span class="blank show" data-ans="多国間交渉（ラウンド）">多国間交渉（ラウンド）</span>でルールを決定。</p>
+        <p>例外として、発展途上国からの輸出に低い関税を認める<span class="blank show" data-ans="特恵関税制度">特恵関税制度</span>と、輸入急増時に一時的に制限できる<span class="blank show" data-ans="セーフガード（緊急輸入制限）">セーフガード（緊急輸入制限）</span>があります。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u3">
+        <button class="chip" onclick="selChip(this,'u3')">過剰米</button>
+        <button class="chip" onclick="selChip(this,'u3')">減反政策</button>
+        <button class="chip" onclick="selChip(this,'u3')">自主流通米</button>
+        <button class="chip" onclick="selChip(this,'u3')">米</button>
+        <button class="chip" onclick="selChip(this,'u3')">牛肉</button>
+        <button class="chip" onclick="selChip(this,'u3')">オレンジ</button>
+        <button class="chip" onclick="selChip(this,'u3')">GATT（関税と貿易に関する一般協定）</button>
+        <button class="chip" onclick="selChip(this,'u3')">非関税障壁</button>
+        <button class="chip" onclick="selChip(this,'u3')">最恵国待遇</button>
+        <button class="chip" onclick="selChip(this,'u3')">多国間交渉（ラウンド）</button>
+        <button class="chip" onclick="selChip(this,'u3')">特恵関税制度</button>
+        <button class="chip" onclick="selChip(this,'u3')">セーフガード（緊急輸入制限）</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u3')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u3')" style="display:none" id="ub-check-u3">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u3')" style="display:none" id="ub-hint-u3">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u3')" style="display:none" id="ub-retry-u3">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u3')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u3" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u3">
+      <div class="unit-quiz-title">📝 単元3 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>1970年代の「減反政策」の内容として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q0',0,2)">① 政府が農家から米の生産を引き受けて直接販売する政策。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',1,2)">② 輸入米の関税を下げて国内米価を安定させる政策。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',2,2)">③ コメの作付面積を減らして過剰米の生産を抑制する政策。</button>
+          <button class="uqc" onclick="ansUQ('u3q0',3,2)">④ 農家が政府を通さずに米を自由に販売できるようにする政策。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q0"><strong>正解：③</strong><br>減反政策は1970年代の過剰米対策として、生産者米価を抑制しコメの作付面積を減らすことで米の生産量を抑えた政策。④は自主流通米制度の説明。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>GATTの「最恵国待遇」の説明として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u3q1',0,3)">① 発展途上国からの輸入に低い関税を適用する制度。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',1,3)">② 輸入が急増した場合に一時的に制限できる制度。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',2,3)">③ 関税以外の輸入制限（非関税障壁）を撤廃するという原則。</button>
+          <button class="uqc" onclick="ansUQ('u3q1',3,3)">④ ある国に与えた有利な貿易条件を、すべての加盟国に同様に適用するという原則。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u3q1"><strong>正解：④</strong><br>最恵国待遇とはGATTの無差別原則の一つで、ある加盟国に与えた有利な貿易条件（低関税など）はすべての加盟国に同様に適用しなければならないというルール。①は特恵関税制度、②はセーフガード、③は自由原則の説明。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u3',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u3',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u3" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 単元4: ウルグアイラウンド・新食糧法・新農業基本法 ===== -->
+<div class="s-card" data-unit="u4">
+  <div class="s-head-e"><div class="s-icon">4</div><div class="s-ht">ウルグアイラウンドと農政の転換</div></div>
+  <div class="s-body">
+    <div class="person-row">
+      <div class="pbadge">GATTラウンドの歴史</div>
+      <div class="pcont">
+        <div class="timeline-box">
+          1947年 GATT締結<br>
+          1964〜67年 <span class="blank show" data-ans="ケネディラウンド">ケネディラウンド</span>：関税一括引き下げ<br>
+          1973〜79年 <span class="blank show" data-ans="東京ラウンド">東京ラウンド</span>：農作物の関税引き下げ・非関税障壁の撤廃<br>
+          1986〜94年 <span class="blank show" data-ans="ウルグアイラウンド">ウルグアイラウンド</span>：<span class="blank show" data-ans="例外なき関税化">例外なき関税化</span>を受け入れ、米の<span class="blank show" data-ans="ミニマムアクセス">ミニマムアクセス</span>（最低輸入義務量）を決定
+        </div>
+        <p>ウルグアイラウンドにより1995年から米の<span class="blank show" data-ans="部分開放">部分開放</span>、1999年に<span class="blank show" data-ans="関税化（自由化）">関税化（自由化）</span>が実施されました。</p>
+      </div>
+    </div>
+    <div class="person-row">
+      <div class="pbadge green">新食糧法・新農業基本法</div>
+      <div class="pcont">
+        <p>1994年：<span class="blank show" data-ans="新食糧法（食糧需給価格安定法）">新食糧法（食糧需給価格安定法）</span>が制定され、<span class="blank show" data-ans="食糧管理制度">食糧管理制度</span>が廃止されました。農家やJAがどこにでも自由に米を販売できるようになりました。</p>
+        <p>1999年：<span class="blank show" data-ans="新農業基本法">新農業基本法</span>が制定されました。食料自給率の低下・農業者の高齢化・耕作放棄地の増加・農村人口の減少などを背景に農業再生を目指しました。</p>
+        <p><span class="blank show" data-ans="食料安全保障論">食料安全保障論</span>：戦争や天候不順などに備え食料は自給すべきであり、そのためには輸入制限も許されるという考え方。</p>
+      </div>
+    </div>
+
+    <div class="unit-wb">
+      <div class="unit-wb-lbl">🏷 語群チャレンジ</div>
+      <div class="unit-wb-chips" id="uwb-chips-u4">
+        <button class="chip" onclick="selChip(this,'u4')">ケネディラウンド</button>
+        <button class="chip" onclick="selChip(this,'u4')">東京ラウンド</button>
+        <button class="chip" onclick="selChip(this,'u4')">ウルグアイラウンド</button>
+        <button class="chip" onclick="selChip(this,'u4')">例外なき関税化</button>
+        <button class="chip" onclick="selChip(this,'u4')">ミニマムアクセス</button>
+        <button class="chip" onclick="selChip(this,'u4')">部分開放</button>
+        <button class="chip" onclick="selChip(this,'u4')">関税化（自由化）</button>
+        <button class="chip" onclick="selChip(this,'u4')">新食糧法（食糧需給価格安定法）</button>
+        <button class="chip" onclick="selChip(this,'u4')">食糧管理制度</button>
+        <button class="chip" onclick="selChip(this,'u4')">新農業基本法</button>
+        <button class="chip" onclick="selChip(this,'u4')">食料安全保障論</button>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn challenge" onclick="startUnitChallenge('u4')">✏ チャレンジ開始</button>
+        <button class="unit-btn check" onclick="checkUnit('u4')" style="display:none" id="ub-check-u4">✔ 答え合わせ</button>
+        <button class="unit-btn hint" onclick="hintUnit('u4')" style="display:none" id="ub-hint-u4">📖 お手本</button>
+        <button class="unit-btn retry" onclick="retryUnit('u4')" style="display:none" id="ub-retry-u4">↺ もう一度</button>
+        <button class="unit-btn quiz" onclick="openUnitQuiz('u4')">📝 確認問題</button>
+        <span class="unit-score" id="ub-score-u4" style="display:none"></span>
+      </div>
+    </div>
+    <div class="unit-quiz" id="uq-u4">
+      <div class="unit-quiz-title">📝 単元4 確認問題</div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問1</span>ウルグアイラウンド（1986〜94年）の結果として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q0',0,3)">① 牛肉・オレンジの輸入が自由化された。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',1,3)">② 食糧管理法が制定され、政府が米の価格を管理することになった。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',2,3)">③ 関税の一括引き下げが合意された。</button>
+          <button class="uqc" onclick="ansUQ('u4q0',3,3)">④ 例外なき関税化を受け入れ、米のミニマムアクセス（最低輸入義務量）が決定された。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q0"><strong>正解：④</strong><br>ウルグアイラウンドで日本は米の輸入禁止という例外を認めてもらえず「例外なき関税化」を受け入れ、1995年から最低輸入義務量（ミニマムアクセス）による米の部分開放が始まった。①は1988年日米農産物交渉の結果、③はケネディラウンド。</div>
+      </div>
+      <div class="unit-quiz-q">
+        <div class="unit-quiz-qt"><span class="unit-quiz-num">問2</span>1994年制定の新食糧法（食糧需給価格安定法）の内容として正しいものを選べ。</div>
+        <div class="unit-quiz-choices">
+          <button class="uqc" onclick="ansUQ('u4q1',0,2)">① 減反政策を強化し、米の生産調整をさらに厳しくした。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',1,2)">② 米の輸入を完全に禁止し、食料自給率100%を目指した。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',2,2)">③ 食糧管理制度を廃止し、農家やJAが自由に米を販売できるようにした。</button>
+          <button class="uqc" onclick="ansUQ('u4q1',3,2)">④ 農業基本法を廃止し、農業の担い手育成を目指した。</button>
+        </div>
+        <div class="uqc-explain" id="uqex-u4q1"><strong>正解：③</strong><br>1994年の新食糧法（食糧需給価格安定法）は戦時中から続いた食糧管理制度を廃止し、政府が米の価格に介入するのではなく、農家やJAが市場で自由に米を販売できるようにした。</div>
+      </div>
+      <div class="unit-btns">
+        <button class="unit-btn check" onclick="judgeUnitQuiz('u4',2)">✔ 採点する</button>
+        <button class="unit-btn retry" onclick="resetUnitQuiz('u4',2)">↺ 再チャレンジ</button>
+        <span class="unit-score" id="uqs-u4" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 過去問 ===== -->
+<div class="s-card">
+  <div class="s-head-k">📝 過去問演習 — 日本の農業問題</div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr1"></div>
+    <div class="kq-stem"><span class="kq-num">問1</span>日本における農業や食品に関する出来事についての記述として最も適当なものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(1,0,this)">① 第二次世界大戦後、農地法が制定され、寄生地主制が復活した。</button>
+      <button class="kqc" onclick="ansKakomon(1,1,this)">② 農業基本法は、兼業化の促進による農業従事者の所得の増大をめざした。</button>
+      <button class="kqc" onclick="ansKakomon(1,2,this)">③ 高度経済成長期の後、地域の伝統的な食文化を見直し守っていくために、新食糧法が施行された。</button>
+      <button class="kqc" onclick="ansKakomon(1,3,this)">④ 食品の偽装表示などの事件をうけて、食の安全を確保するために、食品安全基本法が制定された。</button>
+    </div>
+    <div class="kq-explain" id="ke1"><strong>正解：④</strong><br>食品安全基本法は、食品の偽装表示問題などを背景に2003年に施行された。①誤り：農地法は寄生地主制の復活ではなく防止のために制定された。②誤り：農業基本法（1961年）の目標は農業の生産性引き上げと農業所得の増大で、兼業化の促進ではない。③誤り：新食糧法は1994年制定で食糧管理制度廃止のための法律であり、高度経済成長期後でもなく食文化保護が目的でもない。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr2"></div>
+    <div class="kq-stem"><span class="kq-num">問2</span>次のA〜Cは地域に存在するさまざまな資源を活用して地域経済の発展や農村の再生をめざす多様な活動の名称であり、ア〜ウはその具体例である。A〜Cとア〜ウの組み合わせとして最も適当なものを選べ。<br>A グリーン・ツーリズム　B スローフード　C 六次産業化<br>ア 都市住民が一定期間、農村に滞在し、農作業などに従事して、農村生活を体験する。<br>イ 農業者が、農産物の生産にとどまらず、その加工さらには販売を行って、農業と製造業とサービス業とを融合した地域ビジネスを展開する。<br>ウ 地域の伝統的な食文化を見直し、良質な食材を提供する生産者を支えて、食生活を改善し、持続可能な食文化を育てる。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(2,0,this)">① A—ア　B—イ　C—ウ</button>
+      <button class="kqc" onclick="ansKakomon(2,1,this)">② A—ア　B—ウ　C—イ</button>
+      <button class="kqc" onclick="ansKakomon(2,2,this)">③ A—イ　B—ア　C—ウ</button>
+      <button class="kqc" onclick="ansKakomon(2,3,this)">④ A—イ　B—ウ　C—ア</button>
+    </div>
+    <div class="kq-explain" id="ke2"><strong>正解：②（A—ア　B—ウ　C—イ）</strong><br>A グリーン・ツーリズムはアの農村滞在・農作業体験。B スローフードはウの伝統的食文化の見直し・食生活改善。C 六次産業化はイの農業者が生産（1次）・加工（2次）・販売（3次）を一体化すること（1×2×3＝6次）。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr3"></div>
+    <div class="kq-stem"><span class="kq-num">問3</span>新農業基本法（食料・農業・農村基本法）についての記述として正しいものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(3,0,this)">① 農産物の関税撤廃を規定した。</button>
+      <button class="kqc" onclick="ansKakomon(3,1,this)">② 農作物の選択的拡大を規定した。</button>
+      <button class="kqc" onclick="ansKakomon(3,2,this)">③ 食料の安定供給の確保を定めた。</button>
+      <button class="kqc" onclick="ansKakomon(3,3,this)">④ 農家の所得補償制度の廃止を定めた。</button>
+    </div>
+    <div class="kq-explain" id="ke3"><strong>正解：③</strong><br>1999年制定の新農業基本法（食料・農業・農村基本法）は、食料の安定供給の確保、農業の多面的機能の発揮、農業の持続的発展、農村振興をすべて目指している。①誤り（関税に関する記述はない）。②誤り（選択的拡大は1961年農業基本法の内容）。④誤り（所得補償制度の廃止は規定されていない）。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr4"></div>
+    <div class="kq-stem"><span class="kq-num">問4</span>企業活動の手法として第一次産業に従事している事業者が第二次産業や第三次産業に進出したり、これらとの連携を図ったりするものがあり、こうした手法は六次産業化と呼ばれることもある。第一次産業の事業者による次の取組みの事例A〜Cのうち、第二次産業と第三次産業との両方を含むものはどれか。<br>A 森林組合が、きのこを栽培し、道路沿いの直売所で販売する。<br>B 酪農家が、白ら生産した牛乳を原料として乳製品を製造し、農家直営のレストランで販売する。<br>C 漁業組合が、地引き網漁の体験ツアーを実施し、とれた魚介をその場で販売する。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(4,0,this)">① A</button>
+      <button class="kqc" onclick="ansKakomon(4,1,this)">② B</button>
+      <button class="kqc" onclick="ansKakomon(4,2,this)">③ C</button>
+      <button class="kqc" onclick="ansKakomon(4,3,this)">④ AとB</button>
+    </div>
+    <div class="kq-explain" id="ke4"><strong>正解：②（B）</strong><br>B：酪農家（1次）が牛乳を加工して乳製品を製造（2次製造業）し、農家直営レストランで販売（3次サービス業）→2次と3次の両方を含む。A：きのこ栽培（1次）＋直売所販売（3次のみ）。C：体験ツアー（3次サービス業のみ）→2次は含まない。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr5"></div>
+    <div class="kq-stem"><span class="kq-num">問5</span>高度経済成長期に日本で生じた現象についての記述として適当でないものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(5,0,this)">① 農村人口の減少に伴って、GNP（国民総生産）に占める農業生産の割合が低下した。</button>
+      <button class="kqc" onclick="ansKakomon(5,1,this)">② 農村人口の減少に伴って、農家戸数に占める第二種兼業農家の割合が低下した。</button>
+      <button class="kqc" onclick="ansKakomon(5,2,this)">③ 都市での労働需要の増加に伴って、都市労働者の賃金が上昇した。</button>
+      <button class="kqc" onclick="ansKakomon(5,3,this)">④ 都市での住宅需要の増加に伴って、都市の地価が上昇した。</button>
+    </div>
+    <div class="kq-explain" id="ke5"><strong>正解：②</strong><br>②誤り。農村人口の流出に伴い農業以外の収入が農業所得を上回る農家（第二種兼業農家）は増加した。農家戸数に占める第二種兼業農家の割合は高度経済成長期を通じて増加した。①③④はすべて正しい。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr6"></div>
+    <div class="kq-stem"><span class="kq-num">問6</span>日本の農業についての記述として最も適当なものを選べ。</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(6,0,this)">① 地域の農産物をその地域内で消費する動きは、地産地消と呼ばれる。</button>
+      <button class="kqc" onclick="ansKakomon(6,1,this)">② 環境保全や景観形成といった農業の機能を、ミニマム・アクセスという。</button>
+      <button class="kqc" onclick="ansKakomon(6,2,this)">③ 現在、GDPに占める農業の割合は1割程度である。</button>
+      <button class="kqc" onclick="ansKakomon(6,3,this)">④ 農家戸数全体の中で最も割合が高いのは、主業農家である。</button>
+    </div>
+    <div class="kq-explain" id="ke6"><strong>正解：①</strong><br>①正しい。地産地消は地域の農産物をその地域内で消費する動き。②誤り：ミニマム・アクセスは最低輸入義務量のこと（GATTウルグアイラウンドで日本が受け入れた米の最低輸入量）。農業の多面的機能のこと。③誤り：GDPに占める農業の割合は1%余り。④誤り：最も割合が高いのは副業的農家（約6割）。</div>
+  </div>
+
+  <div class="kq-block">
+    <div class="kq-result" id="kr7"></div>
+    <div class="kq-stem"><span class="kq-num">問7</span>日本の農業に関する法制度の変遷について調べ、次の表を作成した。表中の空欄【ウ】（1999年 食料・農業・農村基本法の内容）に当てはまる記述として最も適当なものを選べ。<br>（1952年 農地法、1961年 農業基本法、1995年 食糧管理制度廃止、1999年 食料・農業・農村基本法、2009年 農地法の改正）</div>
+    <div class="kq-choices">
+      <button class="kqc" onclick="ansKakomon(7,0,this)">① 農業と工業の生産性の格差を縮小するため、米作から音産や果樹などへの農業生産の選択的拡大がめざされることになった。</button>
+      <button class="kqc" onclick="ansKakomon(7,1,this)">② 国民生活の安定向上のため、食料の安定供給の確保や農業の多面的機能の発揮がめざされることになった。</button>
+      <button class="kqc" onclick="ansKakomon(7,2,this)">③ 地主制の復活を防止するため、農地の所有、賃貸、販売に対して厳しい規制が設けられた。</button>
+      <button class="kqc" onclick="ansKakomon(7,3,this)">④ 農地の有効利用を促進するため、一般法人による農地の賃貸借に対する規制が緩和された。</button>
+    </div>
+    <div class="kq-explain" id="ke7"><strong>正解：②</strong><br>1999年制定の食料・農業・農村基本法（新農業基本法）は、食料の安定供給の確保、農業の多面的機能の発揮、農業の持続的な発展、農村の振興をめざした。①は1961年農業基本法の内容。③は1952年農地法の内容。④は2009年農地法改正の内容。</div>
+  </div>
+
+</div><!-- /過去問セクション -->
+
+</div><!-- /main -->
+<script>
+function startUnitChallenge(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  blanks.forEach(b=>{b.classList.remove('show','ok','ng');b.textContent='';});
+  const chipsEl=document.getElementById(`uwb-chips-${u}`);
+  const words=[...blanks].map(b=>b.getAttribute('data-ans'));
+  const shuffled=words.sort(()=>Math.random()-.5);
+  chipsEl.innerHTML='';
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip';c.textContent=w;
+    c.onclick=()=>selectChip(c,u);
+    chipsEl.appendChild(c);
+  });
+  document.getElementById(`ub-check-${u}`).style.display='inline-block';
+  document.getElementById(`ub-hint-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='none';
+  document.getElementById(`ub-score-${u}`).style.display='none';
+}
+function selectChip(chip,u){
+  if(chip.classList.contains('sel')){chip.classList.remove('sel');return;}
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank:not(.show):not(.ok):not(.ng)`);
+  blanks.forEach(b=>{
+    b.onclick=()=>{
+      b.textContent=chip.textContent;b.classList.add('show');
+      chip.classList.remove('sel');chip.remove();
+      blanks.forEach(x=>x.onclick=null);
+    };
+  });
+}
+function selChip(chip,u){selectChip(chip,u);}
+function checkUnit(u){
+  const blanks=document.querySelectorAll(`[data-unit="${u}"] .blank`);
+  let ok=0,total=0;
+  blanks.forEach(b=>{
+    total++;
+    if(b.textContent===b.getAttribute('data-ans')){b.classList.add('ok');b.classList.remove('ng');ok++;}
+    else{b.classList.add('ng');b.classList.remove('ok');}
+  });
+  document.getElementById(`ub-score-${u}`).textContent=`${ok}/${total}問正解`;
+  document.getElementById(`ub-score-${u}`).style.display='inline-block';
+  document.getElementById(`ub-retry-${u}`).style.display='inline-block';
+  document.getElementById(`ub-check-${u}`).style.display='none';
+}
+function hintUnit(u){
+  document.querySelectorAll(`[data-unit="${u}"] .blank`).forEach(b=>{
+    if(!b.classList.contains('show')){b.textContent=b.getAttribute('data-ans');b.classList.add('show');}
+  });
+  document.querySelectorAll(`#uwb-chips-${u} .chip`).forEach(c=>c.remove());
+}
+function retryUnit(u){startUnitChallenge(u);}
+function openUnitQuiz(u){document.getElementById(`uq-${u}`).classList.toggle('on');}
+function ansUQ(qid,choice,correct){
+  const btns=event.target.parentElement.querySelectorAll('.uqc');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===choice&&choice!==correct)b.classList.add('wrong');
+  });
+  document.getElementById(`uqex-${qid}`).classList.add('on');
+}
+function judgeUnitQuiz(u,total){
+  const answered=document.querySelectorAll(`#uq-${u} .uqc.correct`).length;
+  document.getElementById(`uqs-${u}`).textContent=`${answered}/${total}問正解`;
+  document.getElementById(`uqs-${u}`).style.display='inline-block';
+}
+function resetUnitQuiz(u,total){
+  document.querySelectorAll(`#uq-${u} .uqc`).forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll(`#uq-${u} .uqc-explain`).forEach(e=>e.classList.remove('on'));
+  document.getElementById(`uqs-${u}`).style.display='none';
+}
+function ansKakomon(qnum,selected,el){
+  const correctMap={1:3,2:1,3:2,4:1,5:1,6:0,7:1};
+  const correct=correctMap[qnum];
+  const allBtns=el.parentElement.querySelectorAll('.kqc');
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  allBtns.forEach(b=>b.disabled=true);
+  if(selected===correct){
+    el.classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--green);font-weight:700">○ 正解！</span>';
+  } else {
+    el.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('kr'+qnum).innerHTML='<span style="color:var(--red);font-weight:700">✕ 不正解</span>';
+  }
+  document.getElementById('ke'+qnum).classList.add('on');
+}
+</script>
+</body>
+</html>

@@ -200,13 +200,17 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
     <div class="unit-hd">
       <span class="unit-num">第3章</span>
       <span class="unit-title">経済理論・企業・市場</span>
-      <span class="unit-badge">㉑〜㉗</span>
+      <span class="unit-badge">㉑〜㊱</span>
     </div>
     <div class="unit-body">
       <div class="group-label">💹 経済の基礎・企業と市場</div>
       <div class="sec-grid" id="grid-e1"></div>
       <div class="group-label">🏦 金融・財政・国民所得</div>
       <div class="sec-grid" id="grid-e2"></div>
+      <div class="group-label">📈 日本経済・労働問題</div>
+      <div class="sec-grid" id="grid-e3"></div>
+      <div class="group-label">🌐 国際経済・貿易体制</div>
+      <div class="sec-grid" id="grid-e4"></div>
     </div>
   </div>
 
@@ -276,9 +280,18 @@ const UNITS = [
   {id:'sk25',num:'㉕', title:'通貨と日本銀行の金融政策', sub:['通貨の機能・信用創造','日銀・金融政策'],              file:'seikei25.html',group:'e2'},
   {id:'sk26',num:'㉖', title:'財政のしくみと役割',       sub:['財政の機能・予算','公債・財政政策'],                  file:'seikei26.html',group:'e2'},
   {id:'sk27',num:'㉗', title:'国富・国民所得',           sub:['ストック・フロー・国富','GDP・GNI・三面等価'],        file:'seikei27.html',group:'e2'},
+  {id:'sk28',num:'㉘', title:'景気変動と戦後日本の経済', sub:['景気循環・経済成長率','戦後復興・高度成長・石油危機'],  file:'seikei28.html',group:'e3'},
+  {id:'sk29',num:'㉙', title:'プラザ合意とバブル経済',   sub:['プラザ合意・円高不況','バブル景気・バブル崩壊'],        file:'seikei29.html',group:'e3'},
+  {id:'sk30',num:'㉚', title:'中小企業・消費者・環境問題', sub:['中小企業・消費者保護','公害・地球環境問題'],          file:'seikei30.html',group:'e3'},
+  {id:'sk31',num:'㉛', title:'日本の農業問題',           sub:['農業の現状・食料自給率','農業政策・TPP'],              file:'seikei31.html',group:'e3'},
+  {id:'sk32',num:'㉜', title:'労働問題',                 sub:['世界の労働運動・労働三権','労働三法・近年の労働問題'],   file:'seikei32.html',group:'e3'},
+  {id:'sk33',num:'㉝', title:'社会保障制度',             sub:['世界の社会保障のあゆみ','日本の社会保障・少子高齢化'],   file:'seikei33.html',group:'e4'},
+  {id:'sk34',num:'㉞', title:'国際収支・円高円安',        sub:['国際収支の全体像・経常収支','金融収支・円高円安'],         file:'seikei34.html',group:'e4'},
+  {id:'sk35',num:'㉟', title:'国際分業・比較生産説',      sub:['自由貿易・保護貿易・比較優位','経常収支の計算練習'],        file:'seikei35.html',group:'e4'},
+  {id:'sk36',num:'㊱', title:'国際経済体制',              sub:['IMF＝GATT体制・ブレトンウッズ','WTO・ラウンド・地域統合'],  file:'seikei36.html',group:'e4'},
 ];
 
-const DONE_FILES=['seikei01.html','seikei02.html','seikei03.html','seikei04.html','seikei05.html','seikei06.html','seikei07.html','seikei08.html','seikei09.html','seikei10.html','seikei11.html','seikei12.html','seikei13.html','seikei14.html','seikei15.html','seikei16.html','seikei17.html','seikei18.html','seikei19.html','seikei20.html','seikei21.html','seikei22.html','seikei23.html','seikei24.html','seikei25.html','seikei26.html','seikei27.html'];
+const DONE_FILES=['seikei01.html','seikei02.html','seikei03.html','seikei04.html','seikei05.html','seikei06.html','seikei07.html','seikei08.html','seikei09.html','seikei10.html','seikei11.html','seikei12.html','seikei13.html','seikei14.html','seikei15.html','seikei16.html','seikei17.html','seikei18.html','seikei19.html','seikei20.html','seikei21.html','seikei22.html','seikei23.html','seikei24.html','seikei25.html','seikei26.html','seikei27.html','seikei28.html','seikei29.html','seikei30.html','seikei31.html','seikei32.html','seikei33.html','seikei34.html','seikei35.html','seikei36.html'];
 
 const LS_KEY='seikei_gamba_v1';
 const LS_CAL='seikei_cal_v1';
@@ -291,7 +304,7 @@ function getLast(id){return(STATUS[id]||{}).last||''}
 
 /* ── カード生成 ── */
 function buildCards(){
-  ['p1','p2','p3','s1','s2','e1','e2'].forEach(g=>{
+  ['p1','p2','p3','s1','s2','e1','e2','e3','e4'].forEach(g=>{
     const el=document.getElementById('grid-'+g);
     if(!el)return;
     el.innerHTML=UNITS.filter(u=>u.group===g).map(u=>{
