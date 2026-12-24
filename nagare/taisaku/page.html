@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>政経 共通テスト対策 ここがポイント</title>
+<style>
+:root{color-scheme:light;--bg:#f3f9ff;--line:#d7e7f7;--hd:#1188e6;--red:#d6273a;--sheet:#e2384a;--ink:#1f2a37;--sub:#5d6b7c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;min-height:44px}
+header{background:var(--hd);color:#fff;padding:16px}header .in,main{max-width:820px;margin:0 auto}h1{font-size:clamp(21px,5.5vw,30px);margin:0;line-height:1.3}header p{margin:6px 0 0;font-size:14px}header a{color:#fff;font-weight:700;display:inline-block;margin-right:14px}
+main{padding:12px 16px 100px}.cat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}.cat b{font-size:13px;color:var(--sub);width:100%}
+.cat button{font-size:14px;border-radius:999px}button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.modes{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;z-index:2}.modes button{flex:none;font-weight:700}.modes button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+h2{font-size:22px;margin:14px 0 8px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;overflow-wrap:anywhere}
+.a{background:var(--sheet);color:transparent;border-radius:4px;padding:0 4px;cursor:pointer;user-select:none;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}.a.on{background:#fde9ea;color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ch{display:block;width:100%;text-align:left;margin-top:8px}.ok{background:#e1f5e6!important;border-color:#2e8b57!important}.ng{background:#fde9ea!important;border-color:var(--red)!important}
+.ex{font-size:15px;color:var(--sub);margin:8px 0 0}.score{font-weight:900;color:var(--hd)}.tag{font-size:12px;background:var(--bg);border-radius:6px;padding:1px 6px;margin-right:6px}
+</style></head><body>
+<header><div class="in"><h1>政経 共通テスト対策<br>ここがポイント</h1><p>赤シート → 一問一答 → 正誤 → 類題 の順がおすすめです。1日1テーマで大丈夫です。</p><p><a href="index.html">🔊 図と解説で学ぶ</a><a href="../seikei_index.html">これまでの政経</a></p></div></header>
+<main><div id="units"></div><div class="modes" id="modes"></div><div id="view"></div></main>
+<script>
+const D=/*DATA*/;
+const MODES=[["p","赤シート"],["q","一問一答"],["t","正誤 ○×"],["r","類題"],["l","法律の変化"]];
+const $=id=>document.getElementById(id),KEY="seikei-taisaku:";
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+let U=load("u",D.units[0].id),M=load("m","p");if(!D.units.some(u=>u.id===U))U=D.units[0].id;
+const hide=s=>s.replace(/\[\[(.+?)\]\]/g,'<span class="a" role="button" tabindex="0">$1</span>');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(h){const t=document.createElement("template");t.innerHTML=h;return t.content.firstElementChild}
+function nav(){
+ $("units").innerHTML="";let c,box;
+ D.units.forEach(u=>{if(u.cat!==c){c=u.cat;box=el(`<div class="cat"><b>${c}</b></div>`);$("units").append(box)}
+  const done=load("s:"+u.id);const b=el(`<button aria-pressed="${u.id===U&&M!=="l"}">${u.title}${done!=null?` <small>${done}%</small>`:""}</button>`);
+  b.onclick=()=>{U=u.id;if(M==="l")M="p";render();$("modes").scrollIntoView()};box.append(b)});
+ $("modes").innerHTML="";MODES.forEach(([k,n])=>{const b=el(`<button aria-pressed="${k===M}">${n}</button>`);b.onclick=()=>{M=k;render()};$("modes").append(b)});
+}
+function allBtn(v){const r=el('<div class="row"><button>赤シートを全部はがす</button><button>全部かくす</button></div>');
+ r.children[0].onclick=()=>v.querySelectorAll(".a").forEach(a=>a.classList.add("on"));r.children[1].onclick=()=>v.querySelectorAll(".a").forEach(a=>a.classList.remove("on"));return r}
+function render(){
+ save("u",U);save("m",M);nav();const v=$("view");v.innerHTML="";const u=D.units.find(x=>x.id===U);
+ if(M==="l"){v.append(el("<h2>最近の法律・制度の変化</h2>"),el('<div class="card ex">2026年12月24日時点のまとめです。共通テストは教科書の内容が中心なので、直前の改正は「知っていると安心」くらいで大丈夫です。</div>'),allBtn(v));
+  D.laws.forEach(g=>{v.append(el(`<h2>${g.title}</h2>`));g.items.forEach(([tag,t])=>v.append(el(`<div class="card"><span class="tag">${{選:"選挙",安:"安全保障",労:"労働",税:"税",暮:"くらし",国:"国際",行:"行政",司:"司法",経:"経済"}[tag]}</span>${hide(t)}</div>`)))});return}
+ v.append(el(`<h2>${u.title}</h2>`));
+ if(M==="p"){v.append(allBtn(v));u.p.forEach((t,i)=>v.append(el(`<div class="card">${i+1}．${hide(t)}</div>`)));return}
+ if(M==="q"){v.append(allBtn(v));u.q.forEach(([q,a],i)=>v.append(el(`<div class="card">Q${i+1}．${q}<br>答え：<span class="a" role="button" tabindex="0">${a}</span></div>`)));return}
+ const list=shuffle([...u[M]]),score=el('<div class="card score" aria-live="polite"></div>');let n=0,ok=0;
+ const upd=()=>{score.textContent=`正解 ${ok} / ${n}（全${list.length}問）`;if(M==="r"&&n===list.length){save("s:"+U,Math.round(ok/n*100));nav()}};
+ list.forEach((x,i)=>{
+  const [q,choices,ans,ex]=M==="t"?[x[1],["○ 正しい","× 誤り"],x[0]?0:1,x[2]]:[x[0],shuffle([1,2,3,4].map(k=>x[k])),null,x[5]];
+  const card=el(`<div class="card">${i+1}．${M==="r"?'<span class="tag">共通テスト類題</span>':""}${q}</div>`),bs=[];
+  choices.forEach((c,k)=>{const b=el(`<button class="ch">${c}</button>`),right=M==="t"?k===ans:c===x[1];bs.push([b,right]);
+   b.onclick=()=>{if(card.dataset.done)return;card.dataset.done=1;n++;if(right)ok++;bs.forEach(([y,r])=>{if(r)y.classList.add("ok")});if(!right)b.classList.add("ng");card.append(el(`<p class="ex">${right?"⭕ 正解！":"❌ ここを確認しよう。"} ${ex}</p>`));upd()};card.append(b)});
+  v.append(card)});
+ v.append(score);upd();const again=el('<div class="row"><button>もう一度（順番を変える）</button></div>');again.firstChild.onclick=()=>{render();$("modes").scrollIntoView()};v.append(again);
+}
+document.addEventListener("click",e=>{const a=e.target.closest(".a");if(a)a.classList.toggle("on")});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("a")){e.preventDefault();e.target.classList.toggle("on")}});
+render();
+</script></body></html>

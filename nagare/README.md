@@ -17,3 +17,6 @@ VOICEVOXを起動して「make-audio.bat」をダブルクリックすると aud
 
 ## 単元の追加
 units/seNN.js を足して `node build.js` を実行します。画面の調整は app.html を編集します。
+
+## 共通テスト対策（taisaku.html）
+問題は taisaku/*.txt を直して `node taisaku/build.js`。法律の変化は taisaku/laws.txt（2026-12-24時点）。
