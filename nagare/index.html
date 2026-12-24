@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流れで覚える政治・経済</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f9ff;--paper:#fff;--ink:#1f2a37;--sub:#5d6b7c;--line:#d7e7f7;--red:#d6273a;--redbg:#fde9ea;--sheet:#e2384a;--green:#0a6cbd;--greenbg:#e3f1ff;--gold:#a96f00;--blue:#0b84e0;--hd:#1188e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--hd);color:#fff;padding:18px 16px 0}
+header .in{max-width:820px;margin:0 auto}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 4px;font-weight:900}
+.lead{margin:0 0 14px;font-size:14px;opacity:.92}
+.units{display:grid;gap:6px;padding-bottom:12px}
+.erarow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.eratabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.units .eratabs button{flex:1 1 0;justify-content:center;max-width:140px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;padding:6px 8px;font-weight:900;font-size:15px;min-height:42px;position:relative}
+.units .eratabs button[aria-selected=true]{background:#fff;color:var(--hd);border-color:#fff}
+.eratabs i{font-style:normal;font-size:9px;position:absolute;top:2px;right:4px}
+.erarow>span{flex:none;font-weight:900;font-size:13px;background:rgba(255,255,255,.95);color:var(--red);border-radius:8px;padding:2px 8px;margin-right:2px}
+.units button{flex:none;border:0;border-radius:999px;padding:4px 12px 4px 4px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;line-height:1.3;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.units button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px}
+.units button[aria-selected=true]{background:var(--bg);color:var(--hd)}.units button[aria-selected=true] b{background:var(--hd);color:#fff}
+.units button em{font-style:normal;font-size:11px;background:#fff;color:var(--hd);border-radius:999px;padding:0 6px;margin-left:2px}
+.units button[aria-selected=true] em{background:var(--greenbg)}
+.utitle{font-size:14px;margin:0 0 10px;opacity:.95}
+.modes{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.modes button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:44px}
+.modes button[aria-selected=true]{border-color:var(--red);background:var(--red);color:#fff}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.25;margin:22px 0 4px}
+h3{font-size:19px;line-height:1.4;margin:0 0 8px;color:var(--red)}
+.meta{color:var(--sub);font-size:14px;margin:0 0 10px}
+.catch{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.card p{margin:0 0 10px}
+.point{background:var(--greenbg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:6px}
+.point::before{content:"ここが大事！";display:block;font-weight:900;color:var(--green);font-size:13px}
+/* 赤シート語句 */
+.rs{color:var(--red);font-weight:700;border-radius:4px;padding:0 2px;cursor:pointer;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.gl{border-bottom:2px dotted var(--sub);cursor:pointer}
+body.sheet .rs:not(.open){color:transparent;background:var(--sheet);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+body.sheet .rs:not(.open) rt{color:transparent}
+body.sheet .rs.open{background:var(--redbg)}
+rt{font-size:10px;color:var(--sub);font-weight:500}
+/* イラスト */
+.illus{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper);margin:0 0 18px}
+.illus .img{aspect-ratio:16/9;background:linear-gradient(135deg,var(--redbg),var(--greenbg));display:grid;place-items:center;text-align:center;padding:16px;color:var(--sub);font-size:14px}
+.illus.tall .img{aspect-ratio:3/4;max-height:520px}
+.illus img{width:100%;height:100%;object-fit:contain;display:block}
+.steps{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px}
+.steps div{flex:none;scroll-snap-align:start;display:flex;align-items:center;font-size:14px;font-weight:700;line-height:1.35}
+.steps span{background:var(--redbg);color:var(--red);border-radius:10px;padding:6px 10px;max-width:11em}
+.steps div:not(:last-child)::after{content:"→";color:var(--sub);padding:0 6px}
+.illus details{border-top:1px solid var(--line);padding:8px 14px}
+.illus summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
+pre{white-space:pre-wrap;font:14px/1.7 inherit;font-family:inherit;background:var(--bg);border-radius:10px;padding:12px;margin:8px 0;max-height:320px;overflow:auto}
+.btn{border:2px solid var(--red);background:var(--paper);color:var(--red);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
+.btn.fill{background:var(--red);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 年表 */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl .y{font-weight:900;font-size:18px;color:var(--red);text-align:right;line-height:1.35;overflow-wrap:anywhere}
+.tl .who{display:inline-block;font-size:12px;background:var(--greenbg);color:var(--green);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700}
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--redbg);color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+/* 地図 */
+.mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.mapbox .land{fill:var(--land);stroke:#b9a98a;stroke-width:.6;vector-effect:non-scaling-stroke}
+.mapbox .lake{fill:var(--sea);stroke:#b9a98a;stroke-width:.6;vector-effect:non-scaling-stroke}
+.mapbox text{font-family:inherit;font-weight:700;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round;cursor:pointer}
+.mapbox .area{fill:var(--green)}
+.mapbox .pt{fill:var(--red)}
+.mapbox .sea{fill:#7a9bb5;stroke:var(--sea);font-weight:500}
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+/* クイズ */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--sub);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 14px}
+.choices{display:grid;gap:10px}
+.choices button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;min-height:52px;display:flex;gap:10px;align-items:center}
+.choices button b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px;color:var(--sub)}
+.choices button.ok{border-color:var(--green);background:var(--greenbg)}
+.choices button.ng{border-color:var(--red);background:var(--redbg)}
+.fb{margin:14px 0;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--greenbg)}.fb.ng{background:var(--redbg)}
+.score{font-size:clamp(44px,10vw,64px);font-weight:900;color:var(--red);line-height:1.1}
+/* 用語 */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.terms button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;min-height:44px;font-weight:700;line-height:1.35}
+.terms button small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.chip{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;font-weight:700;background:var(--greenbg);color:var(--green)}
+.chip.人物{background:#e9efff;color:#2d50b5}
+.chip.出来事{background:var(--redbg);color:var(--red)}
+.chip.文化財{background:#fbf1dc;color:var(--gold)}
+.chip.場所{background:#e2f2f7;color:#1b7390}
+/* ポップアップ */
+.pop{position:fixed;inset:0;z-index:20;display:none;background:rgba(20,10,15,.35);align-items:flex-end;justify-content:center}
+.pop.on{display:flex}
+.pop .sheetbox{background:var(--paper);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .2s ease-out}
+@media(min-width:700px){.pop{align-items:center}.pop .sheetbox{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop .sheetbox{animation:none}.rs{transition:none}}
+.pop h4{font-size:26px;margin:4px 0 0;line-height:1.3}
+.pop .rd{color:var(--sub);font-size:14px;margin:0 0 8px}
+.pop p{margin:8px 0 14px}
+.pop .sheetbox{max-height:86vh;overflow-y:auto}
+.yy{display:inline-block;background:var(--bg);border-radius:6px;padding:0 6px;color:var(--ink)}
+.dl{margin:10px 0}.dl b{display:block;font-size:14px;color:var(--sub)}.dl ul{margin:4px 0 0;padding-left:1.2em;font-size:15.5px;line-height:1.7}.dl p{margin:4px 0;font-size:15.5px}
+.more{background:var(--greenbg);border-radius:12px;padding:8px 12px}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.relb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;min-height:38px}
+.exam{background:#fbf1dc;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:8px}
+.exam::before{content:"入試ポイント！";display:block;font-weight:900;color:var(--gold);font-size:13px}
+.qtype{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;background:#fbf1dc;color:var(--gold);margin-bottom:6px}
+.q{white-space:pre-line}
+.qsticky{position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 1px}
+.fig2{margin:12px 0 4px;background:var(--bg);border-radius:12px;padding:10px}.fig2 figcaption{font-weight:900;font-size:15px}.kei{display:block;width:100%;min-width:520px;height:auto}.kei text{cursor:pointer}
+.sumimg{cursor:zoom-in;display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1px solid var(--line)}
+/* 赤シートボタン */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fab button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
+.fab .main{background:var(--sheet);color:#fff;font-size:16px}
+.secmini{border-color:var(--gold);color:var(--gold);min-height:40px;padding:4px 14px;font-size:15px}
+.fab .mini{background:var(--gold);color:#fff;font-size:16px}
+.mtq{border-top:1px dashed var(--line);padding:12px 0 4px}.mtq .q{font-size:17px;margin:0 0 8px}.mtq .choices button{font-size:15.5px;min-height:46px;padding:8px 12px}
+.burst{position:fixed;z-index:40;pointer-events:none;font-size:22px;animation:burst .9s ease-out forwards}@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+.fab .sub{background:var(--paper);color:var(--ink);font-size:14px;border:1px solid var(--line)}
+.hide{display:none!important}
+/* さわれる図解 */
+.sim{margin:10px 0 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sim h5{margin:0 0 6px;font-size:15px;color:var(--green)}.sim h5::before{content:"👆 さわってみよう　";font-size:12px}
+.sim svg{display:block;width:100%;height:auto;max-height:340px}
+.sim .simctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.sim .simctl button{border:2px solid var(--green);background:var(--paper);color:var(--green);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;min-height:40px}
+.sim .simctl button.on{background:var(--green);color:#fff}
+.sim .simmsg{text-align:center;font-weight:700;font-size:15.5px;line-height:1.6;margin:6px 0 0;min-height:3.2em}
+.sim text{font-family:inherit;font-weight:700}
+.donebtn{border-color:var(--line);color:var(--sub);min-height:40px;padding:4px 14px;font-size:15px}
+.donebtn.on{border-color:var(--green);background:var(--greenbg);color:var(--green)}
+/* 進捗 */
+.prog td,.prog th{text-align:center;vertical-align:middle}.prog td:first-child,.prog th:first-child{text-align:left}
+.prog .ubtn{border:0;background:none;font-weight:700;text-align:left;padding:0;color:var(--ink);text-decoration:underline dotted;min-height:36px}
+.pbar{display:inline-block;width:64px;height:8px;background:var(--line);border-radius:9px;overflow:hidden;vertical-align:middle;margin-right:4px}.pbar i{display:block;height:100%;background:var(--green)}
+.abc{display:inline-flex;gap:3px}.abc button{border:2px solid var(--line);background:var(--paper);border-radius:8px;width:34px;height:34px;font-weight:900;font-size:14px;padding:0}
+.abc button.a.on{background:#2e7d32;border-color:#2e7d32;color:#fff}.abc button.b.on{background:#f9a825;border-color:#f9a825;color:#fff}.abc button.c.on{background:#e53935;border-color:#e53935;color:#fff}
+.ustat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px;color:var(--sub);font-weight:700}
+.sumtotal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}.sumtotal div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--sub);font-weight:700}.sumtotal b{display:block;font-size:26px;color:var(--green);line-height:1.3}
+/* 音声解説 */
+.vo{position:fixed;inset:0;z-index:25;display:none;background:var(--bg);overflow-y:auto}
+.vo.on{display:block}
+.voin{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.vohead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vohead h4{margin:0;font-size:19px;color:var(--red);line-height:1.35}
+.vohead .btn{white-space:nowrap;flex:none}
+.credit{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.vobar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.vobar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.vosub{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.9;min-height:6.5em}
+.vosub .rs{cursor:default}
+.voctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.voctl .btn{min-width:64px}
+.vopops{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:6px 0 12px}
+.vopop{background:var(--redbg);border-radius:14px;padding:10px 14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.vopop b{display:block;font-size:22px;color:var(--red);line-height:1.3}.vopop small{color:var(--sub);font-size:13px}.vopop p{margin:4px 0 0;font-size:14.5px;line-height:1.6}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.votbl tr{animation:pop .4s ease-out}
+.votbl td:first-child{font-weight:900;color:var(--red);white-space:nowrap}
+.vosum{margin-top:10px}
+.vosum h5{font-size:17px;margin:12px 0 6px}
+@media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
+.secbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.vobtn{border-color:var(--green);color:var(--green);min-height:40px;padding:4px 14px;font-size:15px}
+.kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
+.kp table{margin:4px 0 10px}
+
+/* 会話 */
+.talk{display:grid;gap:8px;margin:2px 0 12px}
+body.notalk .talk{display:none}
+.talksw{gap:6px;margin:0 0 14px;font-weight:700;font-size:15px}.talksw .btn{min-height:40px;padding:4px 16px}
+.say{display:flex;gap:8px;align-items:flex-start}
+.say .who2{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:var(--green)}
+.say.s .who2{background:#3d6fd6}
+.say p{margin:0!important;background:var(--bg);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15.5px;line-height:1.75}
+.say.s{flex-direction:row-reverse}.say.s p{border-radius:14px 4px 14px 14px;background:#eef3ff}
+.txtlink{color:#fff;font-weight:900;white-space:nowrap}
+.howto{font-size:14px;color:var(--sub);margin:6px 0 16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){body{font-size:16.5px}.card{padding:14px}.tl li{grid-template-columns:5.6em minmax(0,1fr);gap:8px}.tl .y{font-size:15px}table{font-size:13.5px}th,td{padding:6px}}
+
+header{background:linear-gradient(160deg,#0f7fdc,#2b9df4)}
+h3{color:#0a6cbd}
+.modes button[aria-selected=true]{border-color:var(--blue);background:var(--blue)}
+.btn{border-color:var(--blue);color:#0a6cbd}.btn.fill{background:var(--blue);color:#fff}.btn.ghost{border-color:var(--line);color:var(--ink)}
+.bar i,.score{color:#0a6cbd}.bar i{background:var(--blue)}
+th{background:var(--greenbg);color:#0a6cbd}
+.point{background:var(--greenbg)}
+.sim h5::before{content:"👆 動かしてみよう　"}
+.sim svg{max-width:520px;margin:0 auto;max-height:none}
+.sim svg text{fill:var(--ink)}
+.rng{display:block;text-align:center;font-weight:700;font-size:14px}.rng input{display:block;width:100%;height:34px;accent-color:#0b84e0}
+.bx{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.bx.arrow{grid-template-columns:1fr}.bx i{font-style:normal;text-align:center;color:var(--blue);line-height:1}
+.bx button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;line-height:1.4;transition:.25s}
+.bx button b{display:block;font-size:16px}.bx button small{color:var(--sub);font-size:12px}
+.bx button.on{border-color:var(--blue);background:#d6ecff;transform:scale(1.03)}
+.loop{text-align:center;color:var(--blue);font-weight:700;margin:4px 0 0;font-size:14px}
+.player{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0}
+.lines{list-style:none;margin:0 0 10px;padding:0}
+.lines li{padding:8px 10px 8px 34px;border-radius:12px;cursor:pointer;position:relative;border:2px solid transparent}
+.lines li::before{content:"▶";position:absolute;left:10px;top:12px;font-size:11px;color:var(--blue)}
+.lines li.on{background:#e3f1ff;border-color:var(--blue)}
+.vopops .vosub{grid-column:1/-1;min-height:0;font-size:16.5px;padding:10px 14px}
+.vopops{margin:4px 0}.vopops:empty{display:none}
+.vopop{background:#fff6d6;border:2px solid #f2c94c;cursor:pointer;text-align:left}
+.vopop b{font-size:19px}
+.stage{background:var(--paper)}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>流れで覚える政治・経済</h1>
+  <p class="lead">高認・共通テスト対策（経済分野）。🔊解説に合わせて図が動く → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="https://realizefield.github.io/seikei/seikei_index.html">← これまでの政経</a></p>
+  <nav class="units" id="units" role="tablist"></nav>
+</div></header>
+<div class="wrap">
+  <nav class="modes" id="modes" role="tablist"></nav>
+  <main id="main"></main>
+</div>
+<div class="fab" id="fab">
+  <button class="sub hide" id="openAll">ぜんぶめくる</button>
+  <button class="main" id="sheetBtn">赤シート OFF</button>
+  <button class="mini" data-act="mini">ミニテスト</button>
+</div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"><div class="sheetbox" id="popBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   流れで覚える政治・経済（高認・共通テスト対策） ― 共通データ
+   単元は units/seNN.js に1ファイルずつ。node build.js で index.html ができます。
+   書き方：[[語句]]=赤シート語句 / [[表示=見出し語]] / {漢字:よみ} / **太字**
+   各カード：h 見出し / viz 図 / lines [[読み上げる文, 図の状態], …] / point / exam / talk
+   （1文ごとに図が動き、その文の重要語句がポップで出ます）
+   4択：c の最初が正解（表示時にシャッフル）。t:"k" は共通テスト類題。組合せなど順番固定は fixed:1 と a:正解番号(0から)
+   ========================================================= */
+const UNITS = [];
+const TERMS = {};
+const GROUPS = [
+  ["市場と物価", u => u.no === 23 || u.no === 24],
+  ["金融・財政", u => u.no === 25 || u.no === 26],
+  ["国民所得", u => u.no === 27],
+  ["国際経済", u => u.no === 34 || u.no === 35]
+];
+/* 用語を短く書くための道具：[見出し, よみ, 種類, 説明] */
+const T = list => list.forEach(([k, r, c, d, tip]) => { TERMS[k] = { r, c, d }; if (tip) TERMS[k].tip = tip; });
+/* 読み上げ用の文（ページと tools/gen-audio.js で共通） */
+const VOICE = {
+  say(x) {
+    const st = s => s.replace(/\{([^:{}]+):[^{}]+\}/g, "$1").replace(/\*\*/g, "");
+    const rd = a => { const [t, k] = a.split("="); return !k && TERMS[st(t)] ? TERMS[st(t)].r : t; };
+    return x.replace(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g, (m, a, b) => rd(a || b))
+      .replace(/\{([^:{}]+):([^{}]+)\}/g, "$2").replace(/\*\*/g, "")
+      .replace(/GDP/g, "ジーディーピー").replace(/GNI/g, "ジーエヌアイ").replace(/GNP/g, "ジーエヌピー").replace(/NNP/g, "エヌエヌピー").replace(/NI/g, "エヌアイ")
+      .replace(/×/g, "かける").replace(/÷/g, "わる").replace(/[＝=]/g, "は、").replace(/＋/g, "たす").replace(/[－−]/g, "ひく").replace(/→/g, "、")
+      .replace(/[「」『』（）()【】]/g, " ").replace(/[〜～]/g, "から");
+  }
+};
+
+T([
+ ["市場","しじょう","語句","商品やサービスを売りたい人と買いたい人が出会い、価格が決まる場のことです。"],
+ ["需要","じゅよう","語句","買いたいという欲求のうち、お金の裏づけがあるものです。"],
+ ["供給","きょうきゅう","語句","売るために商品やサービスを市場に出すことです。"],
+ ["需要曲線","じゅようきょくせん","図","価格と需要量の関係を表す線です。ふつうは右下がりになります。"],
+ ["供給曲線","きょうきゅうきょくせん","図","価格と供給量の関係を表す線です。ふつうは右上がりになります。"],
+ ["均衡価格","きんこうかかく","語句","需要量と供給量が一致するときの価格です。需要曲線と供給曲線の交点で決まります。"],
+ ["市場機構","しじょうきこう","語句","価格の上下を通じて、需要と供給が自然に調整されるしくみです。価格の自動調節機能ともいいます。"],
+ ["アダム＝スミス","あだむすみす","人物","18世紀イギリスの経済学者です。『諸国民の富（国富論）』で自由な市場の働きを説き、「見えざる手」という言葉を使いました。"],
+ ["価格の弾力性","かかくのだんりょくせい","語句","価格が変化したとき、需要量や供給量がどれくらい変化するかの度合いです。","生活必需品は小さく、ぜいたく品は大きい。"],
+ ["代替財","だいたいざい","語句","バターとマーガリンのように、たがいに代わりになる商品です。"],
+ ["補完財","ほかんざい","語句","パンとバターのように、いっしょに使われることが多い商品です。"],
+ ["市場の失敗","しじょうのしっぱい","語句","市場機構にまかせても、うまく資源が配分されないことです。"],
+ ["公共財","こうきょうざい","語句","国防・警察・一般道路のように、多くの人が同時に利用でき、料金を払わない人を締め出しにくい財です。"],
+ ["外部不経済","がいぶふけいざい","語句","公害のように、市場の取引を通さずに第三者に不利益を与えることです。"],
+ ["情報の非対称性","じょうほうのひたいしょうせい","語句","売り手と買い手の持っている情報に大きな差があることです。"]
+]);
+UNITS.push({id:"SE23",no:23,short:"需要と供給",title:"需要・供給と市場機構",era:"経済理論",
+ catch:"ものの値段はだれが決めるのでしょうか。買いたい人と売りたい人の動きを、グラフを動かしながら確かめます。",
+ flowSteps:["需要と供給の法則","均衡価格","曲線のシフト","弾力性","市場の失敗"],
+ flow:[
+ {h:"① 需要の法則と供給の法則",viz:{type:"sd"},
+  lines:[
+   ["商品を売り買いする場を[[市場]]といい、価格は買い手と売り手の動きで決まります。",{}],
+   ["買いたい量である[[需要]]は、価格が下がるほど増えます。これを表す右下がりの線が[[需要曲線]]です。",{hl:"d",price:70}],
+   ["価格が70から30に下がると、需要量は30から70に増えます。",{hl:"d",price:30,only:"d"}],
+   ["売りたい量である[[供給]]は、価格が上がるほど増えます。これを表す右上がりの線が[[供給曲線]]です。",{hl:"s",price:30}],
+   ["価格が30から70に上がると、供給量は30から70に増えます。",{hl:"s",price:70,only:"s"}]],
+  point:"需要曲線は右下がり、供給曲線は右上がりです。縦軸が価格、横軸が数量です。"},
+ {h:"② 均衡価格 ― 値段が落ち着くところ",viz:{type:"sd",slider:1},
+  lines:[
+   ["需要量と供給量が一致する点の価格を[[均衡価格]]といいます。",{eq:1,price:50}],
+   ["価格が均衡価格より高いと、供給量が需要量を上回り、売れ残りが出ます。",{eq:1,price:70}],
+   ["売れ残りがあると、価格は下がっていきます。",{eq:1,price:60}],
+   ["価格が均衡価格より低いと、需要量が供給量を上回り、品不足になります。",{eq:1,price:30}],
+   ["品不足になると、価格は上がっていきます。",{eq:1,price:40}],
+   ["このように価格が需要と供給を調整するしくみを[[市場機構]]といい、[[アダム＝スミス]]は「見えざる手」と表現しました。",{eq:1,price:50}]],
+  point:"高すぎれば売れ残って値下がり、安すぎれば品不足で値上がりします。",
+  talk:[["S","下のつまみを動かすと、売れ残りや品不足の量が変わるんですね。"],["T","ええ。どの価格から始めても、矢印は交点に向かいますわ。"]]},
+ {h:"③ 曲線そのものが動く（シフト）",viz:{type:"sd",shift:1},
+  lines:[
+   ["価格以外の原因で需要や供給が変わると、曲線そのものが移動します。",{eq:1}],
+   ["所得が増えたり商品が流行したりすると、需要曲線は右に移動し、均衡価格は上がり、数量も増えます。",{d:30,eq:1}],
+   ["[[代替財]]が値上がりした場合や、[[補完財]]が値下がりした場合も、需要曲線は右に移動します。",{d:30,eq:1}],
+   ["技術の進歩や原材料の値下がりがあると、供給曲線は右に移動し、均衡価格は下がり、数量は増えます。",{s:30,eq:1}],
+   ["反対に、原材料の値上がりや増税があると、供給曲線は左に移動し、均衡価格は上がり、数量は減ります。",{s:-30,eq:1}]],
+  point:"「需要が増える＝右へ」「供給が増える＝右へ」。上下ではなく左右で考えると間違えにくくなります。",
+  exam:"共通テストでは、できごとを読んで「どちらの曲線が、どちらに動くか」を判断させる問題がよく出ます。"},
+ {h:"④ 価格の弾力性",viz:{type:"elas"},
+  lines:[
+   ["価格が変化したときに、数量がどれくらい変化するかの度合いを[[価格の弾力性]]といいます。",{k:0}],
+   ["米や塩などの生活必需品は、値上がりしても買う量があまり減りません。弾力性は小さく、需要曲線は急になります。",{k:1}],
+   ["ぜいたく品や[[代替財]]のある商品は、値上がりすると買う量が大きく減ります。弾力性は大きく、需要曲線は緩やかになります。",{k:2}]],
+  point:"弾力性が小さい＝急な線、弾力性が大きい＝緩やかな線です。"},
+ {h:"⑤ 市場の失敗",viz:{type:"boxes",items:[["寡占・独占","競争がはたらかない"],["公共財","民間では供給されにくい"],["外部不経済","公害など"],["情報の非対称性","情報の差が大きい"]]},
+  lines:[
+   ["市場機構がうまく働かないことを[[市場の失敗]]といいます。",{}],
+   ["少数の企業が市場を支配すると、競争がはたらかず、価格が下がりにくくなります。政府は独占禁止法で競争を守ります。",{on:[0]}],
+   ["国防や警察などの[[公共財]]は利益を出しにくいため、政府が供給します。",{on:[1]}],
+   ["公害のような[[外部不経済]]には、政府が規制や課税で対応します。",{on:[2]}],
+   ["中古車の売買のように[[情報の非対称性]]がある場合は、情報公開の義務づけなどで対応します。",{on:[3]}]],
+  point:"市場の失敗の例と、それに対する政府の対策を組にして覚えましょう。"}],
+ quiz:[
+  {q:"需要量と供給量が一致するときの価格を何といいますか。",c:["均衡価格","管理価格","公定価格","基準価格"],e:"需要曲線と供給曲線の交点で決まります。"},
+  {q:"価格が均衡価格より高いとき、起こることはどれですか。",c:["売れ残りが生じ、価格は下がる","品不足が生じ、価格は上がる","売れ残りが生じ、価格は上がる","品不足が生じ、価格は下がる"],e:"供給量が需要量を上回る超過供給の状態です。"},
+  {q:"生活必需品の需要の特徴はどれですか。",c:["価格の弾力性が小さい","価格の弾力性が大きい","需要曲線が水平になる","価格が上がると需要が大きく増える"],e:"値段が変わっても必要な量はあまり変わりません。"},
+  {q:"公害のように、市場を通さずに第三者に不利益が及ぶことを何といいますか。",c:["外部不経済","外部経済","規模の利益","情報の非対称性"],e:"よい影響が及ぶ場合は外部経済といいます。"},
+  {t:"k",q:"ある果物の市場で、健康によいという番組が放送されて人気が高まり、同じ時期に天候不順で収穫が大きく減った。他の条件が変わらないとき、確実にいえることはどれか。",c:["均衡価格は上昇する","均衡価格は下落する","均衡取引量は増加する","均衡取引量は減少する"],e:"需要曲線は右へ、供給曲線は左へ移動します。価格はどちらの動きでも上がりますが、数量は移動の大きさしだいです。"},
+  {t:"k",q:"牛乳の市場で、次のA・Bが起きた。供給曲線が右に移動する原因として正しいものの組合せはどれか。\nA　飼料の価格が下がった\nB　牛乳を飲む習慣が広まった",fixed:1,a:0,c:["Aのみ","Bのみ","AとBの両方","どちらでもない"],e:"Aは生産費用が下がるので供給が増えます。Bは需要曲線が右に移動する原因です。"},
+  {t:"k",q:"政府が、ある商品の価格の上限を均衡価格より低く定めた。他の条件が変わらないとき、起こると考えられることはどれか。",c:["需要量が供給量を上回り、品不足が生じる","供給量が需要量を上回り、売れ残りが生じる","需要量と供給量がともに増える","需要曲線が左に移動する"],e:"安すぎる価格では、買いたい人は増え、売りたい人は減ります。"},
+  {t:"k",q:"市場の失敗の例と政策の組合せとして最も適当なものはどれか。",c:["工場の排煙による健康被害 ― 排出量に応じて課税する","少数企業による価格の協定 ― 協定を奨励する","一般道路の整備 ― すべて民間企業にまかせる","食品の原材料が消費者に分からない ― 表示義務をなくす"],e:"課税によって、企業に外部の費用を負担させます。"}
+ ]});
+
+T([
+ ["寡占","かせん","語句","少数の大企業が市場の大部分を占めている状態です。"],
+ ["プライス＝リーダー","ぷらいすりーだー","語句","価格を先に決めて、他の企業がそれに従う有力企業のことです。"],
+ ["管理価格","かんりかかく","語句","寡占市場で、有力企業が主導して決め、下がりにくくなった価格です。"],
+ ["価格の下方硬直性","かかくのかほうこうちょくせい","語句","需要が減ったり生産費用が下がったりしても、価格が下がりにくいことです。"],
+ ["非価格競争","ひかかくきょうそう","語句","価格ではなく、デザイン・品質・広告・サービスなどで競うことです。"],
+ ["カルテル","かるてる","語句","同じ業種の企業が、価格や生産量について協定を結ぶことです。独占禁止法で禁止されています。"],
+ ["トラスト","とらすと","語句","同じ業種の企業が合併して、一つの大きな企業になることです。"],
+ ["コンツェルン","こんつぇるん","語句","持株会社などが、さまざまな業種の企業を株式の所有を通じて支配する形です。戦前の財閥がこれにあたります。"],
+ ["独占禁止法","どくせんきんしほう","法律","1947年に制定された、公正で自由な競争を守るための法律です。","1997年に持株会社が解禁されました。"],
+ ["公正取引委員会","こうせいとりひきいいんかい","機関","独占禁止法を運用する行政委員会です。"],
+ ["物価指数","ぶっかしすう","語句","基準となる年の物価を100として、他の年の物価水準を表した数値です。"],
+ ["消費者物価指数","しょうひしゃぶっかしすう","語句","消費者が購入する商品やサービスの価格の動きを示す指数です。総務省が発表します。"],
+ ["企業物価指数","きぎょうぶっかしすう","語句","企業どうしで取引される商品の価格の動きを示す指数です。日本銀行が発表します。"],
+ ["インフレーション","いんふれーしょん","語句","物価が継続的に上がる現象です。貨幣の価値は下がります。"],
+ ["デフレーション","でふれーしょん","語句","物価が継続的に下がる現象です。貨幣の価値は上がります。"],
+ ["デフレスパイラル","でふれすぱいらる","語句","物価の下落と景気の悪化が、たがいに原因となってくり返し進むことです。"],
+ ["スタグフレーション","すたぐふれーしょん","語句","不況なのに物価が上がり続けることです。石油危機のときに見られました。"]
+]);
+UNITS.push({id:"SE24",no:24,short:"寡占と物価",title:"現代の市場とインフレ・デフレ",era:"経済理論",
+ catch:"少数の大企業が力をもつと、価格はどうなるでしょうか。物価の上がり下がりも合わせて学びます。",
+ flowSteps:["寡占","独占の形態","物価指数","インフレ・デフレ"],
+ flow:[
+ {h:"① 寡占市場と価格",viz:{type:"boxes",arrow:1,items:[["寡占","少数の大企業"],["プライス＝リーダー","価格を決める"],["管理価格","他社が従う"],["下方硬直性","下がりにくい"],["非価格競争","広告・デザイン"]]},
+  lines:[
+   ["少数の大企業が市場の大部分を占める状態を[[寡占]]といいます。",{on:[0]}],
+   ["有力な企業が[[プライス＝リーダー]]となって価格を決めます。",{on:[1]}],
+   ["他の企業がそれに従ってできる価格を[[管理価格]]といいます。",{on:[2]}],
+   ["その結果、価格が下がりにくくなる[[価格の下方硬直性]]が生じます。",{on:[3]}],
+   ["企業は価格ではなく、品質や広告で競う[[非価格競争]]に力を入れます。",{on:[4]}]],
+  point:"寡占 → プライス＝リーダー → 管理価格 → 下方硬直性、という流れで覚えます。"},
+ {h:"② 独占の3つの形",viz:{type:"boxes",items:[["カルテル","協定を結ぶ（企業は別々）"],["トラスト","合併して1社になる"],["コンツェルン","持株会社が支配する"]]},
+  lines:[
+   ["独占には、結びつきの強さによって3つの形があります。",{}],
+   ["[[カルテル]]は、独立した企業どうしが価格や生産量の協定を結ぶものです。",{on:[0]}],
+   ["[[トラスト]]は、同じ業種の企業が合併して一つになるものです。",{on:[1]}],
+   ["[[コンツェルン]]は、持株会社が異なる業種の企業まで支配するものです。",{on:[2]}],
+   ["日本では[[独占禁止法]]にもとづき、[[公正取引委員会]]が競争を守っています。",{on:[0,1,2]}]],
+  point:"カルテル＝協定、トラスト＝合併、コンツェルン＝持株会社による支配です。"},
+ {h:"③ 物価指数",viz:{type:"index"},
+  lines:[
+   ["物価の動きは、基準の年を100とした[[物価指数]]で表します。",{v:100}],
+   ["基準の年に200円だった品物が240円になれば、指数は120です。",{v:120}],
+   ["反対に180円になれば、指数は90です。",{v:90}],
+   ["家計に関係するのが[[消費者物価指数]]、企業どうしの取引を示すのが[[企業物価指数]]です。",{v:100}]],
+  point:"物価指数 ＝ 比べる年の価格 ÷ 基準年の価格 × 100"},
+ {h:"④ インフレとデフレ",viz:{type:"boxes",arrow:1,loop:1,items:[["物価の下落","値下げ"],["企業の利益減少","もうけが減る"],["賃金・雇用の減少","所得が減る"],["消費の減少","ものが売れない"]]},
+  lines:[
+   ["物価が継続して上がることを[[インフレーション]]、下がり続けることを[[デフレーション]]といいます。",{}],
+   ["デフレで物価が下がると、企業の利益が減ります。",{on:[0,1]}],
+   ["利益が減ると、賃金や雇用が減ります。",{on:[2]}],
+   ["所得が減ると消費が減り、さらに物価が下がります。この悪循環を[[デフレスパイラル]]といいます。",{on:[3,0]}],
+   ["なお、不況なのに物価が上がる状態は[[スタグフレーション]]といいます。",{}]],
+  point:"インフレではお金の価値が下がり、デフレではお金の価値が上がります。",
+  exam:"原因による区別も大切です。需要が増えて起こるのがディマンド・プル・インフレ、費用が上がって起こるのがコスト・プッシュ・インフレです。"}],
+ quiz:[
+  {q:"同じ業種の企業が、価格や生産量の協定を結ぶことを何といいますか。",c:["カルテル","トラスト","コンツェルン","コングロマリット"],e:"独占禁止法で禁止されています。"},
+  {q:"独占禁止法を運用する機関はどれですか。",c:["公正取引委員会","日本銀行","消費者庁","会計検査院"],e:"内閣府の外局に置かれる行政委員会で、独立して職権を行います。"},
+  {q:"不況と物価上昇が同時に起こる状態を何といいますか。",c:["スタグフレーション","デフレスパイラル","ハイパー・インフレーション","リフレーション"],e:"1970年代の石油危機で見られました。"},
+  {q:"インフレーションのとき、貨幣の価値はどうなりますか。",c:["下がる","上がる","変わらない","一定の割合で上がる"],e:"同じ金額で買える量が少なくなります。"},
+  {t:"k",q:"基準年に1個150円だった商品が、翌年に180円になった。基準年を100とするときの翌年の指数はどれか。",c:["120","130","83","180"],e:"180÷150×100＝120です。"},
+  {t:"k",q:"寡占市場の特徴として最も適当なものはどれか。",c:["需要が減っても価格が下がりにくいことがある","多数の小さな企業が競争し、価格はすぐに変わる","企業は広告による競争をまったく行わない","価格は法律によってすべて決められている"],e:"価格の下方硬直性です。"},
+  {t:"k",q:"先生と生徒の会話の空欄に入る語句の組合せはどれか。\n先生「原油が値上がりして物価が上がったら、何インフレですか」\n生徒「（　X　）インフレです。そのとき不況も重なると（　Y　）とよばれます」",c:["X コスト・プッシュ ／ Y スタグフレーション","X ディマンド・プル ／ Y スタグフレーション","X コスト・プッシュ ／ Y デフレスパイラル","X ディマンド・プル ／ Y デフレスパイラル"],e:"原油は生産費用を押し上げます。"},
+  {t:"k",q:"年金の受取額が毎月同じ金額のまま変わらないとき、物価が上がり続けた場合の影響はどれか。",c:["実質的な購買力は下がる","実質的な購買力は上がる","実質的な購買力は変わらない","受取額が自動的に減る"],e:"同じ金額で買える量が減ります。"}
+ ]});
+
+T([
+ ["現金通貨","げんきんつうか","語句","日本銀行券（紙幣）と硬貨のことです。"],
+ ["預金通貨","よきんつうか","語句","普通預金や当座預金のように、支払いに使える預金です。"],
+ ["管理通貨制度","かんりつうかせいど","制度","金の保有量にしばられず、中央銀行が通貨の量を調節する制度です。"],
+ ["金本位制度","きんほんいせいど","制度","紙幣と金を一定の割合で交換できる制度です。"],
+ ["間接金融","かんせつきんゆう","語句","銀行などが預金を集め、それを企業などに貸し出す方法です。"],
+ ["直接金融","ちょくせつきんゆう","語句","企業が株式や社債を発行して、資金を直接集める方法です。"],
+ ["信用創造","しんようそうぞう","語句","銀行が預金と貸し出しをくり返すことで、預金通貨がふくらむことです。"],
+ ["支払準備率","しはらいじゅんびりつ","語句","銀行が預金のうち、日本銀行に預けておかなければならない割合です。"],
+ ["発券銀行","はっけんぎんこう","語句","紙幣を発行する銀行です。日本では日本銀行だけです。"],
+ ["政府の銀行","せいふのぎんこう","語句","国のお金（国庫金）の出し入れを行う日本銀行の役割です。"],
+ ["銀行の銀行","ぎんこうのぎんこう","語句","市中銀行の預金を受け入れたり、資金を貸したりする日本銀行の役割です。"],
+ ["公開市場操作","こうかいしじょうそうさ","政策","日本銀行が国債などを売ったり買ったりして、通貨の量や金利を調節することです。","買いオペ＝緩和、売りオペ＝引き締め。"],
+ ["政策金利","せいさくきんり","語句","中央銀行が金融政策の目標や手段にする短期の金利です。日本では無担保コールレートが代表的です。"],
+ ["金融緩和","きんゆうかんわ","政策","金利を下げ、お金を借りやすくして景気を支える政策です。"],
+ ["金融引き締め","きんゆうひきしめ","政策","金利を上げ、お金の量をおさえて物価上昇や景気の過熱を防ぐ政策です。"]
+]);
+UNITS.push({id:"SE25",no:25,short:"金融政策",title:"通貨と日本銀行の金融政策",era:"金融",
+ catch:"お金はどうやって増えるのでしょうか。日本銀行は景気をどう調節するのでしょうか。",
+ flowSteps:["通貨","信用創造","日本銀行の役割","金融政策"],
+ flow:[
+ {h:"① 通貨と金融",viz:{type:"boxes",items:[["現金通貨","紙幣・硬貨"],["預金通貨","普通・当座預金"],["直接金融","株式・社債"],["間接金融","銀行が仲立ち"]]},
+  lines:[
+   ["通貨には、紙幣と硬貨の[[現金通貨]]があります。",{on:[0]}],
+   ["また、支払いに使える[[預金通貨]]もあり、量はこちらのほうがずっと多くなっています。",{on:[1]}],
+   ["かつての[[金本位制度]]に対して、現在は[[管理通貨制度]]がとられています。",{on:[0]}],
+   ["企業が株式や社債で資金を集めるのが[[直接金融]]です。",{on:[2]}],
+   ["銀行が預金を集めて貸し出すのが[[間接金融]]です。",{on:[3]}]],
+  point:"日本銀行券は日本銀行が、硬貨は政府が発行します。"},
+ {h:"② 信用創造",viz:{type:"credit"},
+  lines:[
+   ["銀行が預金と貸し出しをくり返すと、預金通貨がふくらみます。これを[[信用創造]]といいます。",{n:0}],
+   ["100万円の預金があり、[[支払準備率]]が10パーセントなら、銀行は90万円まで貸し出せます。",{n:1,r:10}],
+   ["90万円は別の銀行に預金され、そこから81万円が貸し出されます。",{n:2,r:10}],
+   ["これがくり返されると、預金の合計は最大で1000万円になります。",{n:6,r:10}],
+   ["もとの100万円を引いた900万円が、信用創造で生まれた金額です。",{n:6,r:10}]],
+  point:"預金総額 ＝ 最初の預金 ÷ 支払準備率。信用創造額 ＝ 預金総額 － 最初の預金"},
+ {h:"③ 日本銀行の3つの役割",viz:{type:"boxes",items:[["発券銀行","紙幣を発行"],["政府の銀行","国庫金を管理"],["銀行の銀行","銀行に貸す・預かる"]]},
+  lines:[
+   ["日本の中央銀行である日本銀行には、3つの役割があります。",{}],
+   ["一つ目は、紙幣を発行する[[発券銀行]]です。",{on:[0]}],
+   ["二つ目は、国のお金を管理する[[政府の銀行]]です。",{on:[1]}],
+   ["三つ目は、市中銀行と取引する[[銀行の銀行]]です。",{on:[2]}]],
+  point:"日本銀行は、個人や一般の企業の預金は受け付けません。"},
+ {h:"④ 金融政策 ― お金の流れを調節する",viz:{type:"money"},
+  lines:[
+   ["日本銀行が国債などを売り買いすることを[[公開市場操作]]といいます。",{op:0}],
+   ["不景気のときは、銀行から国債を買う「買いオペ」を行い、銀行にお金を送ります。",{op:1}],
+   ["銀行のお金が増えると金利が下がり、企業や家計がお金を借りやすくなります。これが[[金融緩和]]です。",{op:1,t:1}],
+   ["景気が過熱して物価が上がるときは、国債を売る「売りオペ」で、お金を吸い上げます。",{op:-1}],
+   ["すると金利が上がり、借り入れが減ります。これが[[金融引き締め]]です。",{op:-1,t:1}],
+   ["現在の日本銀行は、[[政策金利]]である無担保コールレートを目標へ誘導することを中心にしています。",{op:0}]],
+  point:"不景気は「買って緩和」、過熱は「売って引き締め」です。",
+  exam:"預金準備率操作は、日本では1991年を最後に変更されていません。"}],
+ quiz:[
+  {q:"企業が株式を発行して資金を集める方法はどれですか。",c:["直接金融","間接金融","信用創造","財政投融資"],e:"資金の出し手から直接集めます。"},
+  {q:"日本銀行の役割として誤っているものはどれですか。",c:["個人の預金を受け入れる","紙幣を発行する","国庫金を管理する","市中銀行に資金を貸す"],e:"個人との預金取引は行いません。"},
+  {q:"不景気のときに日本銀行が行う公開市場操作はどれですか。",c:["国債などを買う","国債などを売る","所得税を減らす","公共事業を増やす"],e:"減税や公共事業は政府の財政政策です。"},
+  {q:"金と交換できない紙幣を使い、通貨量を調節する制度はどれですか。",c:["管理通貨制度","金本位制度","固定相場制度","累進課税制度"],e:"現在、多くの国がこの制度です。"},
+  {t:"k",q:"最初の預金が500万円、支払準備率が20％のとき、信用創造によって新たに生み出される金額の最大はどれか。",c:["2000万円","2500万円","1000万円","400万円"],e:"預金総額は500÷0.2＝2500万円。そこから500万円を引きます。"},
+  {t:"k",q:"他の条件が同じとき、支払準備率が引き下げられると、信用創造で生まれる金額はどうなるか。",c:["大きくなる","小さくなる","変わらない","必ずゼロになる"],e:"貸し出せる割合が増えるためです。"},
+  {t:"k",q:"日本銀行が売りオペを行ったときの流れとして最も適当なものはどれか。",c:["銀行の資金が減る → 金利が上がる → 貸し出しがおさえられる","銀行の資金が増える → 金利が下がる → 貸し出しが増える","銀行の資金が減る → 金利が下がる → 貸し出しが増える","銀行の資金が増える → 金利が上がる → 貸し出しがおさえられる"],e:"国債を売った代金として、銀行からお金が日本銀行に移ります。"},
+  {t:"k",q:"次のうち、間接金融にあたる例はどれか。",c:["会社が銀行から設備資金を借りる","会社が新しい株式を発行して家計が買う","会社が社債を発行して投資家が買う","会社がもうけの一部を社内にためる"],e:"銀行が預金者と会社の間に立っています。"}
+ ]});
+
+T([
+ ["資源配分の調整","しげんはいぶんのちょうせい","語句","市場では供給されにくい公共財などを、政府が提供する財政の働きです。"],
+ ["所得の再分配","しょとくのさいぶんぱい","語句","税や社会保障を通じて、所得の格差を小さくする財政の働きです。"],
+ ["経済の安定化","けいざいのあんていか","語句","景気の波を小さくする財政の働きです。"],
+ ["累進課税","るいしんかぜい","制度","所得が多くなるほど、高い税率が適用される課税のしくみです。所得税などで採られています。"],
+ ["逆進性","ぎゃくしんせい","語句","所得の低い人ほど、所得に占める税の負担割合が高くなる性質です。"],
+ ["直接税","ちょくせつぜい","語句","税を納める人と負担する人が同じ税です。所得税や法人税などです。"],
+ ["間接税","かんせつぜい","語句","税を納める人と負担する人が異なる税です。消費税や酒税などです。"],
+ ["国債","こくさい","語句","国が資金を借りるために発行する債券です。"],
+ ["建設国債","けんせつこくさい","語句","公共事業などの資金にするため、財政法で発行が認められている国債です。"],
+ ["赤字国債","あかじこくさい","語句","財政の赤字を補うために、特例法を定めて発行する国債です。特例国債ともいいます。"],
+ ["プライマリー・バランス","ぷらいまりーばらんす","語句","借金を除いた収入と、国債費を除いた支出との差です。基礎的財政収支ともいいます。"],
+ ["フィスカル・ポリシー","ふぃすかるぽりしー","政策","政府が景気に合わせて、公共投資や税を意図的に増減させる政策です。"],
+ ["ビルト・イン・スタビライザー","びるといんすたびらいざー","制度","累進課税や社会保障が、自動的に景気の波を和らげるしくみです。"],
+ ["ポリシー・ミックス","ぽりしーみっくす","政策","財政政策と金融政策などを組み合わせて行うことです。"]
+]);
+UNITS.push({id:"SE26",no:26,short:"財政",title:"財政のしくみと役割",era:"財政",
+ catch:"税金は何に使われ、どんな働きをしているのでしょうか。国の借金についても考えます。",
+ flowSteps:["財政の3機能","租税","国債","財政政策"],
+ flow:[
+ {h:"① 財政の3つの働き",viz:{type:"boxes",items:[["資源配分の調整","公共財を供給"],["所得の再分配","格差を小さく"],["経済の安定化","景気の波を小さく"]]},
+  lines:[
+   ["国や地方公共団体の経済活動を財政といい、3つの働きがあります。",{}],
+   ["道路や警察などを提供するのが[[資源配分の調整]]です。",{on:[0]}],
+   ["税や社会保障で格差を小さくするのが[[所得の再分配]]です。",{on:[1]}],
+   ["景気の行き過ぎや落ち込みをおさえるのが[[経済の安定化]]です。",{on:[2]}]],
+  point:"資源配分・再分配・安定化の3つです。"},
+ {h:"② 税のしくみと公平",viz:{type:"tax"},
+  lines:[
+   ["税には、納める人と負担する人が同じ[[直接税]]と、異なる[[間接税]]があります。",{m:0}],
+   ["所得税は[[累進課税]]で、所得が多いほど高い割合を負担します。",{m:1}],
+   ["消費税は、だれが買っても税率が同じです。",{m:0}],
+   ["しかし所得の少ない人ほど、所得のうち消費に回す割合が高いため、負担の割合が重くなります。これを[[逆進性]]といいます。",{m:2}]],
+  point:"累進課税は垂直的公平に役立ちます。消費税には逆進性があります。",
+  exam:"グラフは模式的な数値です。実際の税率や負担とは異なります。"},
+ {h:"③ 国債と財政赤字",viz:{type:"budget"},
+  lines:[
+   ["税などの収入で足りないとき、国は[[国債]]を発行して資金を借ります。",{s:0}],
+   ["公共事業のための[[建設国債]]は、財政法で認められています。",{s:0}],
+   ["赤字を補う[[赤字国債]]は、特例法を定めて発行します。",{s:0}],
+   ["借金を除く収入と、国債費を除く支出を比べたものが[[プライマリー・バランス]]です。",{s:1}],
+   ["収入が支出より少なければ、赤字ということになります。",{s:1}]],
+  point:"国債費は、過去の借金の返済と利子の支払いです。",
+  exam:"図の数値は、しくみを理解するための模式例です。"},
+ {h:"④ 景気を調節する財政",viz:{type:"cycle"},
+  lines:[
+   ["景気は、好況と不況をくり返します。",{p:0}],
+   ["不況のとき、政府は公共投資の増加や減税を行います。",{p:1}],
+   ["好況のときは、公共投資の削減や増税で過熱をおさえます。",{p:2}],
+   ["このように政府が判断して行う政策を[[フィスカル・ポリシー]]といいます。",{p:0}],
+   ["一方、累進課税や失業給付が自動的に景気を調節するしくみを[[ビルト・イン・スタビライザー]]といいます。",{p:3}],
+   ["財政政策と金融政策を組み合わせることを[[ポリシー・ミックス]]といいます。",{p:0}]],
+  point:"政府が決めて行う＝フィスカル・ポリシー、自動で働く＝ビルト・イン・スタビライザー"}],
+ quiz:[
+  {q:"税や社会保障を通じて格差を小さくする財政の働きはどれですか。",c:["所得の再分配","資源配分の調整","経済の安定化","信用創造"],e:"累進課税や生活保護がその例です。"},
+  {q:"間接税にあたるものはどれですか。",c:["消費税","所得税","法人税","相続税"],e:"納める事業者と、負担する消費者が異なります。"},
+  {q:"所得が多いほど税率が高くなるしくみはどれですか。",c:["累進課税","比例課税","逆進課税","定額課税"],e:"所得税や相続税で採られています。"},
+  {q:"予算を作成して国会に提出するのはどこですか。",c:["内閣","裁判所","日本銀行","会計検査院"],e:"内閣が作成し、国会の議決を経て成立します。"},
+  {t:"k",q:"不況期におけるビルト・イン・スタビライザーの働きとして最も適当なものはどれか。",c:["所得が減ると税負担が自動的に軽くなり、失業給付が増える","政府が新たに法律を作って公共事業を増やす","日本銀行が国債を買って金利を下げる","所得が減ると税率が自動的に上がる"],e:"新たな決定をしなくても働くのが特徴です。"},
+  {t:"k",q:"ある年の一般会計が、税収など60兆円、国債発行30兆円、国債費20兆円、その他の政策経費70兆円であった。プライマリー・バランスはどれか。",c:["10兆円の赤字","30兆円の赤字","10兆円の黒字","均衡している"],e:"税収など60－政策経費70＝－10兆円です。"},
+  {t:"k",q:"景気の過熱をおさえるためのポリシー・ミックスとして最も適当なものはどれか。",c:["増税と売りオペ","減税と売りオペ","増税と買いオペ","減税と買いオペ"],e:"財政も金融も引き締めの方向にそろえます。"},
+  {t:"k",q:"消費税の逆進性の説明として最も適当なものはどれか。",c:["低所得者ほど、所得に占める税負担の割合が高くなりやすい","高所得者ほど、高い税率が適用される","低所得者ほど、適用される税率が高い","所得に関係なく、税負担の割合が同じになる"],e:"税率は同じでも、所得に対する割合が異なります。"}
+ ]});
+
+T([
+ ["フロー","ふろー","語句","一定の期間に動いた量です。GDPや国民所得がこれにあたります。"],
+ ["ストック","すとっく","語句","ある時点でたまっている量です。国富がこれにあたります。"],
+ ["国富","こくふ","語句","国内の実物資産と対外純資産の合計です。国内の預金や株式は含みません。"],
+ ["付加価値","ふかかち","語句","生産額から原材料などの中間生産物を引いた、新しく生み出された価値です。"],
+ ["国内総生産","こくないそうせいさん","語句","GDP。一定期間に国内で生み出された付加価値の合計です。"],
+ ["国民総所得","こくみんそうしょとく","語句","GNI。国内総生産に、海外からの純所得を加えたものです。"],
+ ["固定資本減耗","こていしほんげんもう","語句","機械や建物が、使うことですり減る分です。減価償却費にあたります。"],
+ ["国民純生産","こくみんじゅんせいさん","語句","NNP。国民総生産から固定資本減耗を引いたものです。"],
+ ["国民所得","こくみんしょとく","語句","NI。国民純生産から間接税を引き、補助金を加えたものです。"],
+ ["三面等価の原則","さんめんとうかのげんそく","原則","国民所得は、生産・分配・支出のどの面から測っても等しくなるという原則です。"],
+ ["名目経済成長率","めいもくけいざいせいちょうりつ","語句","その時の価格で計算した国内総生産の増加率です。"],
+ ["実質経済成長率","じっしつけいざいせいちょうりつ","語句","物価の変動の影響を取り除いた国内総生産の増加率です。"]
+]);
+UNITS.push({id:"SE27",no:27,short:"国民所得",title:"国富と国民所得",era:"国民経済",
+ catch:"国の経済の大きさは、どのように測るのでしょうか。引き算の順番を図で確かめます。",
+ flowSteps:["フローとストック","GDPから国民所得へ","三面等価","経済成長率"],
+ flow:[
+ {h:"① フローとストック",viz:{type:"boxes",items:[["フロー","1年間の流れ"],["ストック","ある時点の蓄え"],["国富","実物資産＋対外純資産"]]},
+  lines:[
+   ["一定期間に生み出された量を[[フロー]]といいます。",{on:[0]}],
+   ["ある時点でたまっている量を[[ストック]]といいます。",{on:[1]}],
+   ["ストックの代表が[[国富]]で、土地や建物などの実物資産と対外純資産を合わせたものです。",{on:[1,2]}],
+   ["国内の預金や株式は、貸し借りを合わせると打ち消し合うため、国富に入りません。",{on:[2]}]],
+  point:"お風呂にたとえると、蛇口から入る水がフロー、たまっている水がストックです。"},
+ {h:"② GDPから国民所得へ",viz:{type:"fall"},
+  lines:[
+   ["[[国内総生産]]（GDP）は、国内で生み出された[[付加価値]]の合計です。",{n:1}],
+   ["GDPに海外からの純所得を加えると、[[国民総所得]]（GNI）になります。",{n:2}],
+   ["GNIから[[固定資本減耗]]を引くと、[[国民純生産]]（NNP）になります。",{n:3}],
+   ["NNPから間接税を引き、補助金を加えると、[[国民所得]]（NI）になります。",{n:4}]],
+  point:"GDP ＋海外からの純所得 → GNI －固定資本減耗 → NNP －間接税＋補助金 → NI",
+  exam:"図の数値は計算の練習用の例です。"},
+ {h:"③ 三面等価の原則",viz:{type:"bars",labels:["生産","分配","支出"]},
+  lines:[
+   ["国民所得は、三つの面から測ることができます。",{v:[0,0,0]}],
+   ["生産の面では、第1次・第2次・第3次産業が生み出した価値を合計します。",{v:[400,0,0],on:0}],
+   ["分配の面では、雇用者報酬、財産所得、企業所得に分けられます。",{v:[400,400,0],on:1}],
+   ["支出の面では、消費と投資などに分けられます。",{v:[400,400,400],on:2}],
+   ["この3つが等しくなることを[[三面等価の原則]]といいます。",{v:[400,400,400]}]],
+  point:"生産 ＝ 分配 ＝ 支出"},
+ {h:"④ 名目と実質の経済成長率",viz:{type:"growth"},
+  lines:[
+   ["その時の価格で計算した増加率が[[名目経済成長率]]です。",{a:5,b:0}],
+   ["名目で5パーセント成長しても、物価が5パーセント上がっていれば、生産の量は増えていません。",{a:5,b:5}],
+   ["物価の影響を取り除いたものが[[実質経済成長率]]です。",{a:5,b:2}],
+   ["物価が下がると、実質の成長率が名目を上回ることがあります。",{a:1,b:-2}]],
+  point:"実質経済成長率 ≒ 名目経済成長率 － 物価上昇率"}],
+ quiz:[
+  {q:"ストックの指標はどれですか。",c:["国富","国内総生産","国民所得","国民総所得"],e:"ある時点の蓄えです。"},
+  {q:"GDPの説明として正しいものはどれですか。",c:["国内で生み出された付加価値の合計","国民が持つ資産の合計","生産額をすべて合計したもの","日本人が海外で得た所得だけの合計"],e:"中間生産物は二重計算になるので除きます。"},
+  {q:"国富に含まれるものはどれですか。",c:["道路や港湾","国内銀行の預金","国内企業の株式","家庭にある現金"],e:"実物資産は国富に含まれます。"},
+  {q:"国民所得が生産・分配・支出の面で等しくなる原則はどれですか。",c:["三面等価の原則","比較生産費の原則","応能負担の原則","均衡予算の原則"],e:"同じものを三つの面から見ています。"},
+  {t:"k",q:"農家が小麦を40で製粉会社に売り、製粉会社が小麦粉を70でパン屋に売り、パン屋がパンを120で消費者に売った。農家の原材料費を0とすると、付加価値の合計はどれか。",c:["120","230","190","80"],e:"40＋30＋50＝120。最終生産物の価格と同じです。"},
+  {t:"k",q:"GDPが500兆円、海外からの純所得が30兆円、固定資本減耗が120兆円、間接税が45兆円、補助金が5兆円のとき、国民所得はどれか。",c:["370兆円","410兆円","330兆円","450兆円"],e:"500＋30－120－45＋5＝370兆円です。"},
+  {t:"k",q:"名目経済成長率が2％で、物価が3％上がった。実質経済成長率のおよその値はどれか。",c:["－1％","5％","1％","－5％"],e:"2－3＝－1％です。"},
+  {t:"k",q:"日本のGDPに含まれるものはどれか。",c:["日本にある外国企業の工場が生み出した付加価値","日本企業の海外の工場が生み出した付加価値","日本人が海外の会社で働いて得た賃金","家庭内で行う無償の家事"],e:"GDPは「国内」で区切ります。"}
+ ]});
+
+T([
+ ["国際収支","こくさいしゅうし","語句","一定期間の、外国との経済取引をまとめた記録です。"],
+ ["経常収支","けいじょうしゅうし","語句","貿易・サービス収支と、第一次所得収支、第二次所得収支の合計です。"],
+ ["貿易収支","ぼうえきしゅうし","語句","商品の輸出額と輸入額の差です。"],
+ ["サービス収支","さーびすしゅうし","語句","旅行、輸送、特許の使用料などのやりとりの差し引きです。"],
+ ["第一次所得収支","だいいちじしょとくしゅうし","語句","海外への投資から受け取る利子や配当などの差し引きです。"],
+ ["第二次所得収支","だいにじしょとくしゅうし","語句","食料の無償援助や個人の送金など、対価をともなわない取引の差し引きです。"],
+ ["資本移転等収支","しほんいてんとうしゅうし","語句","道路などの社会資本をつくるための無償援助などの記録です。"],
+ ["金融収支","きんゆうしゅうし","語句","直接投資、証券投資、外貨準備など、対外的な資産と負債の増減の記録です。"],
+ ["為替相場","かわせそうば","語句","自国の通貨と外国の通貨を交換する比率です。"],
+ ["円高","えんだか","語句","外国の通貨に対して、円の価値が上がることです。"],
+ ["円安","えんやす","語句","外国の通貨に対して、円の価値が下がることです。"],
+ ["変動相場制","へんどうそうばせい","制度","為替相場が、外国為替市場の需要と供給で決まる制度です。"]
+]);
+UNITS.push({id:"SE34",no:34,short:"円高・円安",title:"国際収支と円高・円安",era:"国際経済",
+ catch:"外国とのお金のやりとりは、どう記録されるのでしょうか。円高と円安の影響も、つまみを動かして確かめます。",
+ flowSteps:["国際収支","経常収支","円高・円安","為替が動く理由"],
+ flow:[
+ {h:"① 国際収支の全体像",viz:{type:"boxes",items:[["経常収支","稼ぎの記録"],["資本移転等収支","インフラの無償援助"],["金融収支","資産の増減"],["誤差脱漏","統計の調整"]]},
+  lines:[
+   ["外国との経済取引の記録を[[国際収支]]といいます。",{}],
+   ["商品やサービス、所得などのやりとりは[[経常収支]]に記録します。",{on:[0]}],
+   ["道路などをつくるための無償援助は[[資本移転等収支]]に入ります。",{on:[1]}],
+   ["投資や外貨準備の増減は[[金融収支]]に記録します。",{on:[2]}],
+   ["経常収支に資本移転等収支を加え、金融収支を引き、誤差脱漏を加えると、ゼロになります。",{on:[0,1,2,3]}]],
+  point:"経常収支 ＋ 資本移転等収支 － 金融収支 ＋ 誤差脱漏 ＝ 0"},
+ {h:"② 経常収支の中身",viz:{type:"bars",labels:["貿易","サービス","第一次所得","第二次所得"]},
+  lines:[
+   ["経常収支は、4つの項目に分けて見ます。",{v:[0,0,0,0]}],
+   ["商品の輸出入の差が[[貿易収支]]です。",{v:[-6,0,0,0],on:0}],
+   ["旅行や輸送などは[[サービス収支]]です。",{v:[-6,-3,0,0],on:1}],
+   ["海外投資の利子や配当は[[第一次所得収支]]で、近年の日本の黒字の中心です。",{v:[-6,-3,30,0],on:2}],
+   ["無償の食料援助や送金は[[第二次所得収支]]です。",{v:[-6,-3,30,-4],on:3}],
+   ["この例の合計は17の黒字になります。",{v:[-6,-3,30,-4]}]],
+  point:"経常収支 ＝ 貿易 ＋ サービス ＋ 第一次所得 ＋ 第二次所得",
+  exam:"図の数値は計算の練習用の例です。"},
+ {h:"③ 円高と円安",viz:{type:"fx"},
+  lines:[
+   ["通貨を交換する比率を[[為替相場]]といいます。",{r:100}],
+   ["1ドル100円が80円になると、少ない円で1ドルと交換できます。これが[[円高]]です。",{r:80}],
+   ["円高のときは、輸入品が安くなり、輸出には不利になります。",{r:80}],
+   ["1ドル100円が150円になると、1ドルを手に入れるのに多くの円が必要です。これが[[円安]]です。",{r:150}],
+   ["円安のときは、輸出に有利ですが、輸入品は値上がりします。",{r:150}]],
+  point:"数字が小さくなるのが円高、大きくなるのが円安です。",
+  talk:[["S","150円のほうが数が大きいのに、円安なんですか？"],["T","1ドルを買うのに円がたくさん必要ということは、円の力が弱いということですわ。"]]},
+ {h:"④ 為替相場が動く理由",viz:{type:"boxes",arrow:1,items:[["円を買いたい","需要が増える"],["円の価値が上がる","円高"],["円を売りたい","供給が増える"],["円の価値が下がる","円安"]]},
+  lines:[
+   ["現在の日本は[[変動相場制]]で、円の需要と供給によって相場が決まります。",{}],
+   ["日本の輸出が増えたり、外国人旅行者が増えたりすると、円の需要が増えます。",{on:[0]}],
+   ["円の需要が増えると、[[円高]]になります。",{on:[1]}],
+   ["日本より外国の金利が高いと、円を売って外貨を買う動きが強まります。",{on:[2]}],
+   ["円が多く売られると、[[円安]]になります。",{on:[3]}]],
+  point:"円が買われれば円高、円が売られれば円安です。"}],
+ quiz:[
+  {q:"海外への投資から受け取る利子や配当は、どの収支に入りますか。",c:["第一次所得収支","第二次所得収支","貿易収支","金融収支"],e:"投資そのものは金融収支、そこからの利子や配当は第一次所得収支です。"},
+  {q:"外国人旅行者が日本の宿に払う宿泊代は、どの収支に入りますか。",c:["サービス収支","貿易収支","第一次所得収支","資本移転等収支"],e:"旅行はサービスの取引です。"},
+  {q:"1ドル120円が100円になることを何といいますか。",c:["円高","円安","インフレ","切り下げ"],e:"少ない円で1ドルと交換できます。"},
+  {q:"円安のとき、一般に有利になるのはどれですか。",c:["日本からの輸出","外国からの輸入","日本人の海外旅行","外国への仕送り"],e:"外国から見て日本の商品が安くなります。"},
+  {t:"k",q:"1万ドルの商品を輸入する。1ドル150円のときと120円のときの支払額の差はどれか。",c:["30万円","3万円","300万円","12万円"],e:"150万円－120万円＝30万円です。"},
+  {t:"k",q:"円高を進める要因として最も適当なものはどれか。",c:["日本を訪れる外国人旅行者が大きく増える","日本の企業が外国の会社を買収するためにドルを買う","外国の金利が上がり、日本との金利差が広がる","日本の原油輸入額が増える"],e:"外国人旅行者は円を買います。ほかはドルを買う（円を売る）動きです。"},
+  {t:"k",q:"ある国の貿易収支が20の黒字、サービス収支が8の赤字、第一次所得収支が15の黒字、第二次所得収支が3の赤字であった。経常収支はどれか。",c:["24の黒字","46の黒字","12の黒字","4の黒字"],e:"20－8＋15－3＝24です。"},
+  {t:"k",q:"日本の企業が外国に工場を建てた。その年の建設資金の支出と、後の年に受け取る配当は、それぞれどこに記録されるか。",c:["金融収支 ／ 第一次所得収支","貿易収支 ／ 第二次所得収支","資本移転等収支 ／ 金融収支","金融収支 ／ サービス収支"],e:"工場建設は直接投資、配当は投資の収益です。"}
+ ]});
+
+T([
+ ["国際分業","こくさいぶんぎょう","語句","国ごとに得意な商品をつくり、貿易でやりとりすることです。"],
+ ["水平的分業","すいへいてきぶんぎょう","語句","工業製品どうしなど、同じような発展段階の国で行う分業です。"],
+ ["垂直的分業","すいちょくてきぶんぎょう","語句","原材料をつくる国と工業製品をつくる国との間の分業です。"],
+ ["リカード","りかーど","人物","19世紀イギリスの経済学者です。比較生産費説を唱えて、自由貿易を支持しました。"],
+ ["比較生産費説","ひかくせいさんひせつ","学説","各国が比較優位をもつ商品に特化して貿易すれば、双方が利益を得られるという考えです。"],
+ ["比較優位","ひかくゆうい","語句","ある商品をつくるためにあきらめる他の商品の量が、相手より少ないことです。"],
+ ["特化","とっか","語句","得意な商品の生産に力を集中することです。"],
+ ["自由貿易","じゆうぼうえき","語句","関税や輸入制限をできるだけなくした貿易です。"],
+ ["保護貿易","ほごぼうえき","語句","関税や輸入制限などで、国内の産業を守る貿易政策です。"],
+ ["リスト","りすと","人物","19世紀ドイツの経済学者です。発展の遅れた国の幼稚産業は保護すべきだと主張しました。"],
+ ["非関税障壁","ひかんぜいしょうへき","語句","数量制限や独自の基準など、関税以外で輸入をさまたげるものです。"]
+]);
+UNITS.push({id:"SE35",no:35,short:"比較生産費",title:"国際分業と比較生産費説",era:"国際経済",
+ catch:"両方とも相手より得意な国でも、貿易をする意味はあるのでしょうか。数字を動かして確かめます。",
+ flowSteps:["国際分業","特化の前","特化の後","自由貿易と保護貿易"],
+ flow:[
+ {h:"① 国際分業",viz:{type:"boxes",items:[["水平的分業","工業製品 ⇔ 工業製品"],["垂直的分業","原材料 ⇔ 工業製品"]]},
+  lines:[
+   ["国ごとに得意な商品をつくって交換することを[[国際分業]]といいます。",{}],
+   ["先進国どうしが工業製品をやりとりするのは[[水平的分業]]です。",{on:[0]}],
+   ["原材料と工業製品を交換するのは[[垂直的分業]]です。",{on:[1]}]],
+  point:"同じ段階の国どうしは水平、原料と製品の関係は垂直です。"},
+ {h:"② 特化する前",viz:{type:"ricardo"},
+  lines:[
+   ["イギリスの[[リカード]]は、[[比較生産費説]]を唱えました。",{s:0}],
+   ["A国では、毛織物1単位に100人、ぶどう酒1単位に120人が必要です。",{s:1}],
+   ["B国では、毛織物に90人、ぶどう酒に80人が必要です。どちらもB国のほうが少ない人数でつくれます。",{s:2}],
+   ["しかしA国では、毛織物の人数でつくれるぶどう酒は約0.83単位だけです。B国の約1.13単位より少ないので、A国は毛織物に[[比較優位]]があります。",{s:3}],
+   ["この段階の生産量は、2つの国の合計で毛織物2単位、ぶどう酒2単位です。",{s:4}]],
+  point:"比べるのは人数そのものではなく、「あきらめる量（機会費用）」です。"},
+ {h:"③ 特化した後",viz:{type:"ricardo",after:1},
+  lines:[
+   ["A国は220人全員で毛織物に[[特化]]し、B国は170人全員でぶどう酒に特化します。",{s:4}],
+   ["A国の毛織物は、220÷100で2.2単位になります。",{s:5}],
+   ["B国のぶどう酒は、170÷80で約2.13単位になります。",{s:6}],
+   ["合計の生産量がどちらも増えるので、交換すれば両国とも利益を得られます。",{s:7}]],
+  point:"同じ人数のままで、世界全体の生産量が増えます。"},
+ {h:"④ 自由貿易と保護貿易",viz:{type:"boxes",items:[["自由貿易","リカード"],["保護貿易","リスト"],["関税","輸入品に税"],["非関税障壁","数量制限・基準など"]]},
+  lines:[
+   ["比較生産費説は[[自由貿易]]を支える理論になりました。",{on:[0]}],
+   ["一方、ドイツの[[リスト]]は、育ちはじめの産業を守る[[保護貿易]]を主張しました。",{on:[1]}],
+   ["保護の手段の代表が関税です。",{on:[2]}],
+   ["数量制限や独自の基準などは[[非関税障壁]]とよばれます。",{on:[3]}]],
+  point:"自由貿易＝リカード、幼稚産業の保護＝リスト"}],
+ quiz:[
+  {q:"比較生産費説を唱えた人物はだれですか。",c:["リカード","リスト","ケインズ","マルクス"],e:"『経済学および課税の原理』で述べました。"},
+  {q:"幼稚産業を守る保護貿易を主張した人物はだれですか。",c:["リスト","リカード","アダム＝スミス","フリードマン"],e:"ドイツの経済学者です。"},
+  {q:"原材料を輸出する国と工業製品を輸出する国との分業はどれですか。",c:["垂直的分業","水平的分業","社会的分業","企業内分業"],e:"発展段階の異なる国の間で見られます。"},
+  {q:"非関税障壁にあたるものはどれですか。",c:["輸入数量の制限","輸入品にかける関税の引き下げ","輸出の自由化","為替の自由化"],e:"税金以外の方法で輸入をおさえます。"},
+  {t:"k",q:"1単位の生産に必要な人数が、X国は機械60人・衣料30人、Y国は機械80人・衣料100人である。比較生産費説に従う特化はどれか。",c:["X国は衣料、Y国は機械","X国は機械、Y国は衣料","X国は両方、Y国はどちらもつくらない","両国とも特化しない"],e:"衣料1単位であきらめる機械は、X国0.5、Y国1.25。X国は衣料が比較優位です。"},
+  {t:"k",q:"前問の数字で、特化の前は各国が1単位ずつ生産していた。特化の後の、X国の衣料の生産量はどれか。",c:["3単位","2単位","1.5単位","9単位"],e:"90人÷30人＝3単位です。"},
+  {t:"k",q:"前問の数字で、特化の後のY国の機械の生産量はどれか。",c:["2.25単位","2単位","1.8単位","3単位"],e:"180人÷80人＝2.25単位。合計は機械2→2.25、衣料2→3に増えます。"},
+  {t:"k",q:"保護貿易を支持する主張として最も適当なものはどれか。",c:["国内の新しい産業が育つまで、輸入を制限する必要がある","各国が比較優位の商品に特化すれば、世界の生産が増える","関税を下げると、消費者は安い商品を選べる","貿易の制限をなくすと、企業の競争が活発になる"],e:"幼稚産業保護の考え方です。ほかは自由貿易を支える主張です。"}
+ ]});
+
+UNITS.sort((a,b)=>a.no-b.no);
+/* 図の部品：VIZ[種類] = { html(viz), draw(el, 状態, viz), init?(el, viz) }  解説の1文ごとに draw が呼ばれます */
+const VIZ = (() => {
+  const Q = (e, s) => e.querySelector(s);
+  const msg = (e, t) => { Q(e, ".simmsg").innerHTML = t; };
+  const svg = (h, inner) => `<svg viewBox="0 0 360 ${h}" role="img">${inner}</svg>`;
+  const tx = (x, y, s, o = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" ${o}>${s}</text>`;
+  const box = (x, y, w, h, on) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${on ? "#d6ecff" : "#fff"}" stroke="${on ? "#0b84e0" : "#c9ddf0"}" stroke-width="${on ? 3 : 1.5}"/>`;
+  const range = (label, min, max, step, val) => `<label class="rng">${label}<input type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+  const bar = (x, base, v, k, w, col) => `<rect x="${x}" y="${v >= 0 ? base - v * k : base}" width="${w}" height="${Math.abs(v * k)}" rx="4" fill="${col}"/>`;
+
+  /* 需要・供給曲線 */
+  const X = q => 40 + q * 2.6, Y = p => 225 - p * 2;
+  function sdDraw(el, s) {
+    const d = s.d || 0, sh = s.s || 0;
+    const line = (f, col, name, w, dash) => { let pts = []; for (let q = 0; q <= 110; q += 2) { const p = f(q); if (p >= 0 && p <= 105) pts.push(`${X(q)},${Y(p)}`); }
+      const e = pts[pts.length - 1].split(",");
+      return `<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash ? 'stroke-dasharray="5 5"' : ""}/>` + (name ? tx(+e[0] + 6, +e[1] - 4, name, `style="fill:${col}"`) : ""); };
+    let g = `<path d="M40,8V225H350" fill="none" stroke="#567" stroke-width="1.5"/>` + tx(22, 16, "価格") + tx(336, 242, "数量");
+    if (d) g += line(q => 100 - q, "#f4a3a3", "", 2, 1);
+    if (sh) g += line(q => q, "#9cc7f0", "", 2, 1);
+    if (!s.only || s.only === "d") g += line(q => 100 + d - q, "#d6333f", d ? "D′" : "D", s.hl === "d" ? 5 : 3);
+    if (!s.only || s.only === "s") g += line(q => q - sh, "#0b6fc4", sh ? "S′" : "S", s.hl === "s" ? 5 : 3);
+    let m = "D＝需要曲線（赤）、S＝供給曲線（青）";
+    const qe = (100 + d + sh) / 2, pe = qe - sh;
+    if (s.eq) { g += `<path d="M40,${Y(pe)}H${X(qe)}V225" fill="none" stroke="#2f7d5b" stroke-dasharray="3 4"/><circle cx="${X(qe)}" cy="${Y(pe)}" r="6" fill="#2f7d5b"/>` + tx(20, Y(pe) + 4, Math.round(pe)) + tx(X(qe), 239, Math.round(qe));
+      m = `均衡価格 <b>${Math.round(pe)}</b>　均衡数量 <b>${Math.round(qe)}</b>`; }
+    if (s.price != null) {
+      const p = s.price, qd = 100 + d - p, qs = p + sh;
+      g += `<line x1="40" x2="345" y1="${Y(p)}" y2="${Y(p)}" stroke="#e69500" stroke-width="2.5"/>` + tx(20, Y(p) - 6, p, 'style="fill:#b36b00"');
+      if (!s.only || s.only === "d") g += `<circle cx="${X(qd)}" cy="${Y(p)}" r="5" fill="#d6333f"/>`;
+      if (!s.only || s.only === "s") g += `<circle cx="${X(qs)}" cy="${Y(p)}" r="5" fill="#0b6fc4"/>`;
+      m = s.only === "d" ? `価格 ${p} → 需要量 <b>${qd}</b>` : s.only === "s" ? `価格 ${p} → 供給量 <b>${qs}</b>` :
+        `価格 ${p}：需要量 ${qd} ／ 供給量 ${qs}<br><b>${qd === qs ? "一致（均衡価格）" : qd < qs ? `売れ残り ${qs - qd} → 値下がりへ ↓` : `品不足 ${qd - qs} → 値上がりへ ↑`}</b>`;
+    }
+    Q(el, "svg").innerHTML = g; msg(el, m);
+  }
+  const sd = {
+    html: v => svg(248, "") + (v.slider ? range("価格を動かす", 20, 80, 5, 50) : "") +
+      (v.shift ? `<div class="simctl">${[["0,0", "もとに戻す"], ["30,0", "需要 →"], ["-30,0", "← 需要"], ["0,30", "供給 →"], ["0,-30", "← 供給"]].map(([k, n]) => `<button data-sh="${k}">${n}</button>`).join("")}</div>` : ""),
+    draw: (el, s) => { sdDraw(el, s); const r = Q(el, "input"); if (r && s.price != null) r.value = s.price; },
+    init: el => { const r = Q(el, "input"); if (r) r.oninput = () => sdDraw(el, { eq: 1, price: +r.value });
+      el.querySelectorAll("[data-sh]").forEach(b => b.onclick = () => { const [d, s] = b.dataset.sh.split(",").map(Number); sdDraw(el, { d, s, eq: 1 }); }); }
+  };
+  const elas = {
+    html: () => svg(230, "") + `<div class="simctl"><button data-k2="1">生活必需品</button><button data-k2="2">ぜいたく品</button></div>`,
+    draw: (el, s) => { const k = s.k || 0;
+      const g = (x, title, on, x1, x2, q1, q2) => box(x, 8, 165, 196, on) + tx(x + 82, 28, title, 'font-weight="900"') + `<path d="M${x + 25},40V175H${x + 155}" fill="none" stroke="#567"/>` +
+        `<line x1="${x + x1}" y1="50" x2="${x + x2}" y2="165" stroke="#d6333f" stroke-width="4"/><path d="M${x + 25},80H${x + q1}M${x + 25},135H${x + q2}" stroke="#e69500" stroke-dasharray="4 3" fill="none"/>` +
+        `<rect x="${x + q1}" y="177" width="${q2 - q1}" height="8" fill="#2f7d5b"/>` + tx(x + 82, 199, "数量の変化");
+      const at = (x1, x2, y) => x1 + (x2 - x1) * (y - 50) / 115;
+      Q(el, "svg").innerHTML = g(8, "生活必需品", k === 1, 70, 100, at(70, 100, 80), at(70, 100, 135)) + g(187, "ぜいたく品", k === 2, 35, 150, at(35, 150, 80), at(35, 150, 135));
+      msg(el, ["同じだけ値下がりしても、数量の変わり方がちがいます。", "<b>弾力性が小さい</b>：線は急で、数量はあまり変わりません。", "<b>弾力性が大きい</b>：線は緩やかで、数量が大きく変わります。"][k]); },
+    init: el => el.querySelectorAll("[data-k2]").forEach(b => b.onclick = () => elas.draw(el, { k: +b.dataset.k2 }))
+  };
+  /* 箱の図（タップしても光ります） */
+  const boxes = {
+    html: v => `<div class="bx ${v.arrow ? "arrow" : ""}">${v.items.map(([a, b], i) => `<button data-bx="${i}"><b>${a}</b><small>${b}</small></button>`).join(v.arrow ? "<i>↓</i>" : "")}</div>${v.loop ? '<p class="loop">↺ いちばん上にもどって、くり返す</p>' : ""}`,
+    draw: (el, s) => el.querySelectorAll("[data-bx]").forEach(b => b.classList.toggle("on", (s.on || []).includes(+b.dataset.bx))),
+    init: (el, v, lines) => el.querySelectorAll("[data-bx]").forEach(b => b.onclick = () => { const i = lines.findIndex(l => (l[1].on || [])[0] === +b.dataset.bx); el.dispatchEvent(new CustomEvent("pick", { bubbles: true, detail: i >= 0 ? i : lines.findIndex(l => (l[1].on || []).includes(+b.dataset.bx)) })); })
+  };
+  const index = {
+    html: () => svg(190, "") + range("今の価格を動かす（基準年は200円）", 140, 300, 10, 200),
+    draw: (el, s) => { const v = s.v || 100, p = v * 2;
+      Q(el, "svg").innerHTML = bar(80, 160, 200, .45, 70, "#9cc7f0") + bar(210, 160, p, .45, 70, "#0b84e0") + `<line x1="50" x2="310" y1="160" y2="160" stroke="#567"/>` + tx(115, 178, "基準年 200円") + tx(245, 178, `今 ${p}円`) + tx(115, 62, "指数100", 'font-weight="900"') + tx(245, 152 - p * .45, `指数${v}`, 'font-weight="900"');
+      Q(el, "input").value = p; msg(el, `${p} ÷ 200 × 100 ＝ <b>${v}</b>`); },
+    init: el => Q(el, "input").oninput = e => index.draw(el, { v: +e.target.value / 2 })
+  };
+  const credit = {
+    html: () => svg(232, "") + range("支払準備率を動かす", 5, 50, 5, 10),
+    draw: (el, s) => { const r = (s.r || 10) / 100, n = s.n || 0; let amt = 100, g = "";
+      for (let i = 0; i < 6; i++) { const on = i < n, y = 8 + i * 37, w = Math.max(8, amt * 2.3);
+        g += `<rect x="70" y="${y}" width="${w}" height="28" rx="6" fill="${on ? "#0b84e0" : "#e3eef9"}"/>` + tx(34, y + 19, `${"ABCDEF"[i]}銀行`) + (on ? tx(Math.min(70 + w + 34, 325), y + 19, `${+amt.toFixed(1)}万円`) : "");
+        amt *= 1 - r; }
+      Q(el, "svg").innerHTML = g; Q(el, "input").value = Math.round(r * 100);
+      msg(el, `準備率${Math.round(r * 100)}％：預金総額は最大 <b>${Math.round(100 / r)}万円</b><br>信用創造額は <b>${Math.round(100 / r) - 100}万円</b>`); },
+    init: el => Q(el, "input").oninput = e => credit.draw(el, { n: 6, r: +e.target.value })
+  };
+  const money = {
+    html: () => svg(230, "") + `<div class="simctl"><button data-op="1">買いオペ</button><button data-op="-1">売りオペ</button></div>`,
+    draw: (el, s) => { const o = s.op || 0;
+      const arrow = (y, dir, col, label) => `<path d="M${dir > 0 ? "115," + y + "H240l-10,-7m10,7l-10,7" : "245," + y + "H120l10,-7m-10,7l10,7"}" fill="none" stroke="${col}" stroke-width="4"/>` + tx(180, y - 10, label, `style="fill:${col}" font-weight="900"`);
+      let g = box(10, 40, 100, 110, o) + tx(60, 100, "日本銀行", 'font-weight="900"') + box(250, 40, 100, 110, o) + tx(300, 100, "市中銀行", 'font-weight="900"');
+      if (o === 1) g += arrow(65, 1, "#0b84e0", "お金") + arrow(130, -1, "#777", "国債");
+      else if (o === -1) g += arrow(65, -1, "#0b84e0", "お金") + arrow(130, 1, "#777", "国債");
+      else g += tx(180, 100, "⇄ 国債を売買");
+      if (o) g += tx(180, 190, o > 0 ? "金利 ↓　借りやすい　→　景気を支える" : "金利 ↑　借りにくい　→　過熱をおさえる", 'font-weight="900" font-size="14"');
+      Q(el, "svg").innerHTML = g;
+      msg(el, o === 1 ? "<b>金融緩和</b>：銀行のお金が増えます。" : o === -1 ? "<b>金融引き締め</b>：銀行のお金が減ります。" : "ボタンで、お金の流れる向きを確かめましょう。"); },
+    init: el => el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => money.draw(el, { op: +b.dataset.op }))
+  };
+  const tax = {
+    html: () => svg(200, "") + `<div class="simctl"><button data-m2="1">累進課税</button><button data-m2="2">消費税の負担割合</button></div>`,
+    draw: (el, s) => { const m = s.m || 0, vals = m === 2 ? [9, 7, 5] : [5, 12, 25];
+      let g = `<line x1="30" x2="340" y1="165" y2="165" stroke="#567"/>`;
+      ["所得が少ない", "中くらい", "所得が多い"].forEach((n, i) => { const x = 55 + i * 100; g += tx(x + 30, 184, n); if (m) g += bar(x, 165, vals[i], 5, 60, m === 2 ? "#e69500" : "#0b84e0") + tx(x + 30, 157 - vals[i] * 5, `約${vals[i]}％`, 'font-weight="900"'); });
+      Q(el, "svg").innerHTML = g; msg(el, m === 1 ? "所得が多いほど、負担の割合が<b>高い</b>（模式図）" : m === 2 ? "所得が少ないほど、負担の割合が<b>高い</b>＝逆進性（模式図）" : "ボタンで2つのグラフを比べましょう。"); },
+    init: el => el.querySelectorAll("[data-m2]").forEach(b => b.onclick = () => tax.draw(el, { m: +b.dataset.m2 }))
+  };
+  const budget = {
+    html: () => svg(215, ""),
+    draw: (el, s) => { const pb = s.s === 1;
+      const stack = (x, parts) => { let y = 180; return parts.map(([n, v, col]) => { y -= v * 1.6; return `<rect x="${x}" y="${y}" width="110" height="${v * 1.6}" fill="${col}" stroke="#fff"/>` + tx(x + 55, y + v * .8 + 4, `${n} ${v}`); }).join(""); };
+      let g = stack(50, [["税収など", 70, "#9cc7f0"], ["国債発行", 30, "#ffd08a"]]) + stack(200, [["政策経費", 75, "#bfe3c8"], ["国債費", 25, "#f4b4b4"]]) + tx(105, 202, "歳入") + tx(255, 202, "歳出");
+      if (pb) g += `<rect x="46" y="66" width="118" height="116" fill="none" stroke="#0b6fc4" stroke-width="4"/><rect x="196" y="58" width="118" height="124" fill="none" stroke="#0b6fc4" stroke-width="4"/>`;
+      Q(el, "svg").innerHTML = g; msg(el, pb ? "青い枠を比べます：70－75＝<b>5の赤字</b>" : "歳入100＝歳出100。足りない分を国債でまかなっています。"); }
+  };
+  const cycle = {
+    html: () => svg(190, ""),
+    draw: (el, s) => { const p = s.p || 0;
+      let pts = []; for (let x = 0; x <= 320; x += 5) pts.push(`${20 + x},${95 - Math.sin(x / 320 * Math.PI * 4) * 55}`);
+      let g = `<line x1="20" x2="340" y1="95" y2="95" stroke="#aac" stroke-dasharray="4 4"/><polyline points="${pts.join(" ")}" fill="none" stroke="#0b84e0" stroke-width="3"/>` + tx(60, 28, "好況") + tx(140, 174, "不況");
+      const mark = (x, y, t, col) => `<circle cx="${x}" cy="${y}" r="8" fill="${col}"/>` + tx(x, y < 95 ? y - 18 : y - 20, t, `style="fill:${col}" font-weight="900"`);
+      if (p === 1 || p === 3) g += mark(140, 150, "押し上げる ↑", "#2f7d5b"); if (p === 2 || p === 3) g += mark(220, 40, "おさえる ↓", "#d6333f");
+      Q(el, "svg").innerHTML = g; msg(el, ["景気の波（模式図）", "不況：<b>公共投資を増やす・減税</b>", "好況：<b>公共投資を減らす・増税</b>", "<b>自動で</b>：好況では税が増え、不況では給付が増えます。"][p]); }
+  };
+  const fall = {
+    html: () => svg(230, "") + `<div class="simctl"><button data-n="-1">◀ もどる</button><button data-n="1" class="on">次へ ▶</button></div>`,
+    draw: (el, s) => { const n = s.n || 1; el.dataset.n = n;
+      const rows = [["GDP", 500, "国内総生産"], ["GNI", 530, "＋海外からの純所得30"], ["NNP", 410, "－固定資本減耗120"], ["NI", 370, "－間接税45＋補助金5"]];
+      Q(el, "svg").innerHTML = rows.slice(0, n).map(([k, v, t], i) => { const y = 8 + i * 55; return `<rect x="55" y="${y}" width="${v * .5}" height="30" rx="5" fill="${i === n - 1 ? "#0b84e0" : "#9cc7f0"}"/>` + tx(28, y + 20, k, 'font-weight="900"') + tx(55 + v * .5 + 24, y + 20, v) + tx(180, y + 45, t); }).join("");
+      msg(el, `<b>${rows[n - 1][0]} ＝ ${rows[n - 1][1]}兆円</b>`); },
+    init: el => el.querySelectorAll("[data-n]").forEach(b => b.onclick = () => fall.draw(el, { n: Math.max(1, Math.min(4, +el.dataset.n + +b.dataset.n)) }))
+  };
+  const bars = {
+    html: () => svg(210, ""),
+    draw: (el, s, v) => { const vals = s.v || v.labels.map(() => 0), mx = Math.max(...vals.map(Math.abs));
+      const k = mx > 100 ? .3 : 3.4, base = mx > 100 ? 170 : 135, w = 320 / v.labels.length;
+      let g = `<line x1="20" x2="340" y1="${base}" y2="${base}" stroke="#567"/>`;
+      v.labels.forEach((n, i) => { const x = 20 + i * w + 12, val = vals[i]; g += bar(x, base, val, k, w - 24, val < 0 ? "#d6333f" : s.on === i ? "#0b84e0" : "#7dbbed") + tx(x + w / 2 - 12, 202, n) + (val ? tx(x + w / 2 - 12, val > 0 ? base - val * k - 6 : base - val * k + 14, (val > 0 && mx <= 100 ? "+" : "") + val, 'font-weight="900"') : ""); });
+      Q(el, "svg").innerHTML = g; const sum = vals.reduce((a, b) => a + b, 0);
+      msg(el, mx > 100 ? "3つの面の大きさは等しくなります（単位：兆円・模式例）" : `合計（経常収支）＝ <b>${sum > 0 ? "+" : ""}${sum}</b>（模式例・赤は赤字）`); }
+  };
+  const growth = {
+    html: () => svg(180, "") + range("物価上昇率を動かす（名目は5％）", -3, 8, 1, 0),
+    draw: (el, s) => { const a = s.a ?? 5, b = s.b || 0, r = a - b;
+      Q(el, "svg").innerHTML = `<line x1="20" x2="340" y1="115" y2="115" stroke="#567"/>` + [["名目", a, "#7dbbed"], ["物価", b, "#e69500"], ["実質", r, "#0b84e0"]].map(([n, v, c], i) => bar(50 + i * 100, 115, v, 11, 60, v < 0 ? "#d6333f" : c) + tx(80 + i * 100, 170, `${n} ${v}％`, 'font-weight="900"')).join("");
+      Q(el, "input").value = b; msg(el, `実質 ≒ ${a} － (${b}) ＝ <b>${r}％</b>`); },
+    init: el => Q(el, "input").oninput = e => growth.draw(el, { a: 5, b: +e.target.value })
+  };
+  const fx = {
+    html: () => svg(175, "") + range("1ドル何円かを動かす（左ほど円高）", 70, 170, 10, 100),
+    draw: (el, s) => { const r = s.r || 100;
+      Q(el, "svg").innerHTML = box(10, 8, 340, 40, 1) + tx(180, 34, `1ドル ＝ ${r}円　${r < 100 ? "（100円より円高）" : r > 100 ? "（100円より円安）" : "（基準）"}`, 'font-size="16" font-weight="900"') +
+        box(10, 62, 165, 100) + tx(92, 84, "🚢 200万円の車を輸出") + tx(92, 114, `${Math.round(2000000 / r).toLocaleString()}ドル`, 'font-size="20" font-weight="900"') + tx(92, 146, r < 100 ? "高くなる → 不利" : r > 100 ? "安くなる → 有利" : "アメリカでの価格") +
+        box(185, 62, 165, 100) + tx(267, 84, "🛒 100ドルの品を輸入") + tx(267, 114, `${(100 * r).toLocaleString()}円`, 'font-size="20" font-weight="900"') + tx(267, 146, r < 100 ? "安くなる → 有利" : r > 100 ? "高くなる → 不利" : "日本での価格");
+      Q(el, "input").value = r; msg(el, r < 100 ? "<b>円高</b>：輸入に有利・輸出に不利" : r > 100 ? "<b>円安</b>：輸出に有利・輸入に不利" : "つまみを左右に動かしましょう。"); },
+    init: el => Q(el, "input").oninput = e => fx.draw(el, { r: +e.target.value })
+  };
+  const ricardo = {
+    html: () => svg(200, ""),
+    draw: (el, s) => { const n = s.s || 0, after = n >= 5;
+      const cell = (x, y, t, on) => box(x, y, 118, 46, on) + tx(x + 59, y + 28, t, 'font-size="14" font-weight="900"');
+      let g = tx(149, 20, "毛織物", 'font-weight="900"') + tx(279, 20, "ぶどう酒", 'font-weight="900"') + tx(40, 60, "A国", 'font-weight="900"') + tx(40, 114, "B国", 'font-weight="900"');
+      g += cell(90, 30, after ? (n >= 5 ? "2.2単位" : "") : "100人", n === 1 || n === 3 || n >= 5) + cell(220, 30, after ? "0" : "120人", n === 1);
+      g += cell(90, 84, after ? "0" : "90人", n === 2) + cell(220, 84, after ? (n >= 6 ? "約2.13単位" : "…") : "80人", n === 2 || n >= 6);
+      if (n >= 4) g += tx(40, 165, "合計", 'font-weight="900"') + cell(90, 138, n >= 7 ? "2 → 2.2 ↑" : n >= 5 ? "2.2単位" : "2単位", n === 4 || n >= 7) + cell(220, 138, n >= 7 ? "2 → 2.13 ↑" : n >= 6 ? "約2.13" : "2単位", n === 4 || n >= 7);
+      Q(el, "svg").innerHTML = g;
+      msg(el, ["1単位つくるのに必要な労働者の数を比べます。", "A国の必要人数", "B国の必要人数（両方とも少ない＝絶対優位）", "A国は毛織物、B国はぶどう酒が<b>比較優位</b>", "特化する前の合計：毛織物2・ぶどう酒2", "A国：220人 ÷ 100人 ＝ 2.2", "B国：170人 ÷ 80人 ≒ 2.13", "<b>両方とも生産量が増えました！</b>"][n]); }
+  };
+  return { sd, elas, boxes, index, credit, money, tax, budget, cycle, fall, bars, growth, fx, ricardo };
+})();
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
+const ruby=s=>s.replace(/\{([^:{}]+):([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+function fmt(s){
+  s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="rs" data-k="${esc(k||strip(t))}" tabindex="0">${ruby(t)}</span>`});
+  s=s.replace(/\(\((.+?)\)\)/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="gl" data-k="${esc(k||strip(t))}" tabindex="0">${ruby(t)}</span>`});
+  return ruby(s);
+}
+const store={get(k,d){try{const v=localStorage.getItem("seikei-nagare:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("seikei-nagare:"+k,JSON.stringify(v));return true}catch(e){return false}}};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
+
+const MODES=[["flow","解説"],["quiz","4択・類題"],["terms","用語"],["prog","進捗"]];
+let st={u:0,m:"flow",sheet:false,era:null};
+const HR=/^(?:se|SE)(\d+)(?:-(\w+))?$/;
+const h=(location.hash||"").slice(1).match(/^(?:se|SE)(\d+)(?:-(\w+))?$|^(prog)$/);
+if(h){if(h[3])st.m="prog";else{const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]==h[2]))st.m=h[2]}}
+function renderTabs(){
+  const btn=(u,i)=>{const p=uProg(u);return `<button role="tab" aria-selected="${i==st.u&&st.m!=="prog"}" data-u="${i}" title="単元${u.no} ${esc(u.title)}"><b>${u.no}</b>${esc(u.short||u.title)}${p.pct>=100?"<em>✓</em>":p.pct>0?`<em>${p.pct}%</em>`:""}</button>`};
+  const gs=GROUPS.filter(([n,f])=>UNITS.some(f)), cur=gs.findIndex(([n,f])=>f(UNITS[st.u])), sel=st.era!=null&&st.era<gs.length?st.era:cur;
+  $("#units").innerHTML=`<div class="eratabs" role="tablist" aria-label="分野">${gs.map(([n],k)=>`<button role="tab" data-era="${k}" aria-selected="${k===sel}">${n}${k===cur&&k!==sel?"<i>●</i>":""}</button>`).join("")}</div>`+
+    `<div class="erarow">${UNITS.map((u,i)=>gs[sel][1](u)?btn(u,i):"").join("")}</div>`;
+  $("#modes").innerHTML=MODES.map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
+}
+function head(u){return `<h2><small style="font-size:.6em;color:var(--red)">単元${u.no}</small>　${esc(u.title)}</h2><p class="meta">${esc(u.era)}　${esc(u.page||"")}</p>`}
+
+/* ----- 解説：1文ごとに図が動き、重要語句がポップで出る ----- */
+function band(u){return `<section class="illus"><div class="steps">${u.flowSteps.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div></section>`}
+function flow(u){
+  const rd=store.get("read:"+u.id,[]);
+  return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
+  `<p class="howto">「▶ 解説を聞く」を押すと、1文ずつ読み上げながら図が動き、大事な言葉がポップで出ます。文をタップすると、その場面の図に変わります。赤い字は右下の「赤シート」で隠せます。</p>`+talkSw()+
+  u.flow.map((s,si)=>`<section class="card" data-card="${si}"><h3>${esc(s.h)}</h3>${talk(s.talk)}
+   <div class="sim stage"><h5>${esc(s.h.replace(/^[①-⑤] /,""))}</h5>${VIZ[s.viz.type].html(s.viz)}<p class="simmsg"></p></div>
+   <div class="player"><button class="btn fill" data-pl="play">▶ 解説を聞く</button><button class="btn" data-pl="prev" aria-label="前の文">⏮</button><button class="btn" data-pl="next" aria-label="次の文">⏭</button><button class="btn ghost" data-pl="rate">速さ ${rateName()}</button></div>
+   <div class="vopops" aria-live="polite"></div>
+   <ol class="lines">${s.lines.map(([t],i)=>`<li data-line="${i}">${fmt(t)}</li>`).join("")}</ol>
+   ${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns">${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">ミニテスト</button>`:""}<button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" data-act="mini">単元のミニテスト（5問）</button></div>`+nextBtn("quiz","4択・共通テスト類題に挑戦")+uStatLine(u)+`<p class="credit">音声：${typeof AUDIO!=="undefined"?"VOICEVOX:四国めたん":"お使いの端末の読み上げ機能"}</p>`;
+}
+function talkSw(){const on=store.get("talk",true);return `<div class="row talksw">💬 めたんとソラの会話：<button class="btn ${on?"fill":"ghost"}" data-talk="1" aria-pressed="${on}">入れる</button><button class="btn ${on?"ghost":"fill"}" data-talk="0" aria-pressed="${!on}">省く</button></div>`}
+function talk(a){return a?`<div class="talk">${a.map(([w,t])=>`<div class="say ${w==="T"?"t":"s"}"><span class="who2">${w==="T"?"めたん":"ソラ"}</span><p>${fmt(t)}</p></div>`).join("")}</div>`:""}
+/* ----- ミニテスト（単元の問題から5問をいっぺんに） ----- */
+let mt=null;
+/* 段（カード）の重要語句から、説明文→語句を選ぶ4択をつくる */
+const keysIn=o=>{const strs=[];(function w(x){if(typeof x==="string")strs.push(x);else if(x&&typeof x==="object")Object.values(x).forEach(w)})(o);
+  return [...new Set((strs.join("\n").match(/\[\[(.+?)\]\]/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||strip(x[0])}))].filter(k=>TERMS[k])};
+function termQ(k,u,secKeys){
+  const t=TERMS[k], re=new RegExp([k,t.r].filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+  const def=t.d.replace(re,"〇〇");
+  const ok=x=>x!==k&&!x.includes(k)&&!k.includes(x);
+  let pool=shuffle((secKeys||[]).filter(x=>ok(x)&&TERMS[x].c===t.c));
+  const add=list=>{pool=pool.concat(shuffle(list.filter(x=>ok(x)&&!pool.includes(x))))};
+  if(pool.length<3)add(keysIn(u).filter(x=>TERMS[x].c===t.c));
+  if(pool.length<3)add((secKeys||[]));
+  if(pool.length<3)pool=pool.concat(shuffle(Object.keys(TERMS).filter(x=>ok(x)&&TERMS[x].c===t.c&&!pool.includes(x))));
+  if(pool.length<3)pool=pool.concat(shuffle(Object.keys(TERMS).filter(x=>ok(x)&&!pool.includes(x))));
+  const lead={人物:"この説明にあてはまる人物は？",出来事:"この説明にあてはまる出来事は？",文化財:"この説明にあてはまる文化財は？"}[t.c]||"この説明にあてはまる語句は？";
+  return {q:lead+"\n「"+def+"」",c:[k].concat(pool.slice(0,3)),e:k+"（"+t.r+"）"+(t.tip?"　"+t.tip:"")};
+}
+function secText(s){return strip([].concat(s.lines.map(l=>l[0]),s.point||"",s.exam||"").join(" ").replace(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g,(m,a,b)=>(a||b).split("=")[0]))}
+function secQs(u,s){
+  const ks=keysIn(s), qs=shuffle(ks).slice(0,5).map(k=>termQ(k,u,ks));
+  if(qs.length<5){const tx=secText(s);qs.push(...shuffle(u.quiz.filter(q=>!q.fixed&&tx.includes(ansOf(q))&&!ks.includes(ansOf(q)))).slice(0,5-qs.length))}
+  return shuffle(qs);
+}
+function miniOpen(u,sec){
+  let qs,title;
+  if(sec!=null){const s=u.flow[sec];title=s.h;qs=secQs(u,s)}
+  else{title="単元"+u.no+"　"+u.title;qs=shuffle(u.quiz).slice(0,5)}
+  mt={u:u.id,sec,title,items:qs.map(q=>({q,ch:q.fixed?q.c.slice():shuffle(q.c),ans:null}))};
+  miniRender(u);$("#pop").classList.add("on");$("#popBox").scrollTop=0;
+}
+function miniRender(u){
+  const done=mt.items.filter(x=>x.ans!=null),ok=done.filter(x=>x.ans===ansOf(x.q)).length,n=mt.items.length;
+  $("#popBox").innerHTML=`<span class="chip">ミニテスト</span><h4 style="font-size:21px">${esc(mt.title)}</h4><p class="rd">${n}問をいっぺんに。答えをタップしよう。</p>`+
+   mt.items.map((x,k)=>{const q=x.q,A=ansOf(q),d=x.ans!=null;
+    return `<div class="mtq"><p class="q">${k+1}. ${q.t==="k"?`<span class="qtype">共通テスト形式</span> `:""}${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>
+    ${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div>`:""}</div>`}).join("")+
+   (done.length===n?(saveMini(u,mt.sec,ok,n),"")+`<div class="card" style="text-align:center;margin-top:12px"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*0.6?"いい調子！":"説明をもう一度読んでみよう。"}</p></div>`:"")+
+   `<div class="row" style="justify-content:flex-end;margin-top:10px">${done.length===n?`<button class="btn" data-act="mini" ${mt.sec!=null?`data-sec="${mt.sec}"`:""}>別の問題でもう一度</button>`:""}<button class="btn fill" data-act="close">とじる</button></div>`;
+}
+
+/* ----- 重要ポイントの整理（カードの語句の表） ----- */
+const short=d=>{const i=d.indexOf("。");return i>0?d.slice(0,i+1):d};
+function kpRows(s){return keysIn(s).map(k=>[k,TERMS[k]])}
+function kpTable(s){const r=kpRows(s);if(!r.length)return "";
+  return `<details class="kp"><summary>📋 重要ポイントの整理（${r.length}語）</summary><div class="scroll"><table><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${r.map(([k,t])=>`<tr><td>${esc(k)}<br><small>${esc(t.r)}</small></td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>${s.point?`<div class="point">${fmt(s.point)}</div>`:""}</details>`}
+
+/* ----- 解説の再生（図・文・ポップを連動） ----- */
+let pl=null; const SYN=window.speechSynthesis;
+let rate=store.get("rate",1);
+const rateName=()=>rate===1?"ふつう":rate<1?"ゆっくり":"はやい";
+const card=si=>document.querySelector(`[data-card="${si}"]`);
+function plStop(){if(!pl)return;pl.on=false;clearTimeout(pl.t);if(pl.au){pl.au.onended=null;pl.au.pause();pl.au=null}if(SYN)SYN.cancel();
+  const c=card(pl.si);if(c)c.querySelector("[data-pl=play]").textContent="▶ 解説を聞く"}
+function show(si,i){
+  const u=UNITS[st.u],s=u.flow[si],c=card(si),[text,state]=s.lines[i];
+  VIZ[s.viz.type].draw(c.querySelector(".stage"),state,s.viz);
+  c.querySelectorAll("[data-line]").forEach(l=>l.classList.toggle("on",+l.dataset.line===i));
+  c.querySelector(".vopops").innerHTML=`<div class="vosub">${fmt(text)}</div>`+keysIn({t:text}).map(k=>`<button class="vopop" data-k="${esc(k)}"><b>${esc(k)}</b><small>${esc(TERMS[k].r)}</small><p>${esc(short(TERMS[k].d))}</p></button>`).join("");
+}
+function speak(){
+  if(!pl||!pl.on)return;
+  const u=UNITS[st.u],s=u.flow[pl.si];
+  if(pl.i>=s.lines.length){plStop();markRead(u,pl.si,true);const b=card(pl.si).querySelector("[data-act=done]");b.classList.add("on");b.textContent="✓ 読んだ";pl=null;renderTabs();return}
+  const me=pl,i=pl.i; show(pl.si,i);
+  const txt=VOICE.say(s.lines[i][0]),dur=Math.max(2500,txt.length*170/rate);
+  let fired=false;
+  const next=()=>{if(fired||pl!==me||!me.on||me.i!==i)return;fired=true;clearTimeout(me.t);me.t=setTimeout(()=>{if(pl===me&&me.on){me.i++;speak()}},500)};
+  const fallback=()=>{if(pl===me&&me.on)me.t=setTimeout(next,dur)};
+  const af=`${u.id}_${pl.si}_${i}.mp3`;
+  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=new Audio("audio/"+af);au.playbackRate=rate;au.onended=next;me.au=au;au.play().catch(fallback);return}
+  if(SYN&&SYN.getVoices().some(v=>/^ja/i.test(v.lang))){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=rate;ut.voice=SYN.getVoices().find(v=>/^ja/i.test(v.lang));
+    ut.onend=next;me.ut=ut;SYN.speak(ut);me.t=setTimeout(next,dur*2+4000);return}
+  fallback();
+}
+function pick(si,i){plStop();pl={si,i,on:false};show(si,i)}
+document.addEventListener("click",e=>{
+  const li=e.target.closest("[data-line]");
+  if(li&&!e.target.closest("[data-k]")){pick(+li.closest("[data-card]").dataset.card,+li.dataset.line);return}
+  const b=e.target.closest("[data-pl]");if(!b)return;
+  const si=+b.closest("[data-card]").dataset.card,a=b.dataset.pl,n=UNITS[st.u].flow[si].lines.length;
+  if(a==="rate"){rate=rate===1?1.25:rate>1?0.8:1;store.set("rate",rate);document.querySelectorAll("[data-pl=rate]").forEach(x=>x.textContent="速さ "+rateName());return}
+  if(a==="play"){if(pl&&pl.on&&pl.si===si){plStop();return}const i=pl&&pl.si===si&&pl.i<n-1?pl.i:0;plStop();pl={si,i,on:true};b.textContent="⏸ 一時停止";speak();return}
+  const cur=pl&&pl.si===si?pl.i:-1; pick(si,Math.max(0,Math.min(n-1,cur+(a==="next"?1:-1))));
+});
+document.addEventListener("pick",e=>{if(e.detail>=0)pick(+e.target.closest("[data-card]").dataset.card,e.detail)});
+function burst(x,y){for(let i=0;i<14;i++){const e=document.createElement("span");e.className="burst";e.textContent=["🌸","✨","🎉","⭐"][i%4];e.style.left=x+"px";e.style.top=y+"px";const a=Math.random()*Math.PI*2,r=60+Math.random()*90;e.style.setProperty("--dx",Math.cos(a)*r+"px");e.style.setProperty("--dy",Math.sin(a)*r-40+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
+function nextBtn(m,t){return `<div class="row" style="justify-content:center;margin:20px 0"><button class="btn fill" data-m="${m}">${t} →</button></div>`}
+
+/* ----- 4択テスト ----- */
+let qz=null;
+const ansOf=q=>q.a!=null?q.c[q.a]:q.c[0];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const QM=[["all","ぜんぶ"],["b","基本の一問一答"],["k","共通テスト類題"]];
+/* 全問を1ページに並べる。タップするとその場で○×と解説が出る */
+function startQuiz(u,list,mode){
+  mode=mode||(qz&&qz.u===u.id&&qz.mode)||"all";
+  const src=list||u.quiz.map((q,i)=>i).filter(i=>mode==="all"||(mode==="k")===(u.quiz[i].t==="k"));
+  const ch={};src.forEach(i=>{const q=u.quiz[i];ch[i]=q.fixed?q.c.slice():shuffle(q.c)});
+  qz={u:u.id,mode,full:!list,order:src,ch,ans:{}};
+}
+function qItem(u,i,n){
+  const q=u.quiz[i],A=ansOf(q),my=qz.ans[i],done=my!=null;
+  return `<section class="card" id="q${i}"><div class="qhead"><span>第${n}問</span>${done?`<span>${my===A?"⭕":"✖"}</span>`:""}</div>
+   ${q.t==="k"?`<span class="qtype">共通テスト類題</span>`:""}<p class="q">${esc(q.q)}</p>
+   <div class="choices">${qz.ch[i].map((c,k)=>{let cl="";if(done){if(c===A)cl="ok";else if(c===my)cl="ng"}return `<button class="${cl}" data-ans="${i}:${k}" ${done?"disabled":""}><b>${"アイウエ"[k]}</b>${esc(c)}</button>`}).join("")}</div>
+   ${done?`<div class="fb ${my===A?"ok":"ng"}"><strong>${my===A?"⭕ 正解！":"✖ ざんねん。正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}${TERMS[A]?` <span class="gl" data-k="${esc(A)}" tabindex="0">くわしく</span>`:""}</div>`:""}
+  </section>`;
+}
+function qStat(u){
+  const n=qz.order.length, done=qz.order.filter(i=>qz.ans[i]!=null), ok=done.filter(i=>qz.ans[i]===ansOf(u.quiz[i])).length;
+  return {n,done:done.length,ok,wrong:done.filter(i=>qz.ans[i]!==ansOf(u.quiz[i]))};
+}
+function qHead(u){const s=qStat(u),best=store.get("best:"+u.id,null);
+  return `<div class="qhead"><span>答えた数 ${s.done} / ${s.n}問</span><span>正解 ${s.ok}${best!=null?`　ベスト ${best}%`:""}</span></div><div class="bar"><i style="width:${s.done/s.n*100}%"></i></div>`}
+function qResult(u){
+  const s=qStat(u); if(s.done<s.n)return `<p class="howto" style="text-align:center">全部答えると、ここに結果が出ます。</p>`;
+  const pct=Math.round(s.ok/s.n*100), best=store.get("best:"+u.id,null);
+  if(qz.full&&qz.mode==="all"&&(best==null||pct>best))store.set("best:"+u.id,pct);
+  const msg=pct==100?"全問正解！すばらしい！":pct>=80?"よくできました！あと少しで満点！":pct>=50?"いい調子！まちがえた所を見直そう。":"大丈夫。説明文を読んでからもう一度やってみよう。";
+  return `<section class="card" style="text-align:center"><div class="score">${s.ok} / ${s.n}</div><p>${msg}</p>
+   <div class="row" style="justify-content:center">${s.wrong.length?`<button class="btn fill" data-act="retryWrong">まちがえた${s.wrong.length}問をやり直す</button>`:""}<button class="btn" data-act="restart">はじめから</button><button class="btn ghost" data-m="flow">説明を読む</button></div></section>`+uStatLine(u);
+}
+function quiz(u){
+  if(!qz||qz.u!==u.id)startQuiz(u);
+  return head(u)+`<div class="maptabs">${QM.map(([k,n])=>`<button class="btn ${qz.mode===k&&qz.full?"fill":"ghost"}" data-qm="${k}">${n}</button>`).join("")}</div>
+   <div class="qsticky" id="qhead">${qHead(u)}</div>`+qz.order.map((i,n)=>qItem(u,i,n+1)).join("")+`<div id="qres">${qResult(u)}</div>`;
+}
+
+/* ----- 用語 ----- */
+function terms(u){
+  const strs=[];(function w(o){if(typeof o==="string")strs.push(o);else if(o&&typeof o==="object")Object.values(o).forEach(w)})(u);
+  const keys=[...new Set((strs.join("\n").match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||strip(x[0])}))].filter(k=>TERMS[k]);
+  const cats=[...new Set(keys.map(k=>TERMS[k].c))];
+  return head(u)+`<p class="howto">この単元に出てくる言葉の一覧です。タップすると説明が出ます。</p>`+cats.map(c=>{const ks=keys.filter(k=>TERMS[k].c===c);return ks.length?`<section class="card"><h3><span class="chip ${c}">${c}</span>（${ks.length}）</h3><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div></section>`:""}).join("");
+}
+
+/* ----- 進捗 ----- */
+const ABC_KEY="gamba_seikei_nagare_status_v1";
+const abcAll=()=>{try{return JSON.parse(localStorage.getItem(ABC_KEY)||"{}")}catch(e){return {}}};
+function setABC(id,g){const a=abcAll();if(a[id]===g)delete a[id];else a[id]=g;try{localStorage.setItem(ABC_KEY,JSON.stringify(a))}catch(e){}}
+function markRead(u,si,on){const r=store.get("read:"+u.id,[]);const i=r.indexOf(si);if(on&&i<0)r.push(si);else if(!on&&i>=0)r.splice(i,1);store.set("read:"+u.id,r)}
+function saveMini(u,sec,ok,n){const k="mini:"+u.id;const m=store.get(k,{});const key=sec==null?"u":String(sec);const pct=Math.round(ok/n*100);if(m[key]==null||pct>m[key]){m[key]=pct;store.set(k,m)}}
+function uProg(u){const r=store.get("read:"+u.id,[]).filter(i=>i<u.flow.length).length, nf=u.flow.length;
+  const m=store.get("mini:"+u.id,{}), mv=Object.values(m), mini=mv.length?Math.max(...mv):null, best=store.get("best:"+u.id,null);
+  const pct=Math.round((r/nf)*50+(best!=null?best/2:0));return {r,nf,mini,best,pct,abc:abcAll()[u.id]||""}}
+function uStatLine(u){const p=uProg(u);return `<p class="ustat"><span>📖 解説 ${p.r}/${p.nf}</span><span>✏️ ミニテスト ${p.mini!=null?p.mini+"%":"—"}</span><span>🏁 4択テスト ${p.best!=null?p.best+"%":"—"}</span><span>進み具合 <span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</span></p>`}
+function prog(){
+  const ps=UNITS.map(uProg), done=ps.filter(p=>p.pct>=100).length, started=ps.filter(p=>p.pct>0).length, a=ps.filter(p=>p.abc==="a").length;
+  return `<h2>📊 単元ごとの進捗</h2><p class="howto">この端末に記録されます。「進み具合」は、解説を読んだ割合（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです。</p>
+  <div class="sumtotal"><div><b>${done}</b>完了した単元</div><div><b>${started}</b>始めた単元</div><div><b>${a}</b>A（OK）の単元</div><div><b>${UNITS.length}</b>学べる単元</div></div>`+
+  GROUPS.map(([n,f])=>{const us=UNITS.map((u,i)=>[u,i]).filter(([u])=>f(u));
+   const rows=us;
+   return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th><th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{const [u,i]=r;const p=uProg(u);
+    return `<tr><td><button class="ubtn" data-u="${i}">単元${u.no} ${esc(u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td><td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
+  `<p class="howto">A＝OK　B＝要復習　C＝何度も。</p>`;
+}
+const VIEWS={flow,quiz,terms,prog};
+function render(scroll){
+  plStop();pl=null;
+  const u=UNITS[st.u];
+  renderTabs();
+  $("#main").innerHTML=VIEWS[st.m](u);
+  if(st.m==="flow")u.flow.forEach((s,si)=>{const el=card(si).querySelector(".stage"),V=VIZ[s.viz.type];V.draw(el,s.lines[0][1],s.viz);if(V.init)V.init(el,s.viz,s.lines)});
+  const sheetOK=st.m==="flow";
+  $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
+  document.body.classList.toggle("sheet",st.sheet&&sheetOK);
+  document.body.classList.toggle("notalk",!store.get("talk",true));
+  $("[data-act=mini].mini").classList.toggle("hide",st.m==="prog");
+  const hs=st.m==="prog"?"prog":u.id.toLowerCase()+"-"+st.m; try{if(location.hash.slice(1)!==hs)history.replaceState(null,"","#"+hs)}catch(e){}
+  store.set("last",{u:st.u,m:st.m});
+  if(scroll)window.scrollTo({top:0});
+  const sel=document.querySelector(".units [aria-selected=true]");if(sel)sel.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function setSheet(on){st.sheet=on;document.querySelectorAll(".rs.open").forEach(e=>e.classList.remove("open"));
+  $("#sheetBtn").textContent=on?"赤シート ON":"赤シート OFF";$("#openAll").classList.toggle("hide",!on);document.body.classList.toggle("sheet",on)}
+
+function showTerm(k){
+  const t=TERMS[k]; if(!t){toast("この語句の説明は準備中です");return}
+  const relB=(t.rel||[]).filter(r=>TERMS[r]).map(r=>`<button class="relb" data-k="${esc(r)}">${esc(r)}</button>`).join("");
+  $("#popBox").innerHTML=`<div class="popin"><span class="chip ${esc(t.c)}">${esc(t.c)}</span><h4>${esc(k)}</h4><p class="rd">${esc(t.r)}${t.y?`　<span class="yy">${esc(t.y)}</span>`:""}</p><p>${esc(t.d)}</p>
+   ${t.ev?`<div class="dl"><b>${t.c==="人物"||t.c==="出来事"?"主なできごと":"くわしく"}</b><ul>${t.ev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   ${t.more?`<div class="dl more"><b>もっと知りたい</b><p>${esc(t.more)}</p></div>`:""}
+   ${t.tip?`<div class="exam">${esc(t.tip)}</div>`:""}
+   ${relB?`<div class="dl"><b>関連する語句</b><div class="rels">${relB}</div></div>`:""}</div>
+   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;
+  $("#pop").classList.add("on"); $("#popBox").scrollTop=0; $("#popBox [data-act=close]").focus({preventScroll:true});
+}
+function closePop(){$("#pop").classList.remove("on")}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-era],[data-u],[data-m],[data-ans],[data-act],[data-k],[data-qm],[data-mt],[data-abc],[data-talk]");
+  if(!el)return;
+  const d=el.dataset, u=UNITS[st.u];
+  if(d.era!=null){st.era=+d.era;render();return}
+  if(d.u!=null){st.u=+d.u;st.era=null;if(st.m==="prog")st.m="flow";render(true);return}
+  if(d.m){e.preventDefault();st.m=d.m;render(true);return}
+  if(d.talk!=null){const on=d.talk==="1";store.set("talk",on);document.body.classList.toggle("notalk",!on);const sw=document.querySelector(".talksw");if(sw)sw.outerHTML=talkSw();toast(on?"会話を表示します":"会話を省きます");return}
+  if(d.abc){const [id,g]=d.abc.split(":");setABC(id,g);render();return}
+  if(d.qm){startQuiz(u,null,d.qm);render();return}
+  if(d.mt!=null){const [k,j]=d.mt.split(":").map(Number),x=mt.items[k];if(x.ans!=null)return;x.ans=x.ch[j];const good=x.ans===ansOf(x.q);const sc=$("#popBox").scrollTop;miniRender(u);$("#popBox").scrollTop=sc;if(good)burst(e.clientX,e.clientY);return}
+  if(d.ans!=null){const [i,k]=d.ans.split(":").map(Number);if(qz.ans[i]!=null)return;qz.ans[i]=qz.ch[i][k];
+    const n=qz.order.indexOf(i)+1;document.getElementById("q"+i).outerHTML=qItem(u,i,n);$("#qhead").innerHTML=qHead(u);$("#qres").innerHTML=qResult(u);return}
+  switch(d.act){
+    case "restart":startQuiz(u,null,qz.mode);render(true);return;
+    case "retryWrong":startQuiz(u,qStat(u).wrong,qz.mode);render(true);return;
+    case "close":closePop();return;
+    case "mini":miniOpen(u,d.sec!=null?+d.sec:null);return;
+    case "done":{const si=+d.sec,on=!store.get("read:"+u.id,[]).includes(si);markRead(u,si,on);el.classList.toggle("on",on);el.textContent=on?"✓ 読んだ":"□ 読んだ";const sl=document.querySelector(".ustat");if(sl)sl.outerHTML=uStatLine(u);renderTabs();return}
+  }
+  if(d.k!=null){
+    if(el.classList.contains("rs")&&document.body.classList.contains("sheet")&&!el.classList.contains("open")){el.classList.add("open");return}
+    showTerm(d.k);
+  }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePop()}if((e.key==="Enter"||e.key===" ")&&e.target.matches(".rs,.gl")){e.preventDefault();e.target.click()}});
+$("#pop").addEventListener("click",e=>{if(e.target.id==="pop")closePop()});
+$("#sheetBtn").addEventListener("click",()=>setSheet(!st.sheet));
+$("#openAll").addEventListener("click",()=>{const all=document.querySelectorAll(".rs");const anyHidden=[...all].some(x=>!x.classList.contains("open"));all.forEach(x=>x.classList.toggle("open",anyHidden));$("#openAll").textContent=anyHidden?"ぜんぶかくす":"ぜんぶめくる"});
+window.addEventListener("hashchange",()=>{if(location.hash==="#prog"){if(st.m!=="prog"){st.m="prog";render(true)}return}const m=location.hash.slice(1).match(HR);if(!m)return;const i=UNITS.findIndex(u=>u.no==m[1]);if(i>=0&&(i!==st.u||(m[2]&&m[2]!==st.m))){st.u=i;st.era=null;if(m[2])st.m=m[2];render(true)}});
+if(!h){const l=store.get("last",null);if(l&&UNITS[l.u]){st.u=l.u;st.m=MODES.some(x=>x[0]===l.m)?l.m:"flow"}}
+render();
+}
+</script>
+</body>
+</html>
