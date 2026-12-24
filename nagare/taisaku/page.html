@@ -10,11 +10,14 @@ main{padding:12px 16px 100px}.cat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0
 .cat button{font-size:14px;border-radius:999px}button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
 .modes{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;z-index:2}.modes button{flex:none;font-weight:700}.modes button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
 h2{font-size:22px;margin:14px 0 8px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;overflow-wrap:anywhere}
-.a{background:var(--sheet);color:transparent;border-radius:4px;padding:0 4px;cursor:pointer;user-select:none;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}.a.on{background:#fde9ea;color:var(--red)}
+.a.term.hide{background:var(--sheet);color:transparent}.a{background:var(--sheet);color:transparent;border-radius:4px;padding:0 4px;cursor:pointer;user-select:none;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}.a.on{background:#fde9ea;color:var(--red)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ch{display:block;width:100%;text-align:left;margin-top:8px}.ok{background:#e1f5e6!important;border-color:#2e8b57!important}.ng{background:#fde9ea!important;border-color:var(--red)!important}
 .ex{font-size:15px;color:var(--sub);margin:8px 0 0}.score{font-weight:900;color:var(--hd)}.tag{font-size:12px;background:var(--bg);border-radius:6px;padding:1px 6px;margin-right:6px}
+.a.term,.w{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:4px}.w{color:var(--hd);font-weight:700}.a.term:not(.hide){background:#fff3c4;color:var(--ink)}
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10;padding:12px}#pop[hidden]{display:none}#pop>div{background:#fff;border-radius:18px;border:3px solid var(--hd);padding:16px 18px;width:100%;max-width:560px;max-height:70vh;overflow:auto}#pop h3{margin:0 0 6px;color:var(--hd);font-size:20px}#pop p{margin:0 0 12px}#pop button{width:100%}
 </style></head><body>
 <header><div class="in"><h1>政経 共通テスト対策<br>ここがポイント</h1><p>赤シート → 一問一答 → 正誤 → 類題 の順がおすすめです。1日1テーマで大丈夫です。</p><p><a href="index.html">🔊 図と解説で学ぶ</a><a href="../seikei_index.html">これまでの政経</a></p></div></header>
+<div id="pop" hidden><div role="dialog" aria-modal="true" aria-labelledby="popt"><h3 id="popt"></h3><p id="popd"></p><button id="popx">とじる</button></div></div>
 <main><div id="units"></div><div class="modes" id="modes"></div><div id="view"></div></main>
 <script>
 const D=/*DATA*/;
@@ -34,10 +37,19 @@ function nav(){
 }
 function allBtn(v){const r=el('<div class="row"><button>赤シートを全部はがす</button><button>全部かくす</button></div>');
  r.children[0].onclick=()=>v.querySelectorAll(".a").forEach(a=>a.classList.add("on"));r.children[1].onclick=()=>v.querySelectorAll(".a").forEach(a=>a.classList.remove("on"));return r}
+const term=(k,c)=>`<span class="${c}" role="button" tabindex="0" data-w="${k}">${k}</span>`;
+const lawText=t=>t.replace(/\[\[(.+?)\]\]/g,(_,k)=>term(k,"a term")).replace(/\{\{(.+?)\}\}/g,(_,k)=>term(k,"w"));
+function lawBtn(v){const r=el('<div class="row"><button>赤シートでかくす</button><button>全部表示する</button></div>');
+ r.children[0].onclick=()=>v.querySelectorAll(".term").forEach(a=>a.classList.add("hide"));r.children[1].onclick=()=>v.querySelectorAll(".term").forEach(a=>a.classList.remove("hide"));return r}
+let opener;
+function pop(a){opener=a;$("popt").textContent=a.dataset.w;$("popd").textContent=D.terms[a.dataset.w];$("pop").hidden=false;$("popx").focus()}
+function closePop(){$("pop").hidden=true;opener&&opener.focus({preventScroll:true})}
+function tap(a){if(a.dataset.w){a.classList.remove("hide");pop(a)}else a.classList.toggle("on")}
+$("popx").onclick=closePop;$("pop").onclick=e=>{if(e.target===$("pop"))closePop()};
 function render(){
  save("u",U);save("m",M);nav();const v=$("view");v.innerHTML="";const u=D.units.find(x=>x.id===U);
- if(M==="l"){v.append(el("<h2>最近の法律・制度の変化</h2>"),el('<div class="card ex">2026年12月24日時点のまとめです。共通テストは教科書の内容が中心なので、直前の改正は「知っていると安心」くらいで大丈夫です。</div>'),allBtn(v));
-  D.laws.forEach(g=>{v.append(el(`<h2>${g.title}</h2>`));g.items.forEach(([tag,t])=>v.append(el(`<div class="card"><span class="tag">${{選:"選挙",安:"安全保障",労:"労働",税:"税",暮:"くらし",国:"国際",行:"行政",司:"司法",経:"経済"}[tag]}</span>${hide(t)}</div>`)))});return}
+ if(M==="l"){v.append(el("<h2>最近の法律・制度の変化</h2>"),el('<div class="card ex">2026年12月24日時点のまとめです。共通テストは教科書の内容が中心なので、直前の改正は「知っていると安心」くらいで大丈夫です。<br>色の付いた言葉をタップすると、説明が出ます。</div>'),lawBtn(v));
+  D.laws.forEach(g=>{v.append(el(`<h2>${g.title}</h2>`));g.items.forEach(([tag,t])=>v.append(el(`<div class="card"><span class="tag">${{選:"選挙",安:"安全保障",労:"労働",税:"税",暮:"くらし",国:"国際",行:"行政",司:"司法",経:"経済"}[tag]}</span>${lawText(t)}</div>`)))});return}
  v.append(el(`<h2>${u.title}</h2>`));
  if(M==="p"){v.append(allBtn(v));u.p.forEach((t,i)=>v.append(el(`<div class="card">${i+1}．${hide(t)}</div>`)));return}
  if(M==="q"){v.append(allBtn(v));u.q.forEach(([q,a],i)=>v.append(el(`<div class="card">Q${i+1}．${q}<br>答え：<span class="a" role="button" tabindex="0">${a}</span></div>`)));return}
@@ -51,7 +63,7 @@ function render(){
   v.append(card)});
  v.append(score);upd();const again=el('<div class="row"><button>もう一度（順番を変える）</button></div>');again.firstChild.onclick=()=>{render();$("modes").scrollIntoView()};v.append(again);
 }
-document.addEventListener("click",e=>{const a=e.target.closest(".a");if(a)a.classList.toggle("on")});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("a")){e.preventDefault();e.target.classList.toggle("on")}});
+document.addEventListener("click",e=>{const a=e.target.closest(".a,.w");if(a)tap(a)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pop").hidden)closePop();else if((e.key==="Enter"||e.key===" ")&&e.target.matches(".a,.w")){e.preventDefault();tap(e.target)}});
 render();
 </script></body></html>
